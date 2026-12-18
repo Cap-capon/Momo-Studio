@@ -1,0 +1,10 @@
+[
+ {
+  "name": "trainingsrechner",
+  "ssh": "trainingsrechner",
+  "ordner": "momo-studio",
+  "karte": "z. B. RTX 4090 24 GB",
+  "gpu": "all",
+  "text": "Linux oder Windows mit WSL2, Docker mit NVIDIA, per SSH erreichbar (Beispiel)"
+ }
+]

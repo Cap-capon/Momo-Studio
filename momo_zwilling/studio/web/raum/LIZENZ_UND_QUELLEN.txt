@@ -1,0 +1,120 @@
+Alle Dateien in diesem Ordner: Poly Haven (polyhaven.com), Lizenz CC0 1.0 (gemeinfrei), geladen 26.11.2026 ohne Konto.
+HDRI: anniversary_lounge
+Texturen: laminate_floor_02, beige_wall_001, fabric_pattern_07
+Modelle: Sofa_01, Shelf_01, potted_plant_01, CoffeeTable_01, modern_ceiling_lamp_01
+
+hdri/anniversary_lounge_2k.hdr	6461923 Bytes
+tex/laminate_floor_02_diff_1k.jpg	721641 Bytes
+tex/laminate_floor_02_rough_1k.jpg	560815 Bytes
+tex/laminate_floor_02_nor_gl_1k.jpg	515725 Bytes
+tex/beige_wall_001_diff_1k.jpg	33074 Bytes
+tex/beige_wall_001_rough_1k.jpg	151256 Bytes
+tex/beige_wall_001_nor_gl_1k.jpg	153434 Bytes
+tex/fabric_pattern_07_rough_1k.jpg	488744 Bytes
+tex/fabric_pattern_07_nor_gl_1k.jpg	828071 Bytes
+modelle/Sofa_01/Sofa_01_1k.gltf	2636 Bytes
+modelle/Sofa_01/textures/Sofa_01_diff_1k.jpg	134925 Bytes
+modelle/Sofa_01/textures/Sofa_01_nor_gl_1k.jpg	154517 Bytes
+modelle/Sofa_01/Sofa_01.bin	111264 Bytes
+modelle/Sofa_01/textures/Sofa_01_arm_1k.jpg	114593 Bytes
+modelle/Shelf_01/Shelf_01_1k.gltf	2617 Bytes
+modelle/Shelf_01/textures/Shelf_01_diff_1k.jpg	153220 Bytes
+modelle/Shelf_01/Shelf_01.bin	12676 Bytes
+modelle/Shelf_01/textures/Shelf_01_nor_gl_1k.jpg	231393 Bytes
+modelle/Shelf_01/textures/Shelf_01_arm_1k.jpg	205542 Bytes
+modelle/potted_plant_01/potted_plant_01_1k.gltf	7969 Bytes
+modelle/potted_plant_01/textures/potted_plant_01_pot_rough_1k.jpg	173192 Bytes
+modelle/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.jpg	177105 Bytes
+modelle/potted_plant_01/textures/potted_plant_01_pot_diff_1k.jpg	204900 Bytes
+modelle/potted_plant_01/potted_plant_01.bin	5345188 Bytes
+modelle/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.jpg	91706 Bytes
+modelle/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.jpg	200349 Bytes
+modelle/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.jpg	124730 Bytes
+modelle/CoffeeTable_01/CoffeeTable_01_1k.gltf	3182 Bytes
+modelle/CoffeeTable_01/textures/CoffeeTable_01_nor_gl_1k.jpg	168414 Bytes
+modelle/CoffeeTable_01/textures/CoffeeTable_01_diff_1k.jpg	196775 Bytes
+modelle/CoffeeTable_01/textures/CoffeeTable_01_arm_1k.jpg	194521 Bytes
+modelle/CoffeeTable_01/CoffeeTable_01.bin	394920 Bytes
+modelle/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf	6177 Bytes
+modelle/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_arm_1k.jpg	124022 Bytes
+modelle/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_diff_1k.jpg	79705 Bytes
+modelle/modern_ceiling_lamp_01/modern_ceiling_lamp_01.bin	146828 Bytes
+modelle/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_nor_gl_1k.jpg	79333 Bytes
+tex/fabric_pattern_07_diff_1k.jpg	788593 Bytes (Farbvariante col_1, Poly Haven, CC0)
+
+Nachgeladen 26.11.2026 (Poly Haven, CC0, ohne Konto) – HDRI: aircraft_workshop_01, eilenriede_park; Texturen: concrete_floor_worn_001, concrete_block_wall, aerial_grass_rock, gravel_floor; Modelle: plastic_crate_01, cardboard_box_01, Barrel_01, painted_wooden_bench, boulder_01, pine_tree_01, planter_box_01
+hdri/aircraft_workshop_01_2k.hdr	6907231 Bytes
+hdri/eilenriede_park_2k.hdr	6444296 Bytes
+tex/concrete_floor_worn_001_diff_1k.jpg	118806 Bytes
+tex/concrete_floor_worn_001_rough_1k.jpg	181942 Bytes
+tex/concrete_floor_worn_001_nor_gl_1k.jpg	110906 Bytes
+tex/concrete_block_wall_diff_1k.jpg	848947 Bytes
+tex/concrete_block_wall_rough_1k.jpg	192534 Bytes
+tex/concrete_block_wall_nor_gl_1k.jpg	1099782 Bytes
+tex/aerial_grass_rock_diff_1k.jpg	666655 Bytes
+tex/aerial_grass_rock_rough_1k.jpg	362214 Bytes
+tex/aerial_grass_rock_nor_gl_1k.jpg	904956 Bytes
+tex/gravel_floor_diff_1k.jpg	1327302 Bytes
+tex/gravel_floor_rough_1k.jpg	697340 Bytes
+tex/gravel_floor_nor_gl_1k.jpg	1538430 Bytes
+modelle/plastic_crate_01/plastic_crate_01_1k.gltf	2793 Bytes
+modelle/plastic_crate_01/textures/plastic_crate_01_nor_gl_1k.jpg	884228 Bytes
+modelle/plastic_crate_01/textures/plastic_crate_01_diff_1k.jpg	518288 Bytes
+modelle/plastic_crate_01/textures/plastic_crate_01_arm_1k.jpg	993636 Bytes
+modelle/plastic_crate_01/plastic_crate_01.bin	789920 Bytes
+modelle/cardboard_box_01/cardboard_box_01_1k.gltf	2903 Bytes
+modelle/cardboard_box_01/textures/cardboard_box_01_arm_1k.jpg	398433 Bytes
+modelle/cardboard_box_01/cardboard_box_01.bin	381936 Bytes
+modelle/cardboard_box_01/textures/cardboard_box_01_diff_1k.jpg	567741 Bytes
+modelle/cardboard_box_01/textures/cardboard_box_01_nor_gl_1k.jpg	817424 Bytes
+modelle/Barrel_01/Barrel_01_1k.gltf	2711 Bytes
+modelle/Barrel_01/Barrel_01.bin	81756 Bytes
+modelle/Barrel_01/textures/Barrel_01_explosive_diff_1k.jpg	179308 Bytes
+modelle/Barrel_01/textures/Barrel_01_explosive_nor_gl_1k.jpg	185578 Bytes
+modelle/Barrel_01/textures/Barrel_01_explosive_arm_1k.jpg	243594 Bytes
+modelle/painted_wooden_bench/painted_wooden_bench_1k.gltf	2835 Bytes
+modelle/painted_wooden_bench/textures/painted_wooden_bench_diff_1k.jpg	545216 Bytes
+modelle/painted_wooden_bench/textures/painted_wooden_bench_nor_gl_1k.jpg	830104 Bytes
+modelle/painted_wooden_bench/textures/painted_wooden_bench_arm_1k.jpg	586040 Bytes
+modelle/painted_wooden_bench/painted_wooden_bench.bin	25444 Bytes
+modelle/boulder_01/boulder_01_1k.gltf	2773 Bytes
+modelle/boulder_01/textures/boulder_01_arm_1k.jpg	659386 Bytes
+modelle/boulder_01/textures/boulder_01_diff_1k.jpg	987467 Bytes
+modelle/boulder_01/boulder_01.bin	2938808 Bytes
+modelle/boulder_01/textures/boulder_01_nor_gl_1k.jpg	1183552 Bytes
+modelle/pine_tree_01/pine_tree_01_1k.gltf	30596 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_bark_nor_gl_1k.jpg	1016849 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_bark_diff_1k.jpg	725265 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_bark_arm_1k.jpg	801278 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_trunk_a_nor_gl_1k.jpg	997355 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_trunk_a_diff_1k.jpg	789806 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_trunk_a_arm_1k.jpg	788967 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_twig_nor_gl_1k.jpg	797935 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_twig_diff_1k.jpg	510932 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_twig_arm_1k.jpg	474787 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_trunk_b_nor_gl_1k.jpg	915273 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_trunk_b_diff_1k.jpg	687662 Bytes
+modelle/pine_tree_01/textures/pine_tree_01_trunk_b_arm_1k.jpg	732269 Bytes
+modelle/pine_tree_01/pine_tree_01.bin	948849556 Bytes
+modelle/planter_box_01/planter_box_01_1k.gltf	2787 Bytes
+modelle/planter_box_01/textures/planter_box_01_nor_gl_1k.jpg	707323 Bytes
+modelle/planter_box_01/textures/planter_box_01_arm_1k.jpg	745610 Bytes
+modelle/planter_box_01/planter_box_01.bin	250580 Bytes
+modelle/planter_box_01/textures/planter_box_01_diff_1k.jpg	633117 Bytes
+pine_tree_01: geladen, aber 17 Mio. Dreiecke / zu groß für den Browser, aus dem Projektordner genommen (26.11.2026)
+
+Nachgeladen 26.11.2026 (Poly Haven, CC0, ohne Konto) – HDRI: anniversary_lounge; Texturen: ; Modelle: coffee_table_round_01
+hdri/anniversary_lounge_2k.hdr	6461923 Bytes
+modelle/coffee_table_round_01/coffee_table_round_01_1k.gltf	2776 Bytes
+modelle/coffee_table_round_01/textures/coffee_table_round_01_diff_1k.jpg	447037 Bytes
+modelle/coffee_table_round_01/textures/coffee_table_round_01_arm_1k.jpg	721708 Bytes
+modelle/coffee_table_round_01/coffee_table_round_01.bin	131112 Bytes
+modelle/coffee_table_round_01/textures/coffee_table_round_01_nor_gl_1k.jpg	260520 Bytes
+
+Nachgeladen 27.11.2026 (Poly Haven, CC0 1.0, glTF 1k, ohne Konto): sofa_03, modern_arm_chair_01, modern_coffee_table_01, side_table_01, modern_wooden_cabinet, wooden_display_shelves_01, potted_plant_04, pachira_aquatica_01, calathea_orbifolia_01, ceramic_vase_01, book_encyclopedia_set_01, hanging_picture_frame_02, throw_pillows_01, desk_lamp_arm_01, modular_street_seating, wooden_picnic_table, island_tree_01, tree_small_02
+
+Khronos glTF-Sample-Assets (github.com/KhronosGroup/glTF-Sample-Assets), Ordner modelle_glb/, geladen 27.11.2026:
+GlamVelvetSofa.glb – Wayfair LLC, CC BY 4.0 (creativecommons.org/licenses/by/4.0)
+DiffuseTransmissionPlant.glb – DGG, CC BY 4.0 (Angaben im Khronos-Ordner des Modells)
+SheenChair.glb – Wayfair LLC, CC0 1.0 (zurzeit nicht im Raum)
+Diese Modelle sind in zimmer.glb und halle.glb eingebacken. CC BY verlangt die Nennung oben, z. B. im Info-Fenster der App.

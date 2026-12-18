@@ -1,0 +1,62 @@
+# Momo – Druckteile: Name wie im Druckprofil (druckpakete/export/Momo_alle_Teile.3mf) → Netz in Weltlage und Körper.
+# Material, Wände und Infill je Teil kommen aus der 3MF. Abweichungen am echten Druck: druck_abweichungen.yaml.
+# Original-Teile (Beine, Füße, Hals-Bleche, Ring, Rahmen unten) liest das Werkzeug aus dem Original-URDF
+# (gleiche Geometrie, eigenes Druckprofil); hier stehen nur die eigenen bzw. geänderten Teile.
+# koord: welt (mm, x vorne, y links, z oben, Ursprung trunk_assembly) | kopf (+ kopf_versatz_mm aus kaufteile.yaml)
+# Pfade relativ zu "02_assets/3ddruck - Dateien/unsere Eigenen Teile/"
+
+rumpf:                                   # Körper trunk_assembly, koord welt
+  body_middle_bottom: rumpf/v5/unterschale_v10.stl      # Unterschale v10.1 (Abnahme 20.11.)
+  akkuhalter: {netz: rumpf/v5/akkuhalter_v8_ecke.stl, versatz_mm: [8.0, 0, 0],
+               grund: "Fusion v100: Akkuhalter v8.1 sitzt 8 mm weiter vorn als das STL (Front v11: Akku 8 mm vor, 19.11.)"}
+  deckel_mod: rumpf/v5/deckel_mod.stl
+  front_hohl: rumpf/v5/front_hohl.stl                   # Front v11.2
+  halter_oben: rumpf/v5/tablett_oben.stl                # druckpakete.py 15.11.: „Halter oben (tablett_oben)“
+  pi_traeger: rumpf/v5/traeger_unten.stl                # „Pi-Träger (traeger_unten)“
+  jetson_rahmen: rumpf/v5/jetson_rahmen.stl
+  jochblende_links: rumpf/v5/jochblende_links.stl
+  jochblende_rechts: rumpf/v5/jochblende_rechts.stl
+  notaus_rahmen_tpu: rumpf/v5/notaus_rahmen_tpu.stl
+  notaus_zuglasche_tpu: rumpf/v5/notaus_zuglasche_tpu.stl
+  rucksack_wanne: rumpf/v5/rucksack_wanne.stl
+  rueckenhaube: rumpf/v5/rueckenhaube.stl               # ohne LED-Anzeige (20.11.); rueckenhaube_fase ist nur Variante
+  schulterdeckel_links: rumpf/v5/schulterdeckel_links.stl
+  schulterdeckel_rechts: rumpf/v5/schulterdeckel_rechts.stl
+  schulterjoch: rumpf/v5/schulterjoch.stl
+  trunk_top_mod: rumpf/v5/trunk_top_mod.stl
+  xt60_buegel: rumpf/v5/xt60_buegel.stl
+  xt60_buegel_werkstatt: rumpf/v5/xt60_buegel_werkstatt.stl
+
+kopf:                                    # Körper head_assembly, koord kopf; Kopf v2 = aktueller Druckstand (08.11.)
+  kopfschale_unten: kopf/kopfschale_unten_v2.stl        # Schale v2 mit angeformter Trägerplatte (11.11.)
+  kopfdeckel: kopf/kopfdeckel_v5.stl
+  bodenplatte_kopf: kopf/bodenplatte_v5.stl
+  schallwand_links: kopf/schallwand_links_v5.stl
+  schallwand_rechts: kopf/schallwand_rechts_v5.stl
+  gesichtsblende: kopf/gesichtsblende_v5.stl
+  kamera_klemme: kopf/kamera_klemme_v5.stl
+  head_roll_mount: kopf/head_roll_mount_momo.stl        # Roll-Halter Momo (08.11.), Original-Lage im Kopf
+
+kopf_v5_alt:                             # nur für die Wiegung W3 (alter Druck, gilt bis zum Neudruck), nicht im Modell
+  kopfschale_unten: kopf/kopfschale_unten_v5.stl
+  traeger_kopf: kopf/traeger_kopf_v5.stl                # damals eigenes, eingeklebtes Teil
+  material: XPETG # Kopf v5 in XPETG Matt gedruckt
+
+antenne:                                 # je Seite; Welle, Hülse und Nabe drehen mit (Welle am Horn, Hülse im Innenring)
+  antenne_welle: {links: kopf/antenne_welle_v5.stl, rechts: kopf/antenne_welle_rechts_v5.stl}
+  antenne_huelse: {links: kopf/antenne_huelse_v5.stl, rechts: kopf/antenne_huelse_rechts_v5.stl}
+  antenne_nabe: {links: kopf/antenne_nabe_v5.stl, rechts: kopf/antenne_nabe_rechts_v5.stl}
+  kugel_antenne: {netz: kopf/antenne_kugel_tpu_v5.stl, versatz_kopf_mm: [-49.6, 40.0, 334.5], namen: [kugel_antenne_1, kugel_antenne_2]}
+
+oberschenkel:                            # Oberschenkel-Abdeckung S1 (Entscheidung 25.11.), koord welt, ersetzt left_cache/right_cache
+  oberschenkel_S1_links: {netz: oberschenkel/oberschenkel_S1_links.stl, koerper: knee_and_ankle_assembly}
+  oberschenkel_S1_rechts: {netz: oberschenkel/oberschenkel_S1_rechts.stl, koerper: knee_and_ankle_assembly_3}
+  kollision: quader                      # Hüllquader im Körper als Kollision (Boden, Möbel), Masse kommt aus den Teilen
+
+arme:                                    # arme_v7/<name>_<seite>.stl, Glied aus arme_v7/gelenke_v7.json
+  ordner: arme_v7
+  gelenke: arme_v7/gelenke_v7.json
+
+# Original-Druckteile aus dem URDF, die an Momo nicht verbaut sind (fehlen im Modell, Masse und Sichtnetz)
+nicht_montiert: [left_cache, right_cache] # an Momo sitzen die Oberschenkel-Abdeckungen S1
+nicht_im_roboter: [pendelarm_100mm, pendelarm_150mm, pendelarm_200mm, pruefstand_halter_sts3215, rueckenhaube_fase]

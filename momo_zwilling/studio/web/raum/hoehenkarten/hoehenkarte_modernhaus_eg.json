@@ -1,0 +1,22 @@
+{
+ "raum": "modernhaus",
+ "bereich": [
+  -12.5,
+  7.0,
+  -10.0,
+  6.0
+ ],
+ "raster": 0.05,
+ "form": [
+  321,
+  391
+ ],
+ "z_start": 1.6,
+ "z_ende": -1.0,
+ "momo_start": [
+  2.6,
+  2.4,
+  0.48
+ ],
+ "hinweis": "Höhe in m relativ zu Momos Boden (z = 0); Zeile j = y0 + j·raster, Spalte i = x0 + i·raster"
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momo Studio</title>
+<!-- Startbildschirm der App (Entwurf abgenommen 29.11.2026). Läuft ohne Momo-Dienst und ohne Netz (Unreal lädt ihn als Datei,
+     bevor der Dienst bereit ist): Koreva → Unreal → Momo wacht auf, Ladebalken die ganze Zeit, Töne aus ton.js.
+     Unreal meldet den echten Stand mit momoStand("Text", 0…1) und am Ende momoFertig(); fehlt das, läuft der Ablauf allein. -->
+<style>
+@font-face{font-family:"Unbounded";src:url(unbounded-latin-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Momo Text";src:url(bvp-latin-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Momo Text";src:url(bvp-latin-600.woff2) format("woff2");font-weight:600}
+html,body{margin:0;height:100%;background:#050607;overflow:hidden;cursor:default;user-select:none}
+.feld{position:fixed;inset:0;display:grid;place-items:center;transition:opacity .7s ease}
+.feld.weg{opacity:0}
+.buehne{position:relative;width:1440px;height:900px;flex:none;font-family:"Momo Text",system-ui,sans-serif;color:#e8f0f2}
+/* Ablauf 14 s, einmal: 0–29 % Koreva, 29–55 % Unreal, 57–100 % Momo */
+@keyframes koreva{0%{opacity:0;transform:translateX(0);filter:none}2%{opacity:.9;transform:translateX(-14px) skewX(-8deg);filter:drop-shadow(6px 0 0 rgba(255,40,90,.8)) drop-shadow(-6px 0 0 rgba(40,240,255,.8))}
+3%{opacity:.15;transform:translateX(10px)}4%{opacity:1;transform:translateX(-4px) skewX(4deg);filter:drop-shadow(-4px 0 0 rgba(255,40,90,.7)) drop-shadow(4px 0 0 rgba(40,240,255,.7))}
+5%{opacity:.4;transform:translateX(6px)}6.5%{opacity:1;transform:translateX(0);filter:drop-shadow(2px 0 0 rgba(255,40,90,.5)) drop-shadow(-2px 0 0 rgba(40,240,255,.5))}
+9%{opacity:1;transform:none;filter:none}17%{opacity:1;transform:none;filter:none}17.6%{opacity:.7;transform:translateX(5px);filter:drop-shadow(-3px 0 0 rgba(255,40,90,.6)) drop-shadow(3px 0 0 rgba(40,240,255,.6))}
+18.2%{opacity:1;transform:none;filter:none}25%{opacity:1;transform:scale(1)}29%{opacity:0;transform:scale(1.04)}100%{opacity:0}}
+@keyframes blatt{0%{opacity:0;transform:rotateY(-90deg) scale(.7)}3%{opacity:1}12%{transform:rotateY(360deg) scale(1)}25%{opacity:1;transform:rotateY(360deg) scale(1)}29%{opacity:0;transform:rotateY(360deg) scale(1.04)}100%{opacity:0;transform:rotateY(360deg)}}
+@keyframes kRing{0%,8%{opacity:0;transform:scale(.5)}12%{opacity:.7;transform:scale(1)}18%{opacity:0;transform:scale(1.8)}100%{opacity:0}}
+@keyframes kSchein{0%,9%{opacity:0}13%{opacity:1}22%{opacity:.25}29%,100%{opacity:0}}
+@keyframes kGlanz{0%,12%{transform:translateX(-120px);opacity:0}13%{opacity:.9}19%{transform:translateX(160px);opacity:0}100%{opacity:0}}
+@keyframes scan{0%,2%{opacity:0;top:0}4%{opacity:.6;top:30%}8%{opacity:0;top:80%}100%{opacity:0}}
+@keyframes ue{0%,29%{opacity:0;transform:scale(.6) rotate(-40deg)}36%{opacity:1;transform:scale(1.04) rotate(0deg)}39%{transform:scale(1) rotate(0deg)}50%{opacity:1;transform:scale(1)}55%{opacity:0;transform:scale(1.08)}100%{opacity:0}}
+@keyframes ring{0%,31%{opacity:0;transform:scale(.4)}37%{opacity:.7;transform:scale(1)}44%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
+@keyframes ueText{0%,37%{opacity:0;letter-spacing:12px}43%{opacity:1;letter-spacing:4px}50%{opacity:1}55%{opacity:0}100%{opacity:0}}
+@keyframes glanz{0%,37%{transform:translateX(-220px);opacity:0}38%{opacity:.9}45%{transform:translateX(220px);opacity:0}100%{opacity:0}}
+@keyframes momoRein{0%,56%{opacity:0;transform:translateY(260px) scale(.55)}58%{opacity:1}61.5%{transform:translateY(-18px) scale(1.04)}63.5%{transform:translateY(6px) scale(.99)}65%,100%{opacity:1;transform:none}}
+@keyframes atem{0%,63%{translate:0 0}70%{translate:0 6px}77%{translate:0 0}82%{translate:0 6px}86%{translate:0 -12px}90%,100%{translate:0 0}}
+@keyframes antL{0%,66%{transform:rotate(-122deg)}88%,100%{transform:rotate(-9deg)}}
+@keyframes antR{0%,66%{transform:rotate(122deg)}88%,100%{transform:rotate(9deg)}}
+@keyframes zu{0%,86%{opacity:1}87.5%,100%{opacity:0}}
+@keyframes auf{0%,87%{opacity:0;transform:scaleY(.1)}89%{opacity:1;transform:scaleY(1)}95%{transform:scaleY(1)}96%{transform:scaleY(.12)}97%,100%{transform:scaleY(1)}}
+@keyframes mund{0%,89%{opacity:0}92%,100%{opacity:1}}
+@keyframes kugel{0%,100%{opacity:1}}
+@keyframes zAus{0%,64%{opacity:0}66%,78%{opacity:1}80%,100%{opacity:0}}
+@keyframes zzz{0%{opacity:0;transform:translate(0,0) scale(.7)}25%{opacity:.85}70%{opacity:0;transform:translate(30px,-70px) scale(1.25)}100%{opacity:0}}
+@keyframes schein{0%,84%{opacity:0}92%,100%{opacity:.8}}
+@keyframes titel{0%,62%{opacity:0;transform:translateY(14px)}68%,100%{opacity:1;transform:none}}
+@keyframes ladeText{0%,2%{opacity:0}4%,100%{opacity:1}}
+@keyframes folge{0%{background-position:0 0;opacity:1;animation-timing-function:step-end}66.00%{background-position:0px 0px;opacity:1;animation-timing-function:step-end}67.47%{background-position:-520px 0px;opacity:1;animation-timing-function:step-end}68.93%{background-position:-1040px 0px;opacity:1;animation-timing-function:step-end}70.40%{background-position:-1560px 0px;opacity:1;animation-timing-function:step-end}71.87%{background-position:0px -430px;opacity:1;animation-timing-function:step-end}73.33%{background-position:-520px -430px;opacity:1;animation-timing-function:step-end}74.80%{background-position:-1040px -430px;opacity:1;animation-timing-function:step-end}76.27%{background-position:-1560px -430px;opacity:1;animation-timing-function:step-end}77.73%{background-position:0px -860px;opacity:1;animation-timing-function:step-end}79.20%{background-position:-520px -860px;opacity:1;animation-timing-function:step-end}80.67%{background-position:-1040px -860px;opacity:1;animation-timing-function:step-end}82.13%{background-position:-1560px -860px;opacity:1;animation-timing-function:step-end}83.60%{background-position:0px -1290px;opacity:1;animation-timing-function:step-end}85.07%{background-position:-520px -1290px;opacity:1;animation-timing-function:step-end}86.53%{background-position:-1040px -1290px;opacity:1;animation-timing-function:step-end}88%{background-position:-1560px -1290px;opacity:1}88.4%,95%{background-position:-1560px -1290px;opacity:0}95.6%,96.6%{background-position:-1560px -1290px;opacity:1}97.2%,100%{background-position:-1560px -1290px;opacity:0}}
+@keyframes augen{0%,87%{opacity:0}88%,95%{opacity:1}95.6%,96.6%{opacity:0}97.2%,100%{opacity:1}}
+.lauf{animation-duration:14s;animation-fill-mode:both;animation-iteration-count:1}
+.koreva{animation-name:koreva;animation-timing-function:linear}
+.blatt{animation-name:blatt;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+.kRing{animation-name:kRing;animation-timing-function:ease-out}.kSchein{animation-name:kSchein;animation-timing-function:ease-out}
+.kGlanz{animation-name:kGlanz}.scan{animation-name:scan;animation-timing-function:linear}
+.ue{animation-name:ue;animation-timing-function:cubic-bezier(.2,.9,.2,1)}.ring{animation-name:ring;animation-timing-function:ease-out}
+.ueText{animation-name:ueText;animation-timing-function:ease-out}.glanz{animation-name:glanz}
+.momo{animation-name:momoRein;animation-timing-function:cubic-bezier(.2,.8,.2,1)}.atem{animation-name:atem}
+.ant-l{transform-box:fill-box;transform-origin:50% 100%;animation-name:antL;animation-timing-function:cubic-bezier(.45,0,.35,1)}
+.ant-r{transform-box:fill-box;transform-origin:50% 100%;animation-name:antR;animation-timing-function:cubic-bezier(.45,0,.35,1)}
+.zu{animation-name:zu;animation-timing-function:linear}
+.auf{transform-box:fill-box;transform-origin:50% 50%;animation-name:auf;animation-timing-function:ease-out}
+.mund{animation-name:mund}.kugel{animation-name:kugel}.zwrap{animation-name:zAus;animation-timing-function:linear}
+.schein{animation-name:schein}.titel{animation-name:titel}.ladeText{animation-name:ladeText;animation-timing-function:linear}
+.kopf-folge{animation-name:folge}.kopf-wach{animation-name:augen;animation-timing-function:linear}
+.z1{animation:zzz 2.6s ease-out infinite}.z2{animation:zzz 2.6s ease-out .9s infinite}
+.balken{height:2px;background:#5fd4cf;width:0;transition:width .6s cubic-bezier(.4,.1,.3,1)}
+.status{font-size:12px;color:#5d6e72;min-width:240px;white-space:nowrap;transition:opacity .25s}
+</style>
+</head>
+<body>
+<div class="feld" id="feld">
+<div class="buehne" id="buehne">
+
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:34px;perspective:900px">
+<div style="position:relative;width:132px;height:136px">
+<div class="kRing lauf" style="position:absolute;left:-14px;top:-12px;width:160px;height:160px;border-radius:50%;border:2px solid rgba(255,255,255,.6)"></div>
+<div class="kSchein lauf" style="position:absolute;left:-60px;top:-58px;width:252px;height:252px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 65%)"></div>
+<img class="blatt lauf" src="koreva_blatt.png" alt="" style="width:132px;height:136px;display:block">
+<div style="position:absolute;inset:0;border-radius:50%;overflow:hidden"><div class="kGlanz lauf" style="position:absolute;top:-20px;bottom:-20px;width:46px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg)"></div></div>
+</div>
+<img class="koreva lauf" src="koreva_schrift.png" alt="Koreva eG" style="width:300px;height:auto;display:block">
+</div>
+<div class="scan lauf" style="position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)"></div>
+
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+<div style="position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center">
+<div class="ring lauf" style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.6)"></div>
+<img class="ue lauf" src="unreal_logo.svg" alt="Unreal Engine" style="width:170px;height:170px;display:block">
+<div style="position:absolute;inset:0;border-radius:50%;overflow:hidden"><div class="glanz lauf" style="position:absolute;top:-20px;bottom:-20px;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)"></div></div>
+</div>
+<div class="ueText lauf" style="font-size:15px;font-weight:600;color:#f2f2f2;letter-spacing:4px">POWERED BY UNREAL ENGINE</div>
+</div>
+
+<div class="schein lauf" style="position:absolute;left:470px;top:90px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(95,212,207,.30) 0%,rgba(95,212,207,0) 68%)"></div>
+<!-- Momo aus dem Zwilling-Modell (MJCF) gerendert: Antennen drehen um ihr echtes Gelenk, 130° nach hinten (schläft) bis 0° (wach).
+     Bilder: momo_antennen.jpg (16 Schritte als 4 × 4 Bilder, Augen zu), momo_wach.jpg (Augen auf); Quelle 09_code/unreal/intro_momo_rendern.py -->
+<div class="momo lauf" id="momo" style="position:absolute;left:460px;top:120px;width:520px;height:430px">
+<div class="atem lauf" style="position:relative;width:520px;height:430px">
+<div class="kopf-folge lauf" style="position:absolute;inset:0;background:url(momo_antennen.jpg) 0 0/2080px 1720px no-repeat;mix-blend-mode:lighten"></div>
+<img class="kopf-wach lauf" src="momo_wach.jpg" alt="Momo" style="position:absolute;inset:0;width:520px;height:430px;mix-blend-mode:lighten">
+<div class="zwrap lauf" style="position:absolute;left:390px;top:120px">
+<div class="z1" style="position:absolute;left:0;top:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:26px;color:#5fd4cf">z</div>
+<div class="z2" style="position:absolute;left:16px;top:-22px;font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;color:#5fd4cf">z</div>
+</div>
+</div>
+</div>
+<div class="titel lauf" style="position:absolute;left:0;right:0;top:575px;display:flex;justify-content:center">
+<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:56px;letter-spacing:-1px;color:#f2f7f7">Momo Studio</h1>
+</div>
+
+<div class="ladeText lauf" style="position:absolute;left:40px;right:40px;bottom:30px;display:flex;align-items:center;gap:16px">
+<span class="status" id="status">Physik wird gestartet …</span>
+<div style="flex:1;height:2px;background:#151b1e;overflow:hidden"><div class="balken" id="balken"></div></div>
+<span style="font-size:12px;color:#3f4d50" id="version"></span>
+</div>
+</div>
+</div>
+<script src="ton.js"></script>
+<script>
+(function () {
+  'use strict';
+  const q = new URLSearchParams(location.search);
+  const DAUER = 14000, start = performance.now();
+  let gespielt = false;                                            // false, 'webaudio' oder 'unreal'
+  const feld = document.getElementById('feld'), buehne = document.getElementById('buehne');
+  const statusEl = document.getElementById('status'), balken = document.getElementById('balken');
+  if (q.get('version')) document.getElementById('version').textContent = q.get('version');
+
+  function einpassen() {                                           // Bühne 1440 × 900 ins Fenster einpassen
+    const s = Math.min(innerWidth / 1440, innerHeight / 900);
+    buehne.style.zoom = s;                                       // zoom statt transform: Schrift und Bilder in echten Bildpunkten, nicht hochskaliert
+  }
+  addEventListener('resize', einpassen); einpassen();
+
+  // Ladestand: echte Meldungen von Unreal haben Vorrang, sonst wandert der Text mit dem Ablauf
+  const TEXTE = ['Physik wird gestartet …', 'Momo-Modell wird geladen …', 'Welt wird aufgebaut …', 'Shader werden vorbereitet …',
+    'Lernstand wird gelesen …', 'Studio wird verbunden …', 'Momo wacht auf …'];
+  let echt = null, anteil = 0, fertig = false;
+  function zeigen(text) { if (statusEl.textContent !== text) statusEl.textContent = text; }
+  function takt() {
+    const t = performance.now() - start;
+    const ablauf = Math.min(1, t / DAUER);
+    if (!echt) zeigen(TEXTE[Math.min(TEXTE.length - 1, Math.floor(ablauf * TEXTE.length))]);
+    const ziel = fertig ? 1 : Math.max(anteil * 0.98, Math.min(0.94, ablauf * 0.94));
+    balken.style.width = (ziel * 100).toFixed(1) + '%';
+    if (!fertig) setTimeout(takt, 120);
+  }
+  takt();
+  window.momoStand = function (text, a) { echt = text || echt; if (text) zeigen(text); if (typeof a === 'number') anteil = Math.max(anteil, Math.min(1, a)); };
+  window.momoFertig = function () {                                // Unreal: Welt und Studio sind bereit
+    if (fertig) return;
+    const rest = Math.max(0, (q.has('kurz') ? 3000 : DAUER) - (performance.now() - start));
+    setTimeout(() => {
+      fertig = true; zeigen('Bereit'); balken.style.width = '100%';
+      setTimeout(() => feld.classList.add('weg'), 450);
+      setTimeout(() => { document.title = 'momo:fertig'; }, 1250);   // Unreal lädt dann das Studio in dasselbe Fenster
+    }, rest);
+  };
+  function ueberspringen() {                                       // Klick oder Taste: sofort zum Ende des Ablaufs
+    document.querySelectorAll('.lauf').forEach(e => { e.style.animationDelay = '-' + (DAUER / 1000) + 's'; });
+    if (gespielt === 'unreal') document.title = 'momo:still';
+  }
+  addEventListener('pointerdown', ueberspringen);
+  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') ueberspringen(); });
+
+  // Töne (ton.js): im Browser über WebAudio. In der App (?app=1) spielt Unreal momo_intro.wav, weil CEF WebAudio ohne Klick
+  // stumm lässt: die Seite meldet „momo:ton:<Sekunden seit Start>“ im Titel, „momo:still“ beim Überspringen hält den Ton an.
+  if (q.has('stumm')) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  function perUnreal() { if (!gespielt) { gespielt = 'unreal'; document.title = 'momo:ton:' + ((performance.now() - start) / 1000).toFixed(2); } }
+  if (q.has('app') || !AC || !window.momoTon) { perUnreal(); return; }
+  const ac = new AC();
+  ac.resume().catch(() => {});
+  setTimeout(() => {
+    if (ac.state !== 'running') { ac.close().catch(() => {}); perUnreal(); return; }
+    gespielt = 'webaudio';
+    window.momoTon(ac, ac.destination, ac.currentTime - (performance.now() - start) / 1000);
+  }, 150);
+})();
+</script>
+</body>
+</html>

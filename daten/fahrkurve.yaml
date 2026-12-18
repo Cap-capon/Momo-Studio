@@ -1,0 +1,16 @@
+# Knüppel → Fahrbefehl, gemeinsam für Studio und (später) echten Momo (
+# Vollausschlag = schnell, stufenlos“). Gelesen von momo_zwilling/fahrkurve.py (ohne Abhängigkeiten, auch fürs Gehirn).
+# Knüppel −1 … 1  →  Totzone  →  Kurve y = (1 − expo)·x + expo·x³ (langsamer Bereich fein dosierbar)  →  × Höchsttempo
+# →  Rampe (höchstens so viel Änderung je Sekunde, gegen Ruckeln).
+totzone: 0.06            # Anteil des Knüppelwegs ohne Wirkung (Studio: pad.js hat noch eine eigene von 0,12)
+expo: 0.5                # 0 = linear, 1 = rein kubisch
+expo_wz: 0.0             # Drehen linear: die heutigen Policies drehen erst ab etwa 0,3 rad/s sicher (bis Stufe 12.6 langsames Drehen gelernt hat)
+hoechst:                 # Höchsttempo bei Vollausschlag = trainierte Spanne der laufenden Policy (Stufe 31, R19b 50,5M:
+  vx_vor: 0.22           # m/s (vorher 0,30: außerhalb des Trainierten, Policy kam nur auf 0,21 und zog nach links)
+  vx_zurueck: 0.15       # m/s
+  vy: 0.11               # m/s
+  wz: 1.0                # rad/s (trainiert ±1,1; Rückenmark ±1,0)
+rampe:                   # höchste Änderung je Sekunde
+  vx: 0.8                # m/s²
+  vy: 0.8                # m/s²
+  wz: 4.0                # rad/s²

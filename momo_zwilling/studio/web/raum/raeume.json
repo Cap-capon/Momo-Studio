@@ -1,0 +1,1350 @@
+{
+  "hinweis": "Studio-Räume (nur Bild, Physik bleibt in welt.py/MuJoCo). Meter, z oben, Momo startet im Ursprung und schaut in +x. Wände zeigen nach innen und sind von außen durchsichtig. Licht für zimmer und halle wird mit blender_backen.py vorab gerechnet (glb/<raum>.glb), draussen ist live. Stand 26.11.2026 17:45: Zimmer 9 × 7 m, Halle 30 × 18 × 10 m, Holzboden, helle Wände, große Fenster und Oberlichter, warmes Tageslicht. boden.hell/wand.hell hellen die Texturen auf, belichtung zeigt das gerechnete Licht heller, momo_sonne/momo_himmel = Licht auf Momo.",
+  "zimmer": {
+    "gebacken": true,
+    "boden": {
+      "textur": "laminate_floor_02",
+      "wdh": [
+        4.5,
+        3.5
+      ],
+      "x": [
+        -4.5,
+        4.5
+      ],
+      "y": [
+        -3.5,
+        3.5
+      ],
+      "hell": 1.3
+    },
+    "wand": {
+      "farbe": [
+        0.9,
+        0.9,
+        0.89
+      ],
+      "hoehe": 2.8
+    },
+    "fenster": [
+      {
+        "wand": "x+",
+        "mitte": -1.5,
+        "breite": 2.4,
+        "unten": 0.0,
+        "hoehe": 2.5
+      },
+      {
+        "wand": "x+",
+        "mitte": 1.5,
+        "breite": 2.4,
+        "unten": 0.0,
+        "hoehe": 2.5
+      },
+      {
+        "wand": "y-",
+        "mitte": -1.8,
+        "breite": 2.6,
+        "unten": 0.0,
+        "hoehe": 2.5
+      },
+      {
+        "wand": "y-",
+        "mitte": 2.2,
+        "breite": 1.6,
+        "unten": 0.0,
+        "hoehe": 2.5
+      }
+    ],
+    "decke": true,
+    "teppich": {
+      "farbe": [
+        0.72,
+        0.71,
+        0.68
+      ],
+      "groesse": [
+        2.6,
+        1.8
+      ],
+      "pos": [
+        -3.0,
+        0.0
+      ]
+    },
+    "modelle": [
+      {
+        "name": "modern_ceiling_lamp_01",
+        "pos": [
+          -2.85,
+          0.0,
+          1.33
+        ],
+        "dreh": 0,
+        "polyhaven": "modern_ceiling_lamp_01"
+      },
+      {
+        "name": "modern_coffee_table_01",
+        "pos": [
+          -2.85,
+          0.0,
+          0.0
+        ],
+        "dreh": 0,
+        "polyhaven": "modern_coffee_table_01"
+      },
+      {
+        "name": "modern_arm_chair_01",
+        "pos": [
+          -1.75,
+          1.0,
+          0.0
+        ],
+        "dreh": -115,
+        "polyhaven": "modern_arm_chair_01",
+        "farbe": {
+          "pillow": [
+            0.7,
+            0.67,
+            0.61
+          ]
+        }
+      },
+      {
+        "name": "side_table_01",
+        "pos": [
+          -4.0,
+          1.55,
+          0.0
+        ],
+        "dreh": 0,
+        "polyhaven": "side_table_01"
+      },
+      {
+        "name": "modern_wooden_cabinet",
+        "pos": [
+          -1.2,
+          3.22,
+          0.0
+        ],
+        "dreh": 0,
+        "polyhaven": "modern_wooden_cabinet"
+      },
+      {
+        "name": "ceramic_vase_01",
+        "pos": [
+          -1.9,
+          3.22,
+          0.68
+        ],
+        "dreh": 0,
+        "polyhaven": "ceramic_vase_01"
+      },
+      {
+        "name": "potted_plant_04",
+        "pos": [
+          -0.4,
+          3.22,
+          0.68
+        ],
+        "dreh": 0,
+        "polyhaven": "potted_plant_04"
+      },
+      {
+        "name": "wooden_display_shelves_01",
+        "pos": [
+          1.9,
+          3.3,
+          0.0
+        ],
+        "dreh": 90,
+        "polyhaven": "wooden_display_shelves_01"
+      },
+      {
+        "name": "hanging_picture_frame_02",
+        "pos": [
+          -4.47,
+          0.0,
+          1.55
+        ],
+        "dreh": 90,
+        "polyhaven": "hanging_picture_frame_02"
+      },
+      {
+        "name": "book_encyclopedia_set_01",
+        "pos": [
+          -4.12,
+          1.45,
+          0.55
+        ],
+        "dreh": 0,
+        "polyhaven": "book_encyclopedia_set_01"
+      }
+    ],
+    "hdri": "anniversary_lounge",
+    "hdri_staerke": 0.6,
+    "himmel_hinter_fenster": "eilenriede_park",
+    "sonne": {
+      "richtung": [
+        -0.7,
+        0.45,
+        -0.55
+      ],
+      "staerke": 5.5,
+      "farbe": [
+        1.0,
+        0.93,
+        0.82
+      ]
+    },
+    "lampen": [
+      {
+        "pos": [
+          -2.9,
+          0.0,
+          1.4
+        ],
+        "staerke": 40,
+        "farbe": [
+          1.0,
+          0.88,
+          0.75
+        ]
+      }
+    ],
+    "hintergrund": "#dfe6ea",
+    "flaechenlichter": [
+      {
+        "pos": [
+          1.0,
+          0.0,
+          2.95
+        ],
+        "groesse": [
+          2.4,
+          1.4
+        ],
+        "staerke": 240
+      },
+      {
+        "pos": [
+          -2.6,
+          0.0,
+          2.95
+        ],
+        "groesse": [
+          1.8,
+          1.4
+        ],
+        "staerke": 160
+      }
+    ],
+    "belichtung": 1.0,
+    "momo_sonne": 0.85,
+    "momo_himmel": 0.3,
+    "decke_farbe": [
+      0.9,
+      0.9,
+      0.89
+    ],
+    "leiste_farbe": [
+      0.88,
+      0.88,
+      0.87
+    ],
+    "fensterrahmen": {
+      "farbe": [
+        0.05,
+        0.05,
+        0.055
+      ],
+      "staerke": 0.05,
+      "tiefe": 0.1,
+      "feld": 1.3
+    },
+    "glb_modelle": [
+      {
+        "datei": "GlamVelvetSofa",
+        "pos": [
+          -3.85,
+          0.0,
+          0.0
+        ],
+        "dreh": 90,
+        "material": {
+          "GlamVelvetSofa_fabric": "GlamVelvetSofa_fabric_champagne"
+        },
+        "farbe": {
+          "fabric": [
+            0.62,
+            0.58,
+            0.52
+          ]
+        }
+      },
+      {
+        "datei": "DiffuseTransmissionPlant",
+        "pos": [
+          -4.05,
+          -3.05,
+          0.0
+        ],
+        "dreh": 30,
+        "skala": 1.3,
+        "ohne": [
+          "firefly"
+        ]
+      },
+      {
+        "datei": "DiffuseTransmissionPlant",
+        "pos": [
+          4.0,
+          3.0,
+          0.0
+        ],
+        "dreh": 160,
+        "skala": 1.3,
+        "ohne": [
+          "firefly"
+        ]
+      },
+      {
+        "datei": "DiffuseTransmissionPlant",
+        "pos": [
+          -4.05,
+          3.05,
+          0.0
+        ],
+        "dreh": 250,
+        "skala": 1.1,
+        "ohne": [
+          "firefly"
+        ]
+      }
+    ],
+    "bausteine": [],
+    "farbe_nach": {
+      "belichtung": 1.6,
+      "waerme": 0.015,
+      "kontrast": 1.08,
+      "saettigung": 1.15
+    }
+  },
+  "halle": {
+    "gebacken": true,
+    "boden": {
+      "textur": "concrete_floor_worn_001",
+      "wdh": [
+        10,
+        6
+      ],
+      "x": [
+        -15.0,
+        15.0
+      ],
+      "y": [
+        -9.0,
+        9.0
+      ],
+      "hell": 1.75
+    },
+    "wand": {
+      "farbe": [
+        0.86,
+        0.86,
+        0.85
+      ],
+      "hoehe": 10.0
+    },
+    "fenster": [
+      {
+        "wand": "y+",
+        "mitte": -10.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y+",
+        "mitte": -5.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y+",
+        "mitte": 0.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y+",
+        "mitte": 5.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y+",
+        "mitte": 10.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y-",
+        "mitte": -10.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y-",
+        "mitte": -5.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y-",
+        "mitte": 0.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y-",
+        "mitte": 5.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "y-",
+        "mitte": 10.0,
+        "breite": 4.6,
+        "unten": 0.8,
+        "hoehe": 6.4
+      },
+      {
+        "wand": "x+",
+        "mitte": 0.0,
+        "breite": 10.0,
+        "unten": 1.0,
+        "hoehe": 5.0
+      }
+    ],
+    "decke": true,
+    "linien": [
+      {
+        "x": [
+          -12.0,
+          12.0
+        ],
+        "y": -7.0,
+        "breite": 0.08,
+        "farbe": [
+          0.12,
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "x": [
+          -12.0,
+          12.0
+        ],
+        "y": 7.0,
+        "breite": 0.08,
+        "farbe": [
+          0.12,
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "x": -12.0,
+        "y": [
+          -7.0,
+          7.0
+        ],
+        "breite": 0.08,
+        "farbe": [
+          0.12,
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "x": 12.0,
+        "y": [
+          -7.0,
+          7.0
+        ],
+        "breite": 0.08,
+        "farbe": [
+          0.12,
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "x": 0.0,
+        "y": [
+          -7.0,
+          7.0
+        ],
+        "breite": 0.08,
+        "farbe": [
+          0.12,
+          0.35,
+          0.75
+        ]
+      },
+      {
+        "x": [
+          -8.0,
+          10.0
+        ],
+        "y": -1.1,
+        "breite": 0.08,
+        "farbe": [
+          0.9,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "x": [
+          -8.0,
+          10.0
+        ],
+        "y": 1.1,
+        "breite": 0.08,
+        "farbe": [
+          0.9,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "x": 2.0,
+        "y": [
+          -1.1,
+          1.1
+        ],
+        "breite": 0.05,
+        "farbe": [
+          0.9,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "x": 4.0,
+        "y": [
+          -1.1,
+          1.1
+        ],
+        "breite": 0.05,
+        "farbe": [
+          0.9,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "x": 6.0,
+        "y": [
+          -1.1,
+          1.1
+        ],
+        "breite": 0.05,
+        "farbe": [
+          0.9,
+          0.65,
+          0.1
+        ]
+      },
+      {
+        "x": 8.0,
+        "y": [
+          -1.1,
+          1.1
+        ],
+        "breite": 0.05,
+        "farbe": [
+          0.9,
+          0.65,
+          0.1
+        ]
+      }
+    ],
+    "modelle": [
+      {
+        "name": "plastic_crate_01",
+        "pos": [
+          -14.4,
+          -2.0,
+          0.0
+        ],
+        "dreh": 10,
+        "polyhaven": "plastic_crate_01"
+      },
+      {
+        "name": "plastic_crate_01",
+        "pos": [
+          -14.4,
+          2.0,
+          0.0
+        ],
+        "dreh": -10,
+        "polyhaven": "plastic_crate_01"
+      }
+    ],
+    "hdri": "aircraft_workshop_01",
+    "hdri_staerke": 0.5,
+    "himmel_hinter_fenster": "eilenriede_park",
+    "sonne": {
+      "richtung": [
+        -0.35,
+        -0.6,
+        -0.72
+      ],
+      "staerke": 4.0,
+      "farbe": [
+        1.0,
+        0.93,
+        0.82
+      ]
+    },
+    "flaechenlichter": [
+      {
+        "pos": [
+          -10.0,
+          -4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      },
+      {
+        "pos": [
+          -10.0,
+          4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      },
+      {
+        "pos": [
+          -3.4,
+          -4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      },
+      {
+        "pos": [
+          -3.4,
+          4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      },
+      {
+        "pos": [
+          3.4,
+          -4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      },
+      {
+        "pos": [
+          3.4,
+          4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      },
+      {
+        "pos": [
+          10.0,
+          -4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      },
+      {
+        "pos": [
+          10.0,
+          4.5,
+          9.6
+        ],
+        "groesse": [
+          4.0,
+          1.2
+        ],
+        "staerke": 1100
+      }
+    ],
+    "hintergrund": "#dfe6ea",
+    "belichtung": 1.0,
+    "momo_sonne": 0.85,
+    "momo_himmel": 0.3,
+    "decke_farbe": [
+      0.88,
+      0.88,
+      0.87
+    ],
+    "fensterrahmen": {
+      "farbe": [
+        0.05,
+        0.05,
+        0.055
+      ],
+      "staerke": 0.08,
+      "tiefe": 0.14,
+      "feld": 1.6
+    },
+    "glb_modelle": [
+      {
+        "datei": "DiffuseTransmissionPlant",
+        "pos": [
+          -14.4,
+          -8.4,
+          0
+        ],
+        "dreh": 20,
+        "skala": 1.6,
+        "ohne": [
+          "firefly"
+        ]
+      },
+      {
+        "datei": "DiffuseTransmissionPlant",
+        "pos": [
+          -14.4,
+          8.4,
+          0
+        ],
+        "dreh": 110,
+        "skala": 1.6,
+        "ohne": [
+          "firefly"
+        ]
+      },
+      {
+        "datei": "DiffuseTransmissionPlant",
+        "pos": [
+          14.4,
+          -8.4,
+          0
+        ],
+        "dreh": 200,
+        "skala": 1.6,
+        "ohne": [
+          "firefly"
+        ]
+      },
+      {
+        "datei": "DiffuseTransmissionPlant",
+        "pos": [
+          14.4,
+          8.4,
+          0
+        ],
+        "dreh": 290,
+        "skala": 1.6,
+        "ohne": [
+          "firefly"
+        ]
+      }
+    ],
+    "bausteine": [
+      {
+        "name": "paneel_y-",
+        "form": "quader",
+        "groesse": [
+          30.0,
+          0.025,
+          0.8
+        ],
+        "pos": [
+          0,
+          -8.987,
+          0
+        ],
+        "mat": "eiche",
+        "licht": 2048,
+        "fase": 0
+      },
+      {
+        "name": "paneel_y+",
+        "form": "quader",
+        "groesse": [
+          30.0,
+          0.025,
+          0.8
+        ],
+        "pos": [
+          0,
+          8.987,
+          0
+        ],
+        "mat": "eiche",
+        "licht": 2048,
+        "fase": 0
+      },
+      {
+        "name": "paneel_x-",
+        "form": "quader",
+        "groesse": [
+          0.025,
+          18.0,
+          0.8
+        ],
+        "pos": [
+          -14.987,
+          0,
+          0
+        ],
+        "mat": "eiche",
+        "licht": 1024,
+        "fase": 0
+      },
+      {
+        "name": "paneel_x+",
+        "form": "quader",
+        "groesse": [
+          0.025,
+          18.0,
+          0.8
+        ],
+        "pos": [
+          14.987,
+          0,
+          0
+        ],
+        "mat": "eiche",
+        "licht": 1024,
+        "fase": 0
+      },
+      {
+        "name": "bank_sitz",
+        "form": "quader",
+        "groesse": [
+          1.8,
+          0.4,
+          0.05
+        ],
+        "pos": [
+          -7.5,
+          8.55,
+          0.4
+        ],
+        "mat": "eiche",
+        "licht": 512
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          -8.25,
+          8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          -6.75,
+          8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_sitz",
+        "form": "quader",
+        "groesse": [
+          1.8,
+          0.4,
+          0.05
+        ],
+        "pos": [
+          0.0,
+          8.55,
+          0.4
+        ],
+        "mat": "eiche",
+        "licht": 512
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          -0.75,
+          8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          0.75,
+          8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_sitz",
+        "form": "quader",
+        "groesse": [
+          1.8,
+          0.4,
+          0.05
+        ],
+        "pos": [
+          7.5,
+          8.55,
+          0.4
+        ],
+        "mat": "eiche",
+        "licht": 512
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          6.75,
+          8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          8.25,
+          8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_sitz",
+        "form": "quader",
+        "groesse": [
+          1.8,
+          0.4,
+          0.05
+        ],
+        "pos": [
+          -7.5,
+          -8.55,
+          0.4
+        ],
+        "mat": "eiche",
+        "licht": 512
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          -8.25,
+          -8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          -6.75,
+          -8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_sitz",
+        "form": "quader",
+        "groesse": [
+          1.8,
+          0.4,
+          0.05
+        ],
+        "pos": [
+          7.5,
+          -8.55,
+          0.4
+        ],
+        "mat": "eiche",
+        "licht": 512
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          6.75,
+          -8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "bank_kufe",
+        "form": "quader",
+        "groesse": [
+          0.04,
+          0.38,
+          0.4
+        ],
+        "pos": [
+          8.25,
+          -8.55,
+          0
+        ],
+        "mat": "anthrazit",
+        "licht": 128,
+        "fase": 0.002
+      },
+      {
+        "name": "hregal_boden",
+        "form": "quader",
+        "groesse": [
+          0.4,
+          1.6,
+          0.025
+        ],
+        "pos": [
+          -14.78,
+          0,
+          0.05
+        ],
+        "mat": "weiss",
+        "licht": 256
+      },
+      {
+        "name": "hregal_boden",
+        "form": "quader",
+        "groesse": [
+          0.4,
+          1.6,
+          0.025
+        ],
+        "pos": [
+          -14.78,
+          0,
+          0.55
+        ],
+        "mat": "weiss",
+        "licht": 256
+      },
+      {
+        "name": "hregal_boden",
+        "form": "quader",
+        "groesse": [
+          0.4,
+          1.6,
+          0.025
+        ],
+        "pos": [
+          -14.78,
+          0,
+          1.05
+        ],
+        "mat": "weiss",
+        "licht": 256
+      },
+      {
+        "name": "hregal_boden",
+        "form": "quader",
+        "groesse": [
+          0.4,
+          1.6,
+          0.025
+        ],
+        "pos": [
+          -14.78,
+          0,
+          1.55
+        ],
+        "mat": "weiss",
+        "licht": 256
+      },
+      {
+        "name": "hregal_boden",
+        "form": "quader",
+        "groesse": [
+          0.4,
+          1.6,
+          0.025
+        ],
+        "pos": [
+          -14.78,
+          0,
+          1.975
+        ],
+        "mat": "weiss",
+        "licht": 256
+      },
+      {
+        "name": "hregal_seite",
+        "form": "quader",
+        "groesse": [
+          0.4,
+          0.025,
+          2.0
+        ],
+        "pos": [
+          -14.78,
+          -0.8,
+          0
+        ],
+        "mat": "weiss",
+        "licht": 256
+      },
+      {
+        "name": "hregal_seite",
+        "form": "quader",
+        "groesse": [
+          0.4,
+          0.025,
+          2.0
+        ],
+        "pos": [
+          -14.78,
+          0.8,
+          0
+        ],
+        "mat": "weiss",
+        "licht": 256
+      },
+      {
+        "name": "hregal_box",
+        "form": "quader",
+        "groesse": [
+          0.3,
+          0.4,
+          0.25
+        ],
+        "pos": [
+          -14.78,
+          -0.4,
+          0.075
+        ],
+        "mat": "stoff_grau",
+        "licht": 256
+      },
+      {
+        "name": "hregal_box",
+        "form": "quader",
+        "groesse": [
+          0.3,
+          0.4,
+          0.25
+        ],
+        "pos": [
+          -14.78,
+          0.3,
+          0.575
+        ],
+        "mat": "stoff_sand",
+        "licht": 256
+      },
+      {
+        "name": "hregal_ball",
+        "form": "zylinder",
+        "r": 0.11,
+        "h": 0.22,
+        "pos": [
+          -14.78,
+          0.3,
+          1.075
+        ],
+        "mat": "salbei",
+        "licht": 128
+      }
+    ],
+    "farbe_nach": {
+      "belichtung": 1.0,
+      "waerme": 0.01,
+      "kontrast": 1.06,
+      "saettigung": 1.08
+    }
+  },
+  "draussen": {
+    "gebacken": false,
+    "boden": {
+      "textur": "aerial_grass_rock",
+      "wdh_je_m": 0.25,
+      "groesse": 80
+    },
+    "weg": {
+      "textur": "gravel_floor",
+      "x": [
+        -7.0,
+        23.0
+      ],
+      "breite": 1.0
+    },
+    "modelle": [
+      {
+        "name": "boulder_01",
+        "pos": [
+          4.5,
+          3.2,
+          0.0
+        ],
+        "dreh": 30,
+        "polyhaven": "boulder_01"
+      },
+      {
+        "name": "planter_box_01",
+        "pos": [
+          -2.5,
+          2.6,
+          0.0
+        ],
+        "dreh": 0,
+        "polyhaven": "planter_box_01"
+      },
+      {
+        "name": "planter_box_01",
+        "pos": [
+          -1.6,
+          2.6,
+          0.0
+        ],
+        "dreh": 0,
+        "polyhaven": "planter_box_01"
+      },
+      {
+        "name": "wooden_picnic_table",
+        "pos": [
+          -3.5,
+          -3.2,
+          0.0
+        ],
+        "dreh": 20,
+        "polyhaven": "wooden_picnic_table"
+      }
+    ],
+    "hdri": "eilenriede_park",
+    "hdri_staerke": 1.0,
+    "sonne": {
+      "richtung": [
+        -0.55,
+        0.35,
+        -0.76
+      ],
+      "staerke": 3.0,
+      "farbe": [
+        1.0,
+        0.96,
+        0.88
+      ]
+    }
+  }
+}

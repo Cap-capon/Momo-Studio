@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Momo Studio</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #16181c; color: #e8eaed;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .mitte { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  img { width: 120px; height: 120px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0; }
+  #text { font-size: 14px; color: #9aa0a6; min-height: 1.4em; text-align: center; max-width: 80%; }
+  #fehler { display: none; white-space: pre-wrap; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; background: #0d0e10;
+    color: #f28b82; padding: 12px; border-radius: 8px; max-width: 86%; max-height: 40vh; overflow: auto; }
+  .punkt { display: inline-block; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #9aa0a6;
+    animation: p 1.2s infinite ease-in-out; }
+  .punkt:nth-child(2) { animation-delay: .2s } .punkt:nth-child(3) { animation-delay: .4s }
+  @keyframes p { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
+</style>
+</head>
+<body>
+<div class="mitte">
+  <img src="build/icon.png" alt="">
+  <h1>Momo Studio</h1>
+  <div id="punkte"><span class="punkt"></span><span class="punkt"></span><span class="punkt"></span></div>
+  <div id="text">Starte …</div>
+  <div id="fehler"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  window.momoStatus = (text, fehler) => {
+    document.getElementById("text").textContent = text;
+    if (fehler) {
+      document.getElementById("punkte").style.display = "none";
+      const f = document.getElementById("fehler"); f.style.display = "block"; f.textContent = fehler;
+    }
+  };
+  if (q.get("text")) momoStatus(q.get("text"));
+</script>
+</body>
+</html>

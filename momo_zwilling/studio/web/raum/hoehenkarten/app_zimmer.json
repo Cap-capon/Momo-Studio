@@ -1,0 +1,16 @@
+{
+ "raum": "zimmer",
+ "bereich": [
+  -10.0,
+  10.0,
+  -10.0,
+  10.0
+ ],
+ "raster": 0.05,
+ "form": [
+  401,
+  401
+ ],
+ "quelle": "App 2026.12.01-16.28.02",
+ "hinweis": "Höhe in m relativ zu Momos Boden; Zeile = y, Spalte = x"
+}

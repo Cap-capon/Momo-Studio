@@ -1,0 +1,17 @@
+Momo Studio – Koreva eG / elbe3D, Steffen Huntscha, 2026. Apache License 2.0.
+
+Based on Open Duck Mini v2 (https://github.com/apirrone/Open_Duck_Mini) and Open_Duck_Playground
+(https://github.com/apirrone/Open_Duck_Playground) by Antoine Pirrone, Apache License 2.0. playground_momo/ is a modified fork.
+projekt/: print parts and gestures of Momo (Apache 2.0); original Open Duck Mini parts remain Apache 2.0.
+momo_zwilling/studio/web/vendor/: three.js (MIT), Vue (MIT). momo_zwilling/studio/web/raum/: Poly Haven assets, CC0 1.0.
+momo_zwilling/studio/web/raum/modelle_glb/ (also baked into raum/glb/zimmer.glb and halle.glb), from the Khronos glTF Sample Assets
+(https://github.com/KhronosGroup/glTF-Sample-Assets): GlamVelvetSofa © Wayfair LLC, CC BY 4.0; DiffuseTransmissionPlant © DGG,
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); SheenChair © Wayfair LLC, CC0 1.0. Full list: raum/LIZENZ_UND_QUELLEN.txt.
+
+projekt/.../arme_v7/ and quelle_netze/: the STS3215 servo shape is from SO-ARM100 (https://github.com/TheRobotStudio/SO-ARM100), Apache
+License 2.0. The Jetson model is a simple shape of our own, not NVIDIA's CAD data.
+Fonts in projekt/09_code/inbetriebnahme/web/: Unbounded, Be Vietnam Pro, Space Grotesk, JetBrains Mono, SIL Open Font License 1.1, texts in
+web/lizenzen/. Other files there (GSAP, three.js, Vanta.js, Lucide, qrcode-generator): web/LIZENZEN.txt.
+momo_zwilling/studio/web/raum/hoehenkarten/: our own distance measurements. The scenes of the Unreal app are not part of this repository.
+momo_zwilling/studio/web/intro/: start screen of the Unreal app. Unreal and its logo are trademarks of Epic Games, Inc. and not covered by the
+Apache License. Other product names are trademarks of their owners and only describe compatibility.

@@ -1,0 +1,159 @@
+{
+ "hinweis": "Gemeinsame Beschreibung des Mockup-Zimmers für den Browser (raum_mockup.html) und Blender (blender_raum.py). Meter, z nach oben, Momo steht im Ursprung und schaut in +x. Drehung um z in Grad.",
+ "raum": {
+  "laenge": 5.0,
+  "breite": 4.2,
+  "hoehe": 2.6,
+  "fenster": {
+   "breite": 1.6,
+   "hoehe": 1.3,
+   "unten": 0.85
+  }
+ },
+ "hdri": "hdri/anniversary_lounge_2k.hdr",
+ "boden": "laminate_floor_02",
+ "boden_wdh": [
+  2.5,
+  2.1
+ ],
+ "wand": "beige_wall_001",
+ "wand_wdh": [
+  2.5,
+  1.3
+ ],
+ "teppich": {
+  "textur": "fabric_pattern_07",
+  "groesse": [
+   2.0,
+   1.4
+  ],
+  "pos": [
+   -0.35,
+   0.0
+  ],
+  "wdh": [
+   2,
+   1.4
+  ]
+ },
+ "modelle": [
+  {
+   "name": "Sofa_01",
+   "pos": [
+    -2.08,
+    0.0,
+    0.0
+   ],
+   "dreh": 90
+  },
+  {
+   "name": "CoffeeTable_01",
+   "pos": [
+    -1.15,
+    0.0,
+    0.0
+   ],
+   "dreh": 90
+  },
+  {
+   "name": "Shelf_01",
+   "pos": [
+    -0.4,
+    2.08,
+    0.0
+   ],
+   "dreh": 0
+  },
+  {
+   "name": "potted_plant_01",
+   "pos": [
+    1.75,
+    1.65,
+    0.0
+   ],
+   "dreh": 0
+  },
+  {
+   "name": "modern_ceiling_lamp_01",
+   "pos": [
+    -1.15,
+    0.0,
+    1.43
+   ],
+   "dreh": 0,
+   "haengt": true
+  }
+ ],
+ "sonne": {
+  "von": [
+   5.0,
+   -1.6,
+   3.2
+  ],
+  "nach": [
+   0.0,
+   0.3,
+   0.0
+  ],
+  "staerke": 3.0,
+  "farbe": [
+   1.0,
+   0.95,
+   0.88
+  ]
+ },
+ "lampe": {
+  "pos": [
+   -1.15,
+   0.0,
+   1.55
+  ],
+  "staerke": 40,
+  "farbe": [
+   1.0,
+   0.8,
+   0.6
+  ]
+ },
+ "kameras": {
+  "weit": {
+   "pos": [
+    2.15,
+    -1.85,
+    1.45
+   ],
+   "ziel": [
+    -0.6,
+    0.3,
+    0.45
+   ],
+   "fov": 42
+  },
+  "momo": {
+   "pos": [
+    0.85,
+    -0.62,
+    0.4
+   ],
+   "ziel": [
+    0.0,
+    0.0,
+    0.21
+   ],
+   "fov": 36
+  },
+  "nah": {
+   "pos": [
+    0.5,
+    -0.08,
+    0.37
+   ],
+   "ziel": [
+    0.0,
+    0.0,
+    0.33
+   ],
+   "fov": 36
+  }
+ }
+}

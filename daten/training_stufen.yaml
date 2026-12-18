@@ -1,0 +1,535 @@
+kopf:
+  hals_grad: [0, 0]
+  nicken_grad: [-20, 18]
+  gieren_grad: [-30, 30]
+  rollen_grad: [-12, 12]
+  tempo_rad_s: 1.0
+  laufen_faktor: 1.0      # Anteil des Ausschlags beim Laufen (Studio zeigt beim Laufen 0,25)
+arme:
+  schulter_nicken_grad: [-120, 30]   # − = nach vorn/oben
+  schulter_seit_grad: [8, 62]        # abspreizen
+  ellbogen_grad: [-110, 0]           # − = beugen
+  handgelenk_grad: [-45, 45]
+  greifer_grad: [-90, 0]             # − = auf
+  ecken_p: 0.3                       # Anteil Armstellungen mit jedem Gelenk am Rand
+stufen:
+  - nr: 2
+    name: Laufen mit bewegtem Kopf
+    kann: Kopf drehen ±30°, nicken 18° hoch und 20° runter, neigen ±12°, auch beim Laufen, ohne zu stürzen
+    schritte: 80000000
+    umgebung: {kopf_direkt: true}
+    pruefung: {stuerze: 0, weg_m: 0.8, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.15, 0.8], wechsel_s: 1.25}}
+  - nr: 3
+    name: Schubser und Arme beim Laufen
+    kann: bleibt stehen, wenn man ihn leicht anstößt; Arme frei bewegen und Gesten beim Laufen, Kopf dabei frei
+    basis: kette/stufe7
+    schritte: 150000000
+    # bis zur BAM: Stöße wie Stufe 4 (Training Grundeinstellung, Prüfung 0,3 m/s alle 5 s), Grenze 2
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, reward_config.scales.imitation: 0.3, gesten_dauer_range: [0.3, 1.5], gesten_ruhe_p: 0.15}
+    zufall: {reibung: [0.15, 1.2]}
+    pruefung: {stuerze: 2, weg_m: 0.8, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.15, 0.8], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 3.5
+    name: Kräftigere Schubser (3b)
+    kann: bleibt stehen, wenn man ihn kräftiger anstößt, mit Armen und Kopf in Bewegung
+    basis: kette/stufe3
+    schritte: 80000000
+    # bis zur BAM: Stöße wie Stufe 4, Grenze 2; die kräftigeren Stöße (Training 0,3–1,2, Prüfung 0,75 m/s alle 3 s) erst nach der BAM
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, gesten_dauer_range: [0.3, 1.5], gesten_ruhe_p: 0.15}
+    zufall: {reibung: [0.15, 1.2]}
+    pruefung: {stuerze: 2, weg_m: 0.8, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.15, 0.8], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 4
+    name: Untergründe
+    kann: läuft auf Teppich, Fliesen, Holz und Steinen, Kopf und Arme frei
+    basis: kette_stufe4_v2_20261126 # zweiter Durchgang: setzt auf dem ersten Stufe-4-Lauf auf, noch einmal 100 Mio.
+    schritte: 100000000
+    gelaende: {raster: 100, nordost: {art: uneben, hoehe: 0.010}, nordwest: {art: uneben, hoehe: 0.005}, suedwest: {art: uneben, hoehe: 0.008}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true}
+    zufall: {reibung: [0.25, 1.1], weich: [0.02, 0.06]}
+    pruefung: {stuerze: 2, weg_m: 0.6, kopf_wechsel: {richtungen: [45, 135, 225, 315], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}, boeden: {teppich: {reibung: 1.0, weich: 0.03}, fliesen: {reibung: 0.4, weich: 0.02}, holz: {reibung: 0.6, weich: 0.02}, steine: {reibung: 0.8, weich: 0.02}}}
+  - nr: 5
+    name: Kanten, Stufen und Schwellen
+    kann: steigt über Kanten und Stufen bis 2 cm und über Schwellen
+    basis: kette_stufe5_v1_20261126 # zweiter Durchgang: erster Lauf mit starken Stößen, jetzt Stöße wie Stufe 4
+    schritte: 100000000
+    gelaende: {quader: true, quader_bis: 3.0, raster: 100, nordost: {art: stufen, hoehe: 0.010, breite: 0.35}, nordwest: {art: stufen, hoehe: 0.020, breite: 0.45}, suedwest: {art: schwellen, hoehe: 0.015}, suedost: {art: uneben, hoehe: 0.010}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true} # Stöße wie Stufe 4 (Grundeinstellung 0,1–1,0 alle 5–10 s): stärkere erst nach der BAM
+    zufall: {reibung: [0.3, 1.3], weich: [0.02, 0.05]}
+    pruefung: {stuerze: 4, weg_m: 0.5, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 6
+    name: Schrägen
+    basis: kette/stufe5
+    kann: läuft Schrägen bis 12° hoch, runter und quer
+    schritte: 150000000
+    # Raster 100 und 4096 Umgebungen wie Stufe 4 (400er-Raster sprengte den Grafikspeicher); 2-cm-Stufen als echte Quader bis 3 m (6 Stück), damit die Kanten aus Stufe 5 nicht verlernt werden
+    gelaende: {raster: 100, quader: true, quader_bis: 3.0, nordost: {art: rampen, grad: 4}, nordwest: {art: rampen, grad: 8}, suedwest: {art: rampen, grad: 12}, suedost: {art: stufen, hoehe: 0.020, breite: 0.45}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true} # Stöße wie Stufe 4 (Grundeinstellung 0,1–1,0 alle 5–10 s): stärkere erst nach der BAM
+    zufall: {reibung: [0.3, 1.3], weich: [0.02, 0.05]}
+    pruefung: {stuerze: 2, weg_m: 0.5, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 6.2
+    name: Keilrampen mit Kante (6c)
+    kann: steigt Keilrampen wie im Studio (4–10°, harter Knick am Fuß und oben) vorwärts, schräg und rückwärts hoch und wieder herunter
+    # 10 Keile um die Mitte, je anders
+    # gedreht (hinauf, hinunter, quer), dazu Schwellen 1–3 cm. Läuft nach 12.6 (Warteschlange keilrampe auf trainingsrechner).
+    basis: kette/stufe12.6
+    schritte: 100000000
+    gelaende: {raster: 100, quader: true, quader_bis: 3.0, keile: [{neigung: 4, laenge: 0.6, breite: 0.5, pos: [0.95, 0.31], dreh: 18}, {neigung: 6, laenge: 0.6, breite: 0.5, pos: [1.06, 1.46], dreh: 234}, {neigung: 8, laenge: 0.6, breite: 0.5, pos: [0.0, 1.0], dreh: 180}, {neigung: 10, laenge: 0.6, breite: 0.5, pos: [-1.06, 1.46], dreh: 126}, {neigung: 5, laenge: 0.6, breite: 0.5, pos: [-0.95, 0.31], dreh: 342}, {neigung: 7, laenge: 0.6, breite: 0.5, pos: [-1.71, -0.56], dreh: 288}, {neigung: 9, laenge: 0.6, breite: 0.5, pos: [-0.59, -0.81], dreh: 234}, {neigung: 10, laenge: 0.6, breite: 0.5, pos: [-0.0, -1.8], dreh: 90}, {neigung: 6, laenge: 0.6, breite: 0.5, pos: [0.59, -0.81], dreh: 36}, {neigung: 8, laenge: 0.6, breite: 0.5, pos: [1.71, -0.56], dreh: 342}], nordost: {art: hindernisse, anzahl: 6, hoehe_bereich: [0.01, 0.03], saat: 31}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {reward_config.scales.sanft: -0.5, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, start_xy: 0.3}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [rampe]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stuerze: 1, weg_m: 0.4, keilrampe: {neigung: 8, laenge: 0.6, breite: 0.5, reibung: 0.6}}
+  - nr: 6.3
+    # Abgleich Studio ↔ Training, läuft nach 6.2 (Warteschlange studio_zusatz auf trainingsrechner)
+    name: Studio-Gelände – steil, glatt, rund (6d)
+    kann: geht Studio-Rampen mit weichem Fuß bis 15° hinauf, hinunter und quer, auch bei glattem Boden; steigt über runde Stangen und schräge Platten; schnelle Befehle, Kopf und Arme auch im Gelände
+    basis: kette/stufe6.2
+    schritte: 120000000
+    gelaende:
+      raster: 100
+      quader: true
+      quader_bis: 3.0
+      keile: {zufall: {anzahl: 6, neigung: [4, 15], laenge: 0.6, breite: 0.5}, fuss: 0.12, fuss_teile: 3}   # NEU: Fuß wie welt.py (dort 4 Stücke; hier 3, je Stück ein Netz mehr)
+      stangen: {anzahl: 6, durchmesser: [0.01, 0.04], laenge: 0.5}                                          # NEU
+      platten: {anzahl: 4, neigung: [5, 15], groesse: [0.3, 0.3], dicke: 0.02}                              # NEU
+      nordost: {art: stufen, hoehe: 0.030, breite: 0.4}
+      nordwest: {art: hindernisse, anzahl: 6, hoehe_bereich: [0.01, 0.04], saat: 41}
+      suedwest: {art: eben}
+      suedost: {art: eben}
+    umgebung: {reward_config.scales.sanft: -0.5, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, start_xy: 0.3, lin_vel_x: [-0.25, 0.35], lin_vel_y: [-0.25, 0.25], ang_vel_yaw: [-1.5, 1.5], langsam_p: 0.2, kommando_wechsel_range: [1.0, 5.0], gesten_dauer_range: [0.3, 1.0], kopf_wechsel_range: [0.3, 1.5], reward_config.scales.rumpf_lage: -5.0, reward_config.scales.seitschwanken: -2.0, reward_config.scales.fusshoehe: 1.0}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.15, 1.8], weich: [0.02, 0.04]}
+    studio_abnahme: [rampe, glatt]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung:
+      stuerze: 2
+      weg_m: 0.4
+      keilrampe: {neigung: 8, laenge: 0.6, breite: 0.5, reibung: 0.6, fuss: 0.12}
+      keilrampe_weitere: [{neigung: 8, reibung: 0.3}, {neigung: 12, reibung: 0.8}]             # NEU: mehrere Fälle
+      nur_messen: [{neigung: 8, reibung: 0.15}]                                                 # Steffens Welt, physikalisch grenzwertig
+      befehlswechsel: [[0.3, 0, 0, 2.0], [0, 0, 1.2, 1.5], [-0.2, 0, 0, 1.5], [0, 0, 0, 1.0]]
+      kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.3, 1.0], wechsel_s: 0.8}
+      arme_wechsel: {wechsel_s: 0.6}
+      schubser: {staerke_m_s: 0.3, alle_s: 5.0}
+
+  - nr: 6.4
+    name: Anstoßen, große Dinge, Ball in Studio-Größe (6e)
+    kann: läuft gegen Kisten und Wände, ohne umzufallen, dreht wieder weg; schiebt auch den Studio-Ball (10 cm)
+    basis: kette/stufe6.3
+    schritte: 100000000
+    gelaende:
+      raster: 100
+      quader: true
+      quader_bis: 3.0
+      kloetze: {anzahl: 8, hoehe: [0.10, 0.40], breite: [0.15, 0.6], abstand_start: 0.22}      # NEU
+      ball: true
+      ball_durchmesser: 0.10                                                                     # NEU: Studio-Ball (22 übt 6,4 cm)
+      stossquader: true                                                                          # NEU: Rumpf/Kopf-Quader wie welt.py
+      nordost: {art: stufen, hoehe: 0.020, breite: 0.45}
+      nordwest: {art: eben}
+      suedwest: {art: eben}
+      suedost: {art: eben}
+    umgebung: {reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0, ball_modus_p: 0.3, reward_config.scales.ball: 6.0, ball_tracking_aus: true, ball_reichweite: 1.0, ball_anlauf: 1.0, langsam_p: 0.3}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.15, 1.5], weich: [0.02, 0.04]}
+    studio_abnahme: [kiste, ball]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung:
+      stuerze: 1
+      weg_m: 0.4
+      anstossen: {hoehe: 0.30, tempo: 0.2, zeit_s: 10.0, richtungen: [0, 45, 90]}                # NEU
+      ball: {strecke_m: 0.5, zeit_s: 10.0, seitlich: [0.0, 0.1, -0.1], durchmesser: 0.10}
+      kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}
+      arme_wechsel: {wechsel_s: 1.0}
+  - nr: 6.5
+    name: Sand und sehr weicher Boden (6b)
+    basis: kette/stufe6
+    kann: läuft auf weichem, rutschigem, unebenem Boden (Sand-Ersatz), ohne Teppich, Holz und Steine zu verlernen
+    schritte: 100000000
+    # bis zur BAM: Stöße wie Stufe 4 (war schon so), Grenze 2 statt 1
+    gelaende: {raster: 100, nordost: {art: uneben, hoehe: 0.010}, nordwest: {art: uneben, hoehe: 0.006}, suedwest: {art: uneben, hoehe: 0.008}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true}
+    zufall: {reibung: [0.2, 1.1], weich: [0.02, 0.08]}
+    pruefung: {stuerze: 2, weg_m: 0.5, kopf_wechsel: {richtungen: [45, 135, 225, 315], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}, boeden: {sand: {reibung: 0.3, weich: 0.06}, teppich: {reibung: 1.0, weich: 0.03}, holz: {reibung: 0.6, weich: 0.02}}}
+  - nr: 6.6
+    name: Wohnung – Schwellen, Teppich, Kabel, Möbel (6f)
+    basis: kette/stufe12.2   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
+    kann: steigt über Türschwellen und Kabel, geht über Teppich, stößt an Spielzeug, Kissen, Stuhl, Tisch, Schrank, Wand, Spiegel und Glas, ohne umzufallen, und läuft unter dem Tisch durch
+    # alles, was im Studio geht, muss im Training sein. Gegenstücke der Studio-Gegenstände
+    # (gelaende.py WOHNUNG, Maße wie welt.py ARTEN), fest, Reibung wie der Boden, Teppich und Kissen mit eigener Weichheit.
+    schritte: 100000000
+    gelaende: {raster: 100, quader: true, stossquader: true, wohnung: {arten: [schwelle, schwelle, teppich, kabel, kabel, spielzeug, bauklotz, ring, kegel, wuerfel_gross, kissen, stuhl, tisch, schrank, wand, spiegel, glas], saat: 66}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
+    umgebung: {null_p: 0.15, kopf_auto_p: 0.3, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, reward_config.scales.tempo_genau: -1.0, tempo_genau_seit: 1.5}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.1, 1.5], weich: [0.02, 0.04]}
+    studio_abnahme: [wohnung, kiste, gehen, glatt]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 2, weg_m: 0.4, richtungen: [0, 60, 120, 180, 240, 300], anstossen: {hoehe: 0.30, tempo: 0.2, zeit_s: 10.0, richtungen: [0, 45, 90]}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.3, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 6.7
+    name: Draußen – Hügel, Absätze, Rasen, Kies, Pfütze (6g)
+    basis: kette/stufe6.6   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
+    kann: geht über sanfte Hügel bis 6°, Absätze bis 3,5 cm, Kies, Rasen, einen glatten Weg und durch eine Pfütze, stößt an Bank und Bäume, ohne umzufallen
+    # größere Draußen-Welt im Studio; was dort begehbar ist, muss im Training sein. Hügel nur bis 6°,
+    # weil 6.2 die 8°-Rampe noch nicht schafft. Tiere, Vögel und Blumen sind im Studio nur Bild (keine Kollision). Hügel und
+    # Kies zusätzlich als Höhenfeld-Stücke wie im Studio (welt.hoehen_feld), Größe/Steigung/Muster je Bau zufällig.
+    schritte: 100000000
+    gelaende: {raster: 100, quader: true, quader_bis: 3.0, stossquader: true, nordost: {art: huegel, grad: 6}, nordwest: {art: eben}, suedwest: {art: stufen, hoehe: 0.035, breite: 0.4}, suedost: {art: eben}, hoehenstuecke: {huegel: 2, kies: 3}, draussen: {arten: [rasen, weg, pfuetze, bank, absatz, baum, baum, baum], saat: 67}}
+    umgebung: {kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.05]}
+    studio_abnahme: [draussen, gehen, glatt]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 2, weg_m: 0.4, richtungen: [45, 135, 225, 315], kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 6.8
+    name: Haus EG (Modern House) – Zimmer, Türen, Teppiche, drinnen bleiben (6h)
+    basis: kette/stufe6.7   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
+    kann: geht im Erdgeschoss des Unreal-Hauses von Zimmer zu Zimmer, über Teppichkanten (bis 2,8 cm), stößt an Wände, Glas, Möbel, Treppe und die Sperren an den Türen nach draußen, ohne umzufallen
+    schritte: 100000000
+    gelaende: {raster: 100, stossquader: true, haus_karte: {datei: momo_zwilling/studio/web/raum/hoehenkarten/hoehenkarte_modernhaus_eg.npy}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
+    umgebung: {start_punkte: [[-1.05, 0.65], [-4.5, -7.05], [0.2, -4.55], [-4.35, -2.3], [-3.7, 2.45], [-0.25, -1.65], [-2.25, -6.15], [0.2, 2.5]], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.5, 0.8], weich: [0.02, 0.04]}
+    studio_abnahme: [haus, gehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 2, weg_m: 0.4, richtungen: [0, 90, 180, 270], kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.6, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 6.9
+    name: Park am Ufer – Holzsteg mit Stufen, Hang und Teich gesperrt (6h)
+    basis: kette/stufe6.8   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
+    kann: geht auf dem Holzsteg am Teich (1,6 m breit, 18 m lang) auf und ab, über die Stufen zwischen den Abschnitten (bis 3,5 cm hoch und runter), stößt an die Sperren zu Hang und Teich, ohne umzufallen
+    schritte: 100000000
+    gelaende: {raster: 100, stossquader: true, haus_karte: {datei: momo_zwilling/studio/web/raum/hoehenkarten/hoehenkarte_park.npy, tief_max: 1.0, hoch_max: 1.0, eben_entlang: x, nachwachsen: 4, loecher_fuellen: 3, abschnitte_als_quader: true, alles_sperren: true, start_eben: true, kante_name: Stegstufe, start_xy: 0.1}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
+    umgebung: {start_punkte: [[0.35, 0.45, 0.0], [0.75, -8.55, -0.116], [0.75, 8.55, 0.28], [0.2, -4.3, -0.078], [0.55, 4.5, 0.14], [0.8, -1.75, -0.05], [0.7, -6.4, -0.093], [0.05, 2.5, 0.07]], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.5, 0.7], weich: [0.02, 0.04]}
+    studio_abnahme: [park, gehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    # pruefung.start: der Ursprung (Momos Start in Unreal) liegt genau auf einer Stegstufe (2,6 cm), darum Mitte eines Abschnitts
+    pruefung: {start: [0.35, 0.45, 0.0], stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 2, weg_m: 0.4, richtungen: [0, 90, 180, 270], kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.6, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 7
+    name: Arme zur Balance
+    basis: kette/stufe6.5
+    kann: nimmt die Arme nur, wenn er die Balance zu verlieren droht – läuft er sauber, bleiben sie in Grundstellung. Steuert der Nutzer einen Arm oder hält Momo etwas, hat das Vorrang; den Greifer bewegt die Policy nie
+    # Policy mit 24 Ausgängen (arme_policy), je Arm Schalter Nutzer/Policy.
+    # Der Zwischenstand davor (14 Ausgänge) wird von kette.py mit playground_momo/momo/warmstart_arme.py umgerechnet.
+    schritte: 100000000
+    # Grenze 3 statt 2:
+    gelaende: {raster: 100, nordost: {art: uneben, hoehe: 0.010}, nordwest: {art: uneben, hoehe: 0.005}, suedwest: {art: uneben, hoehe: 0.008}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    # Arme nur, wenn er die Balance verliert: Strafe arme_ruhe, schwach beim Kippen und nach Stößen
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0}   # Stöße wie Stufe 4
+    zufall: {reibung: [0.3, 1.2], weich: [0.02, 0.05]}
+    pruefung: {stuerze: 3, weg_m: 0.5, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}, armhilfe: true, arme_ruhe_grad: 3.0}
+  - nr: 8
+    name: Etwas tragen
+    basis: kette/stufe7
+    kann: läuft mit bis zu 150 g in jeder Hand
+    schritte: 100000000
+    # setzt auf Stufe 7 auf (24 Ausgänge): darum ab hier alle Stufen mit arme_policy
+    gelaende: {raster: 100, nordost: {art: rampen, grad: 6}, nordwest: {art: stufen, hoehe: 0.015, breite: 0.4}, suedwest: {art: uneben, hoehe: 0.008}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0}   # Stöße wie Stufe 4
+    zufall: {reibung: [0.3, 1.3], weich: [0.02, 0.05], greifer_last_kg: 0.15}
+    pruefung: {stuerze: 2, weg_m: 0.5, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 9
+    name: Aufstehen und Abstützen
+    kann: steht aus der Bauch- und Rückenlage selbst auf, stützt sich beim Fallen ab
+    gesperrt: "Eigene Policy mit eigener Umgebung (Start im Liegen). Noch nicht gebaut; das Original kann es nicht."
+  - nr: 10
+    name: Härtung für den echten Momo
+    kann: läuft mit dem Verhalten der echten Servos
+    gesperrt: "Braucht die BAM-Messung der Servos am Gerät. Ohne sie geht keine Policy auf den echten Momo."
+  # ---- Erweiterter Lernplan – alle mit Armen in der Policy (Basis Stufe 7/8).
+  # Ausweichen und Person folgen gehören ins Gehirn (Jetson): die Laufpolicy ist blind und übt hier nur, Befehlswechseln
+  # schnell und weich zu folgen (Stufe 13). Laufen und Reflexe hängen nie am Gehirn.
+  - nr: 11
+    name: Rutschiger Boden
+    basis: kette/stufe8
+    kann: läuft auf nassen Fliesen und glattem Parkett (Reibung bis 0,1), ohne auszurutschen
+    schritte: 80000000
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0}
+    zufall: {reibung: [0.08, 0.45], weich: [0.02, 0.03]}
+    pruefung: {stuerze: 2, weg_m: 0.4, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}, boeden: {fliesen_nass: {reibung: 0.12, weich: 0.02}, parkett_glatt: {reibung: 0.2, weich: 0.02}, normal: {reibung: 0.6, weich: 0.02}}}
+  - nr: 12
+    name: Genau lenken und auf der Stelle drehen
+    basis: kette/stufe11
+    kann: folgt dem Fahrbefehl genau (Tempo und Drehrate), dreht sauber auf der Stelle
+    schritte: 80000000
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, reward_config.scales.tracking_lin_vel: 3.5, reward_config.scales.tracking_ang_vel: 8.0, ang_vel_yaw: [-1.5, 1.5]}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 1, weg_m: 0.8, folgen: {vx: 0.04, vy: 0.06, wz: 0.2}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 12.2
+    name: Gangbild – ruhig gehen statt watscheln (12a)
+    kann: geht mit ruhigem Rumpf (höchstens ±3° seitliches Kippen), hebt die Füße 3–4 cm und beugt die Knie wie die Vorlage
+    # – (Rumpf ±6,4°,
+    # Knie halb so viel wie die Vorlage). Strafen Rumpflage und Seitschwanken, Ziel-Fußhöhe, Nachahmung 2,5 bis 0,22 m/s.
+    basis: kette/stufe22 # nach Stufe 22 angehängt
+    schritte: 80000000
+    umgebung: {null_p: 0.15, reward_config.scales.tempo_genau: -1.0, kopf_auto_p: 0.3, reward_config.scales.sanft: -0.5, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, reward_config.scales.rumpf_lage: -5.0, reward_config.scales.seitschwanken: -2.0, reward_config.scales.fusshoehe: 1.0, reward_config.scales.imitation: 2.5, nachahmung_bis: 0.22}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [gehen, drehen, gesten]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 1, weg_m: 0.8, gangbild: {tempi: [0.1, 0.2], roll_max_grad: 3.0, fusshub_min_cm: 3.0, knie_spanne_min_grad: 35}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 12.5
+    name: Tempobereich – sehr langsam bis schnell (12b)
+    basis: kette/stufe12
+    kann: geht von fast schleichend (0,05 m/s) bis schnell (0,30 m/s vor, 0,25 zurück, 0,20 seitlich) und hält das Tempo genau, auch langsam ohne Stolpern
+    # Höchsttempo aus dem Modell abgeschätzt (Servos 5,24 rad/s, Beinlänge, Bewegungsvorlage bis 0,22 m/s) – nach der BAM bestätigen.
+    # Die Bewegungsvorlage des Originals reicht nur bis 0,22 m/s vor: Nachahmung darum schwächer (0,3), sonst bremst sie das schnelle Gehen.
+    schritte: 100000000
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, lin_vel_x: [-0.25, 0.30], lin_vel_y: [-0.20, 0.20], kommando_wechsel_range: [2.0, 6.0], reward_config.scales.imitation: 0.3, reward_config.scales.tracking_lin_vel: 3.5}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 0, weg_m: 0.8, tempostufen: {befehle: [[0.05, 0, 0], [0.10, 0, 0], [0.20, 0, 0], [0.30, 0, 0], [-0.05, 0, 0], [-0.15, 0, 0], [-0.25, 0, 0], [0, 0.05, 0], [0, 0.15, 0], [0, -0.20, 0]], rel: 0.15, abs: 0.015}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 12.6
+    name: Tempo langsam in alle Richtungen (12c)
+    kann: geht auch ganz langsam (ab 0,03 m/s) vor, zurück, nach links und rechts und dreht langsam (ab 0,2 rad/s); stufenlos bis zum Höchsttempo der Fahrkurve
+    # stufenlos in allen Richtungen, auch ganz langsam. 35 % einzelne kleine Befehle (|v| 0,02–0,08 m/s,
+    # |ω| 0,1–0,4 rad/s), sonst der ganze Bereich (daten/fahrkurve.yaml) auch gemischt; Stillstehen bei Befehl kostet.
+    # Gangbild-Belohnungen aus 12.2 bleiben an, damit der ruhige Gang nicht verloren geht.
+    basis: kette/stufe12.2   # nach dem Gangbild (Warteschlange tempo_langsam auf trainingsrechner)
+    schritte: 100000000
+    umgebung: {reward_config.scales.sanft: -0.5, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, lin_vel_x: [-0.25, 0.30], lin_vel_y: [-0.20, 0.20], ang_vel_yaw: [-1.5, 1.5], langsam_p: 0.35, kommando_wechsel_range: [2.0, 6.0], reward_config.scales.stillstand: -2.0, reward_config.scales.rumpf_lage: -5.0, reward_config.scales.seitschwanken: -2.0, reward_config.scales.fusshoehe: 1.0, reward_config.scales.imitation: 2.5, nachahmung_bis: 0.22}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [gehen, langsam, drehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stuerze: 1, weg_m: 0.5, tempolangsam: {befehle: [[0.03, 0, 0], [0.05, 0, 0], [-0.03, 0, 0], [-0.05, 0, 0], [0, 0.03, 0], [0, 0.05, 0], [0, -0.03, 0], [0, -0.05, 0], [0, 0, 0.2], [0, 0, 0.4], [0, 0, -0.2], [0, 0, -0.4], [0.15, 0, 0], [0.30, 0, 0], [-0.125, 0, 0], [-0.25, 0, 0], [0, 0.10, 0], [0, -0.20, 0], [0, 0, 0.75], [0, 0, -1.5]], min_anteil: 0.5}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 12.7
+    name: Schleichen, gehen, rennen
+    basis: kette/stufe22.1   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
+    kann: Wenig Knüppel – schleicht ganz langsam, voll – rennt. Hält das Tempo auch seitwärts genau und steht bei losgelassenem Knüppel still.
+    schritte: 100000000
+    umgebung: {null_p: 0.15, kopf_auto_p: 0.3, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, lin_vel_x: [-0.25, 0.30], lin_vel_y: [-0.20, 0.20], ang_vel_yaw: [-1.5, 1.5], langsam_p: 0.5, kommando_wechsel_range: [2.0, 6.0], reward_config.scales.stillstand: -2.0, reward_config.scales.tempo_genau: -2.0, tempo_genau_seit: 1.5, reward_config.scales.tracking_lin_vel: 3.5, reward_config.scales.rumpf_lage: -5.0, reward_config.scales.seitschwanken: -2.0, reward_config.scales.fusshoehe: 1.0, reward_config.scales.imitation: 2.5, nachahmung_bis: 0.22}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [genau, gehen, langsam, drehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 1, weg_m: 0.5, tempolangsam: {befehle: [[0.03, 0, 0], [0.05, 0, 0], [-0.03, 0, 0], [-0.05, 0, 0], [0, 0.03, 0], [0, 0.05, 0], [0, -0.03, 0], [0, -0.05, 0], [0, 0, 0.2], [0, 0, 0.4], [0, 0, -0.2], [0, 0, -0.4], [0.15, 0, 0], [0.30, 0, 0], [-0.125, 0, 0], [-0.25, 0, 0], [0, 0.10, 0], [0, 0.20, 0], [0, -0.20, 0], [0, 0, 0.75], [0, 0, -1.5]], min_anteil: 0.6, max_anteil: 1.6, voll: {ab: 0.2, min_anteil: 0.8}}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 13
+    name: Schnell laufen, abrupt stoppen, Richtung wechseln
+    basis: kette/stufe12.5
+    kann: läuft schneller (bis 0,35 m/s), bleibt auf Befehl sofort stehen und folgt schnellen Befehlswechseln weich
+    schritte: 100000000
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, lin_vel_x: [-0.25, 0.35], lin_vel_y: [-0.25, 0.25], ang_vel_yaw: [-1.5, 1.5], kommando_wechsel_range: [0.8, 4.0], reward_config.scales.imitation: 0.3}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 1, weg_m: 0.8, folgen: {vx: 0.06, vy: 0.08, wz: 0.3}, befehlswechsel: [[0.35, 0, 0, 2.0], [0, 0, 0, 1.0], [-0.2, 0, 0, 1.5], [0, 0.2, 0, 1.5], [0, 0, 1.5, 1.5], [0.3, 0, 0, 1.0], [0, 0, 0, 1.5]], kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 14
+    name: Gesten, Kopf und Arme beim schnellen Laufen
+    basis: kette/stufe13
+    kann: winkt, schaut und bewegt die Arme, während er schnell läuft und die Richtung wechselt
+    schritte: 80000000
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, lin_vel_x: [-0.25, 0.35], kommando_wechsel_range: [1.5, 5.0], reward_config.scales.imitation: 0.3, gesten_dauer_range: [0.3, 1.0], arme_p: 0.8, kopf_wechsel_range: [0.3, 1.5]}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 1, weg_m: 0.8, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 0.8}, arme_wechsel: {wechsel_s: 0.6}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}, befehlswechsel: [[0.35, 0, 0, 2.0], [0, 0, 1.2, 1.5], [-0.2, 0, 0, 1.5], [0, 0, 0, 1.0]]}
+  - nr: 15
+    name: Kleine Hindernisse übersteigen
+    basis: kette/stufe20
+    kann: steigt über Kabel, Teppichkanten und kleines Spielzeug (0,8–3 cm hoch)
+    schritte: 80000000
+    gelaende: {raster: 100, quader: true, quader_bis: 3.0, nordost: {art: hindernisse, anzahl: 6, hoehe_bereich: [0.008, 0.02]}, nordwest: {art: hindernisse, anzahl: 6, hoehe_bereich: [0.015, 0.03], saat: 23}, suedwest: {art: uneben, hoehe: 0.008}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 2, weg_m: 0.5, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 16
+    name: Treppe hoch und runter
+    kann: steigt Treppen mit 2 und 3 cm Stufen hoch und runter; 4 cm als Versuch, was mechanisch geht
+    schritte: 60000000   # 32 Quader: etwa 0,4 Mio. Schritte/min
+    gelaende: {raster: 100, quader: true, quader_bis: 2.2, nordost: {art: treppe, hoehe: 0.02, breite: 0.3, stufen: 3}, nordwest: {art: treppe, hoehe: 0.03, breite: 0.3, stufen: 3}, suedwest: {art: treppe, hoehe: 0.04, breite: 0.35, stufen: 2}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 3, weg_m: 0.4, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.6, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}}
+  - nr: 17
+    name: Schmaler Pfad und Balken
+    basis: kette/stufe14
+    kann: läuft einen 24 cm breiten, 2 cm hohen Pfad entlang, ohne abzusteigen (Momos Füße stehen 16 cm auseinander, schmaler geht nicht)
+    schritte: 60000000
+    gelaende: {raster: 100, quader: true, balken: {breite: 0.24, hoehe: 0.02, laenge: 3.0}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, reward_config.scales.pfad: 2.0, start_xy: 0.02}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 2, weg_m: 0.5, richtungen: [0, 90, 180, 270], balken_anteil: 0.8, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.6, 1.0], wechsel_s: 1.25}}
+  - nr: 18
+    name: Last tragen auf Schrägen
+    kann: trägt bis 150 g je Hand auch auf Schrägen bis 12° und über 2-cm-Kanten
+    schritte: 80000000
+    gelaende: {raster: 100, quader: true, quader_bis: 3.0, nordost: {art: rampen, grad: 4}, nordwest: {art: rampen, grad: 8}, suedwest: {art: rampen, grad: 12}, suedost: {art: stufen, hoehe: 0.020, breite: 0.45}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0}
+    zufall: {reibung: [0.3, 1.3], weich: [0.02, 0.05], greifer_last_kg: 0.15}
+    pruefung: {stuerze: 2, weg_m: 0.4, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 19
+    name: Robustheit (schwacher Akku, Verzögerung, ein schwacher Servo, Rauschen)
+    basis: kette/stufe17
+    kann: läuft weiter, wenn der Akku nachlässt, ein Servo schwächer ist, Befehle später ankommen und die Sensoren rauschen
+    schritte: 100000000
+    gelaende: {raster: 100, nordost: {art: uneben, hoehe: 0.008}, nordwest: {art: eben}, suedwest: {art: uneben, hoehe: 0.005}, suedost: {art: eben}}
+    ppo: {num_envs: 4096}
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, noise_config.level: 1.5, noise_config.action_max_delay: 5, noise_config.imu_max_delay: 5}
+    zufall: {reibung: [0.3, 1.2], weich: [0.02, 0.05], akku: [0.75, 1.0], motor_schwach_p: 0.3}
+    pruefung: {stuerze: 2, weg_m: 0.4, servo_kraft: 0.8, kopf_wechsel: {richtungen: [45, 135, 225, 315], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 20
+    name: Aufstehen nach einem Sturz
+    basis: kette/stufe19
+    kann: steht aus Bauch-, Rücken- und Seitenlage selbst wieder auf (in der Simulation; am Gerät erst nach der BAM-Messung der Servos prüfbar)
+    # Ausbau von Stufe 9 (bleibt gesperrt): hier in der Kette, mit Start im Liegen in der Hälfte der Episoden
+    schritte: 150000000
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, start_liegend_p: 0.5, sturz_ende: false, reward_config.scales.aufrichten: 5.0}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 2, weg_m: 0.5, aufstehen: {lagen: [bauch, ruecken, links, rechts], zeit_s: 10, fehl_max: 1}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 20.1
+    name: Aufstehen sanft (Wiederholung mit Sicherheitsgrenzen)
+    basis: kette/stufe21.1   # hinter 6.4 und 21.1 (Warteschlange sanft auf trainingsrechner)
+    kann: steht aus Bauch-, Rücken- und Seitenlage auf, ohne hart aufzuschlagen (Rumpf sinkt höchstens 0,15 m/s, Kontaktkraft höchstens 1,5 × Gewicht)
+    # – gilt auch fürs Aufstehen
+    schritte: 100000000
+    gelaende: {raster: 100, stossquader: true, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}   # Rumpf und Kopf mit Kollision (sonst sinkt der liegende Rumpf durch den Boden)
+    umgebung: {null_p: 0.15, reward_config.scales.tempo_genau: -1.0, kopf_auto_p: 0.3, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -2.0, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, start_liegend_p: 0.5, sturz_ende: false, reward_config.scales.aufrichten: 5.0}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [aufstehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 2, weg_m: 0.5, aufstehen: {lagen: [bauch, ruecken, links, rechts], zeit_s: 10, fehl_max: 1}, sanft: {sinken_max: 0.15, kraft_faktor: 1.5, masse_kg: 4.85, oberschenkel_kg: 0.06}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 21
+    name: Kontrolliert hinsetzen und hinlegen
+    basis: kette/stufe15
+    kann: setzt sich auf Befehl weich in die Hocke (11 cm) oder legt sich ganz tief (8 cm) und steht wieder auf, statt umzufallen
+    # Beobachtung +7 (Haltungsbefehl sitzen/liegen, Ball) mit Warmstart. Auslöser (STOP, Akku leer) bleibt
+    # beim Rückenmark/Gehirn-Regelwerk, die Policy führt nur weich aus. Momos Rumpf hat in der Simulation keinen Bodenkontakt:
+    # „Hinlegen“ ist darum die tiefste Hocke; ganz auf den Boden legen braucht Kontaktflächen am Rumpf (CAD, offen).
+    schritte: 80000000
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, haltung_p: 0.4, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 1, weg_m: 0.8, haltung: {sitz_hoehe: 0.11, lieg_hoehe: 0.08, toleranz: 0.02, zeit_s: 4.0, absacken_max: 0.3}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 21.1
+    name: Sitzen und Liegen sanft (Wiederholung mit Sicherheitsgrenzen)
+    basis: kette/stufe6.4   # hinter 6.4 (Warteschlange sanft auf trainingsrechner)
+    kann: setzt sich langsam und vorsichtig hin bzw. legt sich hin und steht wieder auf (Rumpf sinkt höchstens 0,15 m/s, Kontaktkraft höchstens 1,5 × Gewicht, Servos nicht am Limit)
+    schritte: 150000000   # Stufe 21 (80 Mio.) senkte sich gar nicht ab
+    gelaende: {raster: 100, stossquader: true, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}   # Rumpf und Kopf mit Kollision (sonst sinkt der liegende Rumpf durch den Boden)
+    umgebung: {null_p: 0.15, reward_config.scales.tempo_genau: -1.0, kopf_auto_p: 0.3, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, haltung_p: 0.5, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -2.0}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [haltung]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 1, weg_m: 0.8, haltung: {sitz_hoehe: 0.11, lieg_hoehe: 0.08, toleranz: 0.02, zeit_s: 4.0, absacken_max: 0.15}, sanft: {sinken_max: 0.15, kraft_faktor: 1.5, masse_kg: 4.85, oberschenkel_kg: 0.06}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 22
+    name: Ball schieben
+    basis: kette/stufe21
+    kann: geht zum Ball und schiebt ihn in seine Blickrichtung; die Ballposition kommt vom Gehirn (Kamera), die Laufpolicy selbst sieht nichts
+    # In der Hälfte der Episoden „Ball schieben“ (Fahrbefehl 0, Ball gesehen), sonst normal laufen – damit das Laufen nach Befehl bleibt.
+    schritte: 100000000
+    gelaende: {raster: 100, ball: true, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
+    umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, ball_modus_p: 0.5, reward_config.scales.ball: 4.0}
+    zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    pruefung: {stuerze: 1, weg_m: 0.8, ball: {strecke_m: 0.5, zeit_s: 10.0, seitlich: [0.0, 0.1, -0.1]}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 22.1
+    name: Ball schieben (Wiederholung mit korrigierter Belohnung)
+    basis: kette/stufe20.1   # nach 20.1 (Warteschlange nachgang auf trainingsrechner)
+    kann: geht im Ballmodus selbst zum Ball und schiebt ihn in Blickrichtung, auch wenn er weiter weg liegt; Bälle von 4 bis 20 cm (3–150 g)
+    schritte: 100000000
+    gelaende: {raster: 100, ball: true, ball_durchmesser: 0.20, stossquader: true, wohnung: {arten: [spielzeug, ring, kegel, wuerfel_gross], saat: 221}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
+    umgebung: {null_p: 0.15, reward_config.scales.tempo_genau: -1.0, kopf_auto_p: 0.3, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, ball_modus_p: 0.5, reward_config.scales.ball: 6.0, ball_tracking_aus: true, ball_reichweite: 1.0, ball_anlauf: 1.0}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, ball_dm: [0.04, 0.20], reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [ball, greifdinge, gehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, stuerze: 1, weg_m: 0.8, ball: {strecke_m: 0.5, zeit_s: 10.0, seitlich: [0.0, 0.1, -0.1], durchmesser_liste: [0.04, 0.10, 0.20]}, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, arme_wechsel: {wechsel_s: 1.0}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 22.2
+    name: Tragen bis 150 g je Hand
+    basis: kette/stufe22.1
+    kann: läuft, dreht und steht still mit Last in einer oder beiden Händen (je Hand 0–150 g, wechselt beim Aufnehmen und Abgeben)
+    # Greifen bleibt beim Gehirn, die Policy muss mit der Last balancieren. Last als Kraft −m·g am Finger, je Arm
+    # zufällig, alle 2–6 s neu (Sprung). Arm mit Last gehört dem Gehirn. Höchstlast in drei Schritten 150/200/300 g.
+    schritte: 60000000
+    umgebung: {last_kg_max: 0.15, last_p: 0.6, last_wechsel_range: [2.0, 6.0], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.1, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [tragen, gehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, tragen: {last_kg: 0.15, drift_max: 0.05}, stuerze: 1, weg_m: 0.5, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 22.3
+    name: Tragen bis 200 g je Hand
+    basis: kette/stufe22.2
+    kann: läuft, dreht und steht still mit Last in einer oder beiden Händen (je Hand 0–200 g, wechselt beim Aufnehmen und Abgeben)
+    # Greifen bleibt beim Gehirn, die Policy muss mit der Last balancieren. Last als Kraft −m·g am Finger, je Arm
+    # zufällig, alle 2–6 s neu (Sprung). Arm mit Last gehört dem Gehirn. Höchstlast in drei Schritten 150/200/300 g.
+    schritte: 60000000
+    umgebung: {last_kg_max: 0.2, last_p: 0.6, last_wechsel_range: [2.0, 6.0], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.1, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [tragen, gehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, tragen: {last_kg: 0.2, drift_max: 0.05}, stuerze: 1, weg_m: 0.5, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  - nr: 22.4
+    name: Tragen bis 300 g je Hand
+    basis: kette/stufe22.3
+    kann: läuft, dreht und steht still mit Last in einer oder beiden Händen (je Hand 0–300 g, wechselt beim Aufnehmen und Abgeben), schwere Last ab 200 g nah am Körper
+    # Greifen bleibt beim Gehirn, die Policy muss mit der Last balancieren. Last als Kraft −m·g am Finger, je Arm
+    # zufällig, alle 2–6 s neu (Sprung). Arm mit Last gehört dem Gehirn. Höchstlast in drei Schritten 150/200/300 g;
+    # ab 200 g trägt das Gehirn nah am Körper (Oberarm hängt, Ellbogen 90°)
+    schritte: 60000000
+    umgebung: {last_kg_max: 0.3, last_p: 0.6, last_wechsel_range: [2.0, 6.0], last_nah_ab_kg: 0.2, kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.1, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
+    zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
+    studio_abnahme: [tragen, gehen]   # Fähigkeiten, die die Studio-Abnahme für diese Stufe bestätigen muss (studio_abnahme.py)
+    pruefung: {stillstand: {zeit_s: 10, drift_max: 0.05}, tragen: {last_kg: 0.3, drift_max: 0.05}, stuerze: 1, weg_m: 0.5, kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.4, 1.0], wechsel_s: 1.25}, schubser: {staerke_m_s: 0.3, alle_s: 5.0}}
+  # ---------------------------------------------------------------------------------------------------------------------
+  # Stufe 30 „Laufen überall“.
+  # Statt der Kette: EINE Lauf-Policy, alles gleichzeitig gemischt. Geländegitter (gelaende.py gitter_*, 25 Felder à 2,5 m:
+  # eben, uneben, Rampen 4–15°, Treppen 2–4 cm, Schwellen/Kabel, Stangen), jede Umgebung startet mitten in einem Feld.
+  # Feste Belohnungen (ändern sich nicht mehr je Stufe), Kopf und Arme frei bzw. automatisch, Last bis 150 g, Schubser,
+  # Sitzen/Liegen (bis die eigene Policy da ist), Tempo langsam bis schnell, abrupte Wechsel. Reibung: Ebene darf glatt sein,
+  # Rampen/Treppen/Stangen mindestens 0,45 (schaffbar). Die alten Stufen werden Prüffälle: kette pruefen_mit 30.
+  # Kopf- und Armbereiche bleiben bei den Blöcken kopf:/arme: oben (erst nach der gemeinsamen Messung anheben).
+  - nr: 30
+    name: Laufen überall (eine Lauf-Policy, Geländegitter)
+    haupt: true       # Haupttraining im Studio; alle anderen Stufen mit Prüfung zeigt das Studio als Prüfungen (pruefen_mit 30)
+    kann: läuft auf allen Böden des Gitters in alle Richtungen, langsam bis schnell, mit Kopf, Armen, Last und Schubsern
+    basis: kette/stufe12.6
+    schritte: 400000000
+    ppo:
+      num_envs: 2048
+      num_evals: 60
+      log_training_metrics: true      # Curriculum-Stufe der Trainings-Umgebungen loggen (KURRIKULUM-Zeile, TensorBoard)
+      training_metrics_steps: 2000000
+    gelaende:
+      raster: 100
+      stossquader: true
+      gitter:
+        raster: 0.05
+        start_xy: 0.15
+        welten: [zimmer, halle, draussen, galerie, modernhaus, park]
+        kurrikulum: {auf_s: 8.0, auf_m: 0.6, ab_stuerze: 2, welt_p: 0.2}
+        pruefgelaende: [4, 5, 6, 6.2, 16, 17]   # Böden der alten Prüfstufen in Prüfform als Blöcke (weitere folgen, ohne Sand 6.5)
+    umgebung:
+      kopf_direkt: true
+      arme_direkt: true
+      arme_policy: true
+      arme_nutzer_p: 0.5
+      befehle_erweitert: true
+      lin_vel_x: [-0.25, 0.35]
+      lin_vel_y: [-0.2, 0.2]
+      ang_vel_yaw: [-1.5, 1.5]
+      kommando_wechsel_range: [1.5, 6.0]
+      langsam_p: 0.3
+      null_p: 0.15
+      haltung_p: 0.1
+      haltung_sigma: 0.04
+      haltung_fortschritt: 0.5
+      kopf_auto_p: 0.4
+      kopf_wechsel_range: [0.3, 2.0]
+      gesten_dauer_range: [0.3, 1.5]
+      last_kg_max: 0.15
+      last_p: 0.4
+      last_wechsel_range: [2.0, 6.0]
+      nachahmung_bis: 0.22
+      tempo_genau_seit: 2.5   # seitlich genauer (Prüfung 03.12.: 3 Stürze seitwärts)
+      null_gewicht: 3.0       # Drift bei Nullbefehl dreifach (Prüfung 03.12.: 25 cm statt höchstens 5)
+      reward_config.scales.imitation: 2.5
+      reward_config.scales.arme_ruhe: -4.0
+      reward_config.scales.haltung: 10.0
+      reward_config.scales.weich: -20.0
+      reward_config.scales.sanft: -0.5
+      reward_config.scales.rumpf_lage: -5.0
+      reward_config.scales.seitschwanken: -2.0
+      reward_config.scales.fusshoehe: 1.0
+      reward_config.scales.tempo_genau: -1.0
+      reward_config.scales.stillstand: -2.0
+    zufall:
+      reibung: [0.15, 1.5]
+      gitter_reibung: [0.45, 1.5]
+      weich: [0.02, 0.04]
+      masse: [0.9, 1.1]
+      oberschenkel_kg: 0.06
+      akku: [0.85, 1.0]
+      motor_schwach_p: 0.1
+    pruefung:
+      stuerze: 3
+      weg_m: 0.4
+      richtungen: [0, 90, 180, 270]
+      stillstand: {zeit_s: 10, drift_max: 0.05}
+      kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.3, 1.0], wechsel_s: 1.0}
+      arme_wechsel: {wechsel_s: 1.0}
+      schubser: {staerke_m_s: 0.3, alle_s: 5.0}
+      gelaende_faelle: {stufen: [4, 9], stuerze_max: 9, schubser_m_s: 0.3, schubser_alle_s: 5.0}   # Start im Gelände: Bodenarten, Welten, Prüfgelände
+      befehlswechsel:          # „Ziel anlaufen“: hindrehen, hingehen, abbremsen, stehen bleiben (Gehirn gibt das vor)
+        - [0, 0, 0.8, 2.0]
+        - [0.15, 0, 0, 4.0]
+        - [0.05, 0, 0, 1.5]
+        - [0, 0, 0, 2.0]

@@ -1,0 +1,178 @@
+{
+ "gelenke_armkoordinaten": {
+  "1": {
+   "p": [
+    0,
+    0,
+    0
+   ],
+   "a": [
+    0,
+    1,
+    0
+   ]
+  },
+  "2": {
+   "p": [
+    0,
+    30.0,
+    0
+   ],
+   "a": [
+    1,
+    0,
+    0
+   ]
+  },
+  "3": {
+   "p": [
+    0,
+    31.1,
+    -78.0
+   ],
+   "a": [
+    0,
+    1,
+    0
+   ]
+  },
+  "4": {
+   "p": [
+    0,
+    30.0,
+    -146.0
+   ],
+   "a": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "5": {
+   "p": [
+    9.0,
+    42.5,
+    -180.5
+   ],
+   "a": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "reihe": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "grenzen": {
+  "1": [
+   -120,
+   30
+  ],
+  "2": [
+   5,
+   70
+  ],
+  "3": [
+   -110,
+   20
+  ],
+  "4": [
+   -90,
+   90
+  ],
+  "5": [
+   -90,
+   0
+  ]
+ },
+ "ursprung_welt_links": [
+  -44.0,
+  130.0,
+  118.0
+ ],
+ "rechts": "an der Ebene y = 0 gespiegelt",
+ "glied_je_teil": {
+  "lagerdeckel_schulter_links": "0",
+  "lagerdeckel_schulter_rechts": "0",
+  "schulterbuegel_links": "1",
+  "schulterbuegel_rechts": "1",
+  "oberarm_schenkel_vorn_links": "2",
+  "oberarm_schenkel_vorn_rechts": "2",
+  "oberarm_schenkel_hinten_links": "2",
+  "oberarm_schenkel_hinten_rechts": "2",
+  "ellbogenhalter_links": "2",
+  "ellbogenhalter_rechts": "2",
+  "oberarm_schale_links": "2",
+  "oberarm_schale_rechts": "2",
+  "unterarm_schenkel_innen_links": "3",
+  "unterarm_schenkel_innen_rechts": "3",
+  "unterarm_schenkel_aussen_links": "3",
+  "unterarm_schenkel_aussen_rechts": "3",
+  "unterarm_elektronikfach_links": "3",
+  "unterarm_elektronikfach_rechts": "3",
+  "handgelenkbock_links": "3",
+  "handgelenkbock_rechts": "3",
+  "hand_links": "4",
+  "hand_rechts": "4",
+  "lagerwange_finger_links": "4",
+  "lagerwange_finger_rechts": "4",
+  "greiffinger_links": "5",
+  "greiffinger_rechts": "5",
+  "pad_daumen_tpu_links": "4",
+  "pad_daumen_tpu_rechts": "4",
+  "pad_finger_tpu_links": "5",
+  "pad_finger_tpu_rechts": "5",
+  "kaufteile/servo_a_sts3215_links": "0",
+  "kaufteile/servo_a_sts3215_rechts": "0",
+  "kaufteile/stecker_a_links": "0",
+  "kaufteile/stecker_a_rechts": "0",
+  "kaufteile/lager_1_6805zz_links": "0",
+  "kaufteile/lager_1_6805zz_rechts": "0",
+  "kaufteile/stecker_b_links": "1",
+  "kaufteile/stecker_b_rechts": "1",
+  "kaufteile/stecker_e_links": "2",
+  "kaufteile/stecker_e_rechts": "2",
+  "kaufteile/mini560_arm_links": "3",
+  "kaufteile/mini560_arm_rechts": "3",
+  "kaufteile/verteiler_y4_links": "3",
+  "kaufteile/verteiler_y4_rechts": "3",
+  "kaufteile/kabel_oberarm_links": "2",
+  "kaufteile/kabel_oberarm_rechts": "2",
+  "kaufteile/kabel_unterarm_links": "3",
+  "kaufteile/kabel_unterarm_rechts": "3",
+  "kaufteile/servo_d_sts3032_links": "3",
+  "kaufteile/servo_d_sts3032_rechts": "3",
+  "kaufteile/lager_4_6802zz_links": "3",
+  "kaufteile/lager_4_6802zz_rechts": "3",
+  "kaufteile/horn_d_links": "4",
+  "kaufteile/horn_d_rechts": "4",
+  "kaufteile/servo_g_sts3032_links": "4",
+  "kaufteile/servo_g_sts3032_rechts": "4",
+  "kaufteile/horn_g_links": "5",
+  "kaufteile/horn_g_rechts": "5",
+  "kaufteile/lager_5_623zz_links": "4",
+  "kaufteile/lager_5_623zz_rechts": "4",
+  "kaufteile/servo_b_sts3215_links": "1",
+  "kaufteile/servo_b_sts3215_rechts": "1",
+  "kaufteile/servo_e_sts3215_links": "2",
+  "kaufteile/servo_e_sts3215_rechts": "2"
+ },
+ "montage": [
+  "Glied 1: Nabe des Schulterbügels durch das 6805ZZ auf Horn A, 4 × M3 × 6 Linsenkopf (vor Servo B, sonst kein Zugang).",
+  "Servo B (Mitte 2048) von unten in den Halter des Schulterbügels schieben, Antriebsscheibe vorne; 4 × M2 × 6 Linsenkopf (ISO 7380, versenkt) von außen in die fernen Bosse.",
+  "Mitlaufende Alu-Scheibe auf den Stift von B (Mittelschraube).",
+  "Ellbogen-Servo (Mitte) am Tisch von unten in den Ellbogenhalter, Antriebsscheibe innen; 4 × M2 × 6 Linsenkopf von außen. Einsätze M3 vorher setzen.",
+  "Oberarmschenkel vorne auf die Antriebsscheibe von B, hinten auf die mitlaufende Scheibe, je 4 × M3 × 6 Linsenkopf (versenkt), Arm hängt.",
+  "Ellbogenhalter mit Servo von unten zwischen die Schenkel, 4 × M3 × 8 Linsenkopf durch die Schenkel in die Einsätze.",
+  "Mitlaufende Scheibe auf den Stift des Ellbogens. Unterarmschenkel innen auf die Antriebsscheibe (4 × M3 × 6), außen auf die mitlaufende Scheibe (4 × M3 × 8, Polster 1,6; Schraube darf hinter der Scheibe nicht anstehen, sonst Scheibe M3 0,5 unterlegen).",
+  "Kabel (wie am Original-Bein innen geführt): Ellbogen-Servo vor dem Einbau verkabeln, Kabel B → E vom Stecker unter dem Erhebungsfeld nach hinten, im Kanal der äußeren Halterwand hoch und durch den Brückenschlitz; im Oberarm innen am hinteren Schenkel hoch und durch die Kerbe hinten oben zur kurzen Schlaufe am Stecker von B.",
+  "Buskabel vom Joch in der Nut außen an der hinteren Wange der Kappe zum Stecker von B; Kabel E → Verteiler mit kurzer Schlaufe am Ellbogen durch den Durchbruch im äußeren Unterarm-Schenkel, innen auf den Verteiler.",
+  "Elektronikfach am Tisch bestücken: Mini560 senkrecht an die Rückwand (2 Kabelbinder), Verteiler SCS-Y4 auf den Boden (1 Kabelbinder). Leitung vom Ellbogen: Plus auftrennen, 12 V an den Eingang des Mini560, Signal und Masse an den Verteiler; Ausgang Mini560 an C+ / C−.",
+  "Elektronikfach (2 × M3 × 8) und Handgelenkbock aus v6 (2 × M3 × 6) zwischen die Unterarmschenkel, alle Linsenkopf versenkt; Handgelenk und Greifer in den Verteiler stecken."
+ ]
+}

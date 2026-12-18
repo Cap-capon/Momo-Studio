@@ -1,0 +1,62 @@
+# Momo – digitaler Zwilling: Einstellungen (von Hand). Erzeugte Dateien landen in ausgabe/.
+kopf: v2                      # v2 = aktueller Druckstand (Schale PETG-GF, Wand 3,4) | v5_alt = alter Kopf
+original:
+  # gepinnte Stände der Original-Repos (Docker-Build und werkzeug/extern_holen.sh klonen genau diese)
+  open_duck_mini: {url: https://github.com/apirrone/Open_Duck_Mini.git, commit: b23317a485b3cec7d8417f352478778b3475173c}
+  open_duck_playground: {url: https://github.com/apirrone/Open_Duck_Playground.git, commit: b9be205ac64488c23504ca42e5ec790337adeec3}
+
+druck:
+  # Standardprofil (Momo_alle_Teile.3mf, project_settings): 4 Wände, Gyroid 20 %, 0,20 mm, 5 Deck-/4 Bodenlagen
+  linie_aussen_mm: 0.42
+  linie_innen_mm: 0.45
+  schale_min_mm: 0.8          # 4 Bodenlagen × 0,2 = untere Grenze der Schalendicke (Bericht: masse_min)
+  extruder: {1: PETG-GF, 2: PETG, 3: PETG-CF, 4: TPU, 5: PLA}
+
+materialien:                  # Dichte g/cm³ mit Quelle; fluss = filament_flow_ratio aus den Druckplatten (Bambu, 24.11.)
+  # farbe = filament_colour der Druckplatten (Sichtfarbe im Modell). Masse eines Druckteils = Voxelmodell × fluss. Voxelmodell gegen PrusaSlicer 2.7 geprüft (83 Teile, gleiche Wände/Infill): Summe 0,98.
+  PETG-GF: {fluss: 0.95, farbe: "#F4F4F0", dichte: 1.33, quelle: "ERYONE PETG-GF, Datenblatt auf eryone3d.com (ASTM D792): 1,33 g/cm³; gleicher Wert im Druckprofil"}
+  XPETG:   {fluss: 0.96, farbe: "#F4F4F0", dichte: 1.41, quelle: "Extrudr XPETG Matt, Bambu-Profil druckpakete/profile/ (filament_density 1,41); Checkliste: laut Datenblatt"}
+  PETG:    {fluss: 0.96, farbe: "#3D6FD6", dichte: 1.27, quelle: "PETG blau (Rucksack, Rückenhaube), Hersteller unbekannt: typischer PETG-Wert 1,27 (z. B. eSUN ePETG TDS). 3MF trägt 1,41 aus dem XPETG-Profil – prüfen"}
+  PETG-CF: {fluss: 0.95, farbe: "#2B2B2B", dichte: 1.25, quelle: "Bambu Generic PETG-CF (Druckprofil); Herstellerangaben 1,23–1,29"}
+  TPU:     {fluss: 1.0, farbe: "#202020", dichte: 1.24, quelle: "Generic TPU (Druckprofil); TPU 95A typisch 1,21–1,24"}
+  PLA:     {fluss: 0.98, farbe: "#FFFFFF", dichte: 1.24, quelle: "Generic PLA (Druckprofil)"}
+
+abgleich:
+  max_abweichung: 0.05        # > 5 % Masse zwischen Rechnung und Waage: Warnung im Bericht (Checkliste Abschnitt 3)
+  druckteil_unsicherheit: 0.08  # Streuung der Druckteile (Infill, Material, Stützreste)
+  trotzdem: [W8]              # Wiegungen, die trotz Abweichung über max_abweichung abgeglichen werden (z. B. [W9])
+                              # W8: −5,2 % knapp über der Grenze, Zuordnung laut Foto eindeutig; Servokabel im Modell nicht eigens geführt (24.11.)
+
+gelenke:
+  # Software-Grenzen aus 05_mockups/quelle/animation/gesten.py (GRENZEN) für Hals, Kopf, Antennen, Arme.
+  # Beine: Original-Bereiche des Open-Duck-MJCF (gleiche Mechanik); gesten.py hat dort nur den Arbeitsbereich der Gesten.
+  beine: original
+
+aktuatoren:                   # STARTWERTE bis zur BAM-Messung (Checkliste Abschnitt 6) – im MJCF markiert
+  # Bezug: Open_Duck_Playground, STS3215 7,4 V aus BAM (kp 13,37, damping 0,56, frictionloss 0,068, armature 0,027,
+  # forcerange 3,23). Datenblatt-Blockiermoment STS3215 7,4 V: 19,5 kg·cm. Skaliert wird mit dem Verhältnis der
+  # Datenblatt-Blockiermomente; Getriebe (1:345) und Trägheit bleiben. Das ersetzt keine Messung.
+  sts3215_12v:
+    quelle: "Startwert: Original-BAM 7,4 V × 30/19,5 (ST3215-C018 30 kg·cm @12 V, DFRobot SER0070)"
+    faktor: 1.538
+    kp: 20.57
+    kv: 0.0
+    damping: 0.56
+    frictionloss: 0.068
+    armature: 0.027
+    forcerange: 4.97
+    status: STARTWERT_BIS_BAM
+  sts3032_5v:
+    quelle: "Startwert: Original-BAM 7,4 V × 3,75/19,5 (STS3032 4,5 kg·cm @6 V laut Feetech/RobotShop, linear auf 5 V = 3,75 kg·cm)"
+    faktor: 0.192
+    kp: 2.57
+    kv: 0.0
+    damping: 0.11
+    frictionloss: 0.013
+    armature: 0.008
+    forcerange: 0.62
+    status: STARTWERT_BIS_BAM
+
+simulation:
+  takt_hz: 50                 # Steuertakt wie Original-Runtime
+  timestep: 0.002

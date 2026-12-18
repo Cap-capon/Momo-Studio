@@ -1,0 +1,461 @@
+{
+ "_hinweis": "Startpunkte je Welt. pos: Studio-Meter ab dem Raum-Start (nur mit Editor-Karte), ue: Momos Ursprung in der Unreal-Karte (MuJoCo-Meter). suchen: die App sucht dort einen freien, ebenen Platz und misst die Höhenkarte selbst. Gemessen 06.12.2026, siehe 09_code/unreal/startpunkte. luft: Abstand zu Wänden in m, den die Suche verlangt. see: seit 08.12.2026 von der App gesucht und vermessen; die Editor-Karte hatte den Steg in 1-m-Abschnitte mit höchstens 3,5 cm Stufe geglättet, die Füße standen in den Planken. Haus EG: ue-Höhe am 09.12.2026 auf den Boden der App-Höhenkarte gesetzt (Parkett 0,93 cm über 0,48, Garage 1,93 cm über 0), vorher standen die Sohlen im Boden.",
+ "modernhaus": {
+  "unreal": "modernhaus",
+  "starts": [
+   {
+    "name": "wohnzimmer",
+    "titel": "Wohnzimmer",
+    "pos": [
+     0,
+     0,
+     0.0
+    ],
+    "karte": "hoehenkarte_modernhaus_eg",
+    "ue": [
+     2.6,
+     2.4,
+     0.4893
+    ]
+   },
+   {
+    "name": "kueche",
+    "titel": "Küche",
+    "pos": [
+     -3.9,
+     1.6,
+     0.0
+    ],
+    "karte": "hoehenkarte_modernhaus_eg",
+    "ue": [
+     -1.3,
+     4.0,
+     0.4893
+    ]
+   },
+   {
+    "name": "bad",
+    "titel": "Bad",
+    "pos": [
+     -3.75,
+     -5.0,
+     0.0
+    ],
+    "karte": "hoehenkarte_modernhaus_eg",
+    "ue": [
+     -1.15,
+     -2.6,
+     0.4893
+    ]
+   },
+   {
+    "name": "flur",
+    "titel": "Flur am Eingang",
+    "pos": [
+     0.05,
+     -6.4,
+     0.0
+    ],
+    "karte": "hoehenkarte_modernhaus_eg",
+    "ue": [
+     2.65,
+     -4.0,
+     0.4893
+    ]
+   },
+   {
+    "name": "garage",
+    "titel": "Garage",
+    "pos": [
+     -8.9,
+     -1.95,
+     -0.48
+    ],
+    "karte": "hoehenkarte_modernhaus_eg",
+    "ue": [
+     -6.3,
+     0.45,
+     0.0193
+    ]
+   },
+   {
+    "name": "schlafzimmer",
+    "titel": "Schlafzimmer oben",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 0.15,
+    "gelaende": false,
+    "ue": [
+     3.6,
+     -0.9,
+     3.39
+    ]
+   },
+   {
+    "name": "schlafzimmer2",
+    "titel": "Zweites Schlafzimmer oben",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 0.15,
+    "gelaende": false,
+    "ue": [
+     3.7,
+     3.52,
+     3.39
+    ]
+   },
+   {
+    "name": "zimmer_oben",
+    "titel": "Zimmer oben",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 0.15,
+    "gelaende": false,
+    "ue": [
+     -1.29,
+     3.82,
+     3.39
+    ]
+   },
+   {
+    "name": "bad_oben",
+    "titel": "Bad oben",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 0.15,
+    "gelaende": false,
+    "ue": [
+     -1.44,
+     1.48,
+     3.39
+    ]
+   },
+   {
+    "name": "flur_oben",
+    "titel": "Flur oben",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 0.15,
+    "gelaende": false,
+    "ue": [
+     0.75,
+     0.0,
+     3.39
+    ]
+   }
+  ]
+ },
+ "draussen": {
+  "unreal": "modernhaus",
+  "starts": [
+   {
+    "name": "garten_vorn",
+    "titel": "Vor dem Haus",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 0.3,
+    "gelaende": true,
+    "ue": [
+     4.5,
+     -6.2,
+     0.0
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "garten_hinten",
+    "titel": "Hinter dem Haus",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 0.3,
+    "gelaende": true,
+    "ue": [
+     1.1,
+     7.9,
+     0.0
+    ],
+    "luft": 1.0
+   }
+  ]
+ },
+ "park": {
+  "unreal": "park",
+  "starts": [
+   {
+    "name": "see",
+    "titel": "Am See",
+    "karte": null,
+    "gelaende": true,
+    "ue": [
+     -7.0,
+     -11.0,
+     -7.175
+    ],
+    "suchen": true,
+    "toleranz": 0.4,
+    "luft": 0.6,
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "bank",
+    "titel": "Bank am Weg",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     -0.71,
+     -59.48,
+     -1.94
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "statue",
+    "titel": "An der Statue",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     32.59,
+     -56.17,
+     -4.48
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "spielplatz",
+    "titel": "Spielplatz",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     53.45,
+     -130.92,
+     0.63
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "imbiss",
+    "titel": "Imbiss",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     26.96,
+     -161.74,
+     0.67
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "cafe",
+    "titel": "Café",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     -132.71,
+     -76.0,
+     1.2
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "tribuene",
+    "titel": "Tribüne",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     -105.08,
+     -174.88,
+     1.02
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "steg",
+    "titel": "Steg",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     -388.73,
+     -99.57,
+     -5.42
+    ],
+    "luft": 1.0
+   },
+   {
+    "name": "tennis",
+    "titel": "Tennisplatz",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": null,
+    "suchen": true,
+    "toleranz": 1.2,
+    "gelaende": true,
+    "ue": [
+     -68.14,
+     348.01,
+     0.85
+    ],
+    "luft": 1.0
+   }
+  ]
+ },
+ "trainingsraum": {
+  "unreal": "trainingsraum",
+  "starts": [
+   {
+    "name": "start",
+    "titel": "Mitte",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "karte": "hoehenkarte_trainingsraum",
+    "gelaende": true,
+    "ue": [
+     29.0,
+     37.0,
+     0.1
+    ]
+   },
+   {
+    "name": "tempo",
+    "titel": "Tempobahn",
+    "pos": [
+     -3.7,
+     -1.65,
+     0
+    ],
+    "karte": "hoehenkarte_trainingsraum",
+    "gelaende": true,
+    "ue": [
+     25.3,
+     35.35,
+     0.1
+    ]
+   },
+   {
+    "name": "boeden",
+    "titel": "Böden",
+    "pos": [
+     -3.7,
+     1.65,
+     0
+    ],
+    "karte": "hoehenkarte_trainingsraum",
+    "gelaende": true,
+    "ue": [
+     25.3,
+     38.65,
+     0.1
+    ]
+   },
+   {
+    "name": "eingang",
+    "titel": "Vor der Treppe",
+    "pos": [
+     0.3,
+     -5.5,
+     -0.1
+    ],
+    "karte": "hoehenkarte_trainingsraum",
+    "gelaende": true,
+    "ue": [
+     29.3,
+     31.5,
+     0.0
+    ]
+   }
+  ]
+ }
+}

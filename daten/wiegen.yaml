@@ -1,0 +1,194 @@
+# Momo – Wiegewerte (Checkliste Digitaler Zwilling, Abschnitt 3). Masse in Gramm, null = noch nicht gewogen.
+# Was dazugehört, steht als Auswahl:
+#   koerper: alle Teile dieser Körper im Modell
+#   plus / minus: Teil-Kennungen „körper/teil“, Platzhalter * erlaubt (Liste im Bericht momo_massen.yaml → teile)
+#   kopf: v5_alt → mit den Druckteilen des alten Kopfes rechnen (nur W3)
+#   Gesamtwägung (gesamt_skalierung): ohne = Teile, die nicht dran waren; fest = Teile, die dran waren, aber eigens neu gewogen sind
+# abgleich: true = Modell auf diesen Wert bringen; false = nur vergleichen (Zuordnung unklar)
+
+W1:
+  name: Arm links
+  masse_g: 341.6
+  datum: 2026-11-24
+  quelle: "Mittel aus zwei Wiegungen: 344,7 g (23.11., Fotos zwilling_fotos/W1_arm_*.jpg) und 338,4 g (24.11., IMG_5760); beide Arme gleich schwer"
+  koerper: [left_oberarm, left_unterarm, left_hand, left_finger]
+  plus: [left_schulter/servo_arm_b_links, left_schulter/stecker_arm_b_links]
+  annahme: "Schulterbügel bleibt am Körper (Foto W1_arm_zuordnung: weißer Bügel am Horn A), gewogen ab Servo B – bitte bestätigen"
+  abgleich: true
+W2:
+  name: Arm rechts
+  masse_g: 341.6
+  datum: 2026-11-24
+  quelle: "beide Arme gleich schwer → Mittel wie W1 (344,7 / 338,4 g, Streuung ±3 g)"
+  annahme: "gleiche Abgrenzung wie W1 (ab Servo B)"
+  koerper: [right_oberarm, right_unterarm, right_hand, right_finger]
+  plus: [right_schulter/servo_arm_b_rechts, right_schulter/stecker_arm_b_rechts]
+  abgleich: true
+W3:
+  name: Kopf v5 (alter Druck) komplett mit Antennen, ohne Hals-Mechanik
+  masse_g: 1021.9
+  datum: 2026-11-16
+  quelle: "Steffen, Fotos W3_kopf_*.jpg"
+  kopf: v5_alt
+  koerper: [head_assembly, left_antenne, right_antenne]
+  minus: [head_assembly/servo_sts3215*, head_assembly/drive_palonier*, head_assembly/passive_palonier*, head_assembly/head_roll_mount, head_assembly/roll_bearing*]
+  annahme: "Roll-Servo und Roll-Halter zählen zu W8 (Foto W8_hals_1); Kabel zum Körper nicht dabei"
+  abgleich: true
+W4: {name: "Körper ohne Akku, inkl. Joch", masse_g: null, koerper: [], abgleich: true, annahme: "entfällt: Akku fest verkabelt, Akkupack über W11"}
+W5: {name: "Körper mit Akku, inkl. Joch", masse_g: null, koerper: [], abgleich: true}
+W6:
+  name: Rucksack blau ohne Jetson, mit XT60-Buchsen, Schalter und Litzen
+  masse_g: 128.9
+  datum: 2026-11-23
+  quelle: "Steffen, Foto W6_rucksack_1.jpg / IMG_5701 (128,9 g)"
+  plus: [trunk_assembly/rucksack_wanne, trunk_assembly/rueckenhaube,
+         trunk_assembly/xt60_buegel, trunk_assembly/xt60_buegel_werkstatt, trunk_assembly/xt60_notaus,
+         trunk_assembly/xt60_werkstatt, trunk_assembly/litzen_rucksack]
+  annahme: "Foto: Rückenhaube + Wanne (aktuelle Platte, Netz = STL) mit XT60, Schalter, Litzen; Litze führt von der Waage weg (am Roboter?) → Wert unsicher, nur Vergleich bis zur Nachwiegung"
+  abgleich: false
+W7:
+  name: Momo komplett mit Jetson, ohne Beincover (Gesamtwägung)
+  masse_g: 4640
+  datum: 2026-11-27
+  quelle: "4,64 kg komplett, Jetson eingebaut, ohne Beinschalen"
+  koerper: ["*"]
+  ohne: ["*/oberschenkel_S1_*"]            # Abdeckungen waren beim Wiegen nicht dran
+  fest: ["head_assembly/kopfschale_unten"]   # Kopfschale seit 06.12. neu gedruckt und gewogen (W19), bleibt bei der Waage
+  abgleich: false
+  gesamt_skalierung: true
+  unsicherheit_g: 75
+  annahme: >-
+    Widerspricht den Teilwägungen (W15 + W16 + W10 = 4905 g) um −5,4 %, vermutlich Waagen-Differenz (Personenwaage, Unsicherheit
+    etwa ±50–100 g). Entscheidung 27.11.2026: Nominal = diese Gesamtwägung. Nach dem Abgleich der Teilwägungen werden alle Teile
+    anteilig auf 4640 g skaliert (gesamt_skalierung), damit Massenverhältnisse und Schwerpunkt erhalten bleiben; die Teilwägungen
+    liegen danach je etwa 5,4 % unter ihrem Wert.
+W8:
+  name: Hals-/Kopf-Mechanik
+  masse_g: 189.6
+  datum: 2026-11-16
+  quelle: "Foto W8_hals_1.jpg zeigt 189,6 (Eintrag Checkliste 187,6)"
+  koerper: [head_pitch_to_yaw, neck_yaw_assembly]
+  plus: [head_assembly/servo_sts3215*, head_assembly/drive_palonier*, head_assembly/passive_palonier*, head_assembly/head_roll_mount]
+  annahme: "Bügel (head_pitch_to_yaw), Ring mit Gier-Servo (neck_yaw_assembly), Roll-Servo mit Roll-Halter"
+  abgleich: true
+W9:
+  name: Rumpf-Unterteil schwarz mit Akkuhalter, 3 × M65A, BMS, Litzen
+  masse_g: 414.5
+  datum: 2026-11-23
+  quelle: "Steffen, Fotos W9_unterschale_akku_*.jpg"
+  plus: [trunk_assembly/body_middle_bottom, trunk_assembly/akkuhalter, trunk_assembly/akku_zellen, trunk_assembly/bms]
+  annahme: "schwarzes Unterteil = Unterschale (body_middle_bottom); Material laut Foto schwarz, Profil sagt PETG-GF weiß"
+  abgleich: true
+W10:
+  name: Jetson Dev Kit mit Kühler, NVMe und schwarzem Rahmen
+  masse_g: 199.2
+  datum: 2026-11-24
+  quelle: "Steffen, Foto IMG_5766"
+  plus: [trunk_assembly/jetson, trunk_assembly/ssd, trunk_assembly/jetson_rahmen]
+  annahme: "schwarze Leisten unter dem Träger = jetson_rahmen; USB- und Netzkabel steckten und lagen teils neben der Waage (wenige Gramm Unsicherheit); WLAN-Antennen nicht zu sehen"
+  abgleich: true
+W11:
+  name: Akkupack – Akkuhalter weiß mit 3 × M65A, BMS und Akkulitzen
+  masse_g: 285.5
+  datum: 2026-11-24
+  quelle: "Steffen, Foto IMG_5762"
+  plus: [trunk_assembly/akkuhalter, trunk_assembly/akku_zellen, trunk_assembly/bms]
+  annahme: "dicke Akkulitzen (rot/schwarz) sind im Modell nicht eigens geführt; sie liegen auch in W9, die Differenz W9 − W11 = 129,0 g ist die Unterschale"
+  abgleich: true
+W12:
+  name: Deckel weiß (deckel_mod) mit Gewindeeinsätzen
+  masse_g: 102.2
+  datum: 2026-11-24
+  quelle: "Steffen, Foto IMG_5763"
+  plus: [trunk_assembly/deckel_mod]
+  annahme: "Teil auf dem Foto = deckel_mod; Messing-Einsätze sind im Netz nicht enthalten"
+  abgleich: true
+W13:
+  name: Roboter ohne Kopf, Deckel und Arme, mit Akku – grobe Waage (100-g-Schritte)
+  masse_g: 2700
+  datum: 2026-11-24
+  quelle: "Steffen, Fotos IMG_5764/5765 (ProScale, 150 kg × 100 g)"
+  koerper: ["*"]
+  minus: [head_assembly/kopfschale_unten, head_assembly/kopfdeckel, head_assembly/bodenplatte_kopf, head_assembly/schallwand_*,
+          head_assembly/gesichtsblende, head_assembly/kamera_klemme, head_assembly/crowpanel, head_assembly/kabel_kopf,
+          head_assembly/kamera, head_assembly/kleinteile_kopf, head_assembly/kopf_traeger, head_assembly/lager_antenne,
+          head_assembly/lautsprecher, head_assembly/respeaker, head_assembly/servo_antenne, head_assembly/xt60_kopf,
+          head_assembly/roll_bearing*, left_antenne/*, right_antenne/*, trunk_assembly/deckel_mod,
+          left_oberarm/*, left_unterarm/*, left_hand/*, left_finger/*, right_oberarm/*, right_unterarm/*, right_hand/*, right_finger/*,
+          left_schulter/servo_arm_b_links, left_schulter/stecker_arm_b_links, right_schulter/servo_arm_b_rechts, right_schulter/stecker_arm_b_rechts]
+  annahme: "Kopf ab wie W3, Hals-Mechanik (W8) bleibt dran, Arme ab Servo B ab (Schulterbügel am Körper, Foto); Waage nur auf 100 g genau, Roboter lehnte evtl. an → nur Vergleich"
+  abgleich: false
+
+W14:
+  name: Kopf mit Hals-Mechanik (W3 + W8), alter Kopfdruck v5 – überholt durch W16 (Kabel hing von der Waage)
+  masse_g: 1247.3
+  datum: 2026-11-24
+  quelle: "Steffen, Fotos IMG_5767/5769"
+  kopf: v5_alt
+  koerper: [head_assembly, left_antenne, right_antenne, head_pitch_to_yaw, neck_yaw_assembly]
+  minus: [head_assembly/roll_bearing*]
+  annahme: "Kopf + Hals-Mechanik wie W3 + W8; Nick-Servo mit Blechen bleibt am Körper (W14 − W3 − W8 = 35,8 g, weniger als ein Servo) – Rest Kabel; rot-schwarzes Kabel hing von der Waage → nur Vergleich"
+  abgleich: false
+
+W15:
+  name: Körper mit Akku, Armen, Beinen, Deckel und Rückenhaube – ohne Kopf, Hals-Mechanik und Jetson
+  masse_g: 3379.5
+  datum: 2026-11-24
+  quelle: "18:39: Jetson nicht eingebaut, Kopf und Hals = W14; 18:40: Beincover nicht dran"
+  koerper: ["*"]
+  minus: [head_assembly/*, left_antenne/*, right_antenne/*, head_pitch_to_yaw/*, neck_yaw_assembly/*,
+          trunk_assembly/jetson, trunk_assembly/ssd, trunk_assembly/jetson_rahmen, neck_pitch_assembly/kabel_hals, trunk_assembly/kabel_kopf_rumpf,
+          "*/oberschenkel_S1_*"]   # Abdeckungen waren beim Wiegen nicht dran
+  annahme: "Nick-Servo mit Blechen (neck_pitch_assembly) am Körper; Jetson-Rahmen hängt am Jetson (W10); ein paar Schrauben fehlen"
+  abgleich: true
+
+W16:
+  name: Kopf mit Hals-Mechanik und allen Kopfleitungen (Kabel ganz auf der Waage)
+  masse_g: 1325.9
+  datum: 2026-11-24
+  quelle: "Foto zwilling_fotos/W16_kopf_hals_kabel.jpg"
+  kopf: v5_alt
+  koerper: [head_assembly, left_antenne, right_antenne, head_pitch_to_yaw, neck_yaw_assembly]
+  plus: [neck_pitch_assembly/kabel_hals, trunk_assembly/kabel_kopf_rumpf]
+  minus: [head_assembly/roll_bearing*]
+  annahme: "Ring (head_yaw_to_roll) und Bügel am Kopf wie W8; Nick-Servo mit Blechen am Körper; Kopfleitungen = kabel_hals + kabel_kopf_rumpf"
+  abgleich: true
+
+W17:
+  name: Beincover Original (left_cache), einzeln, nicht mehr verbaut
+  masse_g: 70.3
+  datum: 2026-11-24
+  quelle: "Foto zwilling_fotos/W17_beincover.jpg"
+  plus: [knee_and_ankle_assembly/left_cache]
+  annahme: "Original-Cover; an Momo sitzt seit dem Umbau die Abdeckung S1 (W18), Cover nicht im Modell"
+  abgleich: false
+
+W18:
+  name: Oberschenkel-Abdeckung S1 links, einzeln
+  masse_g: 45
+  datum: 2026-12-06
+  quelle: "über den Projekt-Chat: 13:20 „90g“ (beide zusammen), 13:58 „45 pro Seite“"
+  plus: [knee_and_ankle_assembly/oberschenkel_S1_links]
+  abgleich: true
+
+W18r:
+  name: Oberschenkel-Abdeckung S1 rechts (wie W18)
+  masse_g: 45
+  datum: 2026-12-06
+  quelle: "W18"
+  plus: [knee_and_ankle_assembly_3/oberschenkel_S1_rechts]
+  abgleich: true
+
+W19:
+  name: Kopfschale unten v2, Neudruck, leer
+  masse_g: 454.5
+  datum: 2026-12-06
+  quelle: "über den Projekt-Chat, Foto Waage 454,5 g"
+  plus: [head_assembly/kopfschale_unten]
+  annahme: "leeres Kopfgehäuse = kopfschale_unten v2 mit angeformter Trägerplatte"
+  abgleich: true
+
+schwerpunkt:            # fertiger Momo, Grundhaltung (Abschnitt 3), Welt-mm im Rumpf-Koordinatensystem
+  x_mm: null
+  y_mm: null
+  z_mm: null

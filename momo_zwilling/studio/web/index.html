@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momo Studio</title>
+<link rel="icon" href="/favicon.ico">
+<script>
+  /* Hell/Dunkel vor dem ersten Bild setzen, gleiche Merkstelle wie das Momo-Dashboard (localStorage momo_design) */
+  /* Game-Look (29.11.2026): immer dunkel */
+  document.documentElement.dataset.design = 'dunkel';
+  document.documentElement.dataset.seite = (location.hash || '#steuern').slice(1);
+  /* Eingebettet in die Unreal-App (?ohne3d=1): Bedienung ohne eigenes 3D-Bild, das zeigt die App selbst */
+  if (new URLSearchParams(location.search).has('ohne3d')) { window.MOMO_OHNE_3D = true; document.documentElement.dataset.ohne3d = ''; }
+  /* Eingebettet über dem ganzen App-Fenster (?durchsichtig=1): Anordnung wie im Original, die 3D-Ansicht ist ein Loch,
+     durch das Unreals Bild scheint (web/durchsichtig.js meldet ihre Lage an /api/app/ansicht) */
+  if (new URLSearchParams(location.search).has('durchsichtig')) { window.MOMO_OHNE_3D = true; window.MOMO_DURCHSICHTIG = true; document.documentElement.dataset.durchsichtig = ''; }
+  /* Merkstelle beim Dienst statt localStorage (01.12.2026): Das Unreal-Webfenster legt localStorage je Herkunft
+     127.0.0.1:<Port> ab, der Port ist bei jedem Start neu, also war alles Gemerkte (Geschenke, Tipps) nach dem Neustart weg.
+     Einmal beim Laden alles holen (synchron, damit app.js es sofort hat), jede Änderung geht an den Dienst. */
+  (function () {
+    let werte = {};
+    try {
+      const x = new XMLHttpRequest(); x.open('GET', '/api/app/merken', false); x.send();
+      if (x.status === 200) werte = JSON.parse(x.responseText) || {};
+    } catch (e) { return; }                                         // ohne Dienst (Datei geöffnet): normales localStorage
+    try {                                                           // einmalig übernehmen, was der Browser schon hatte
+      for (let i = 0; i < window.localStorage.length; i++) { const k = window.localStorage.key(i); if (!(k in werte)) { werte[k] = window.localStorage.getItem(k); senden(k, werte[k]); } }
+    } catch (e) {}
+    function senden(k, v) { fetch('/api/app/merken', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k, v }) }).catch(() => {}); }
+    const ablage = {
+      getItem: k => (k in werte ? werte[k] : null),
+      setItem: (k, v) => { v = String(v); if (werte[k] !== v) { werte[k] = v; senden(k, v); } },
+      removeItem: k => { if (k in werte) { delete werte[k]; senden(k, null); } },
+      clear: () => { Object.keys(werte).forEach(k => senden(k, null)); werte = {}; },
+      key: i => Object.keys(werte)[i] || null,
+      get length() { return Object.keys(werte).length; },
+    };
+    try { Object.defineProperty(window, 'localStorage', { value: ablage, configurable: true }); } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/web/momo.css">
+<link rel="stylesheet" href="/studio/studio.css">
+<link rel="stylesheet" href="/studio/spiel.css">
+</head>
+<body>
+<button id="film-aus" type="button">Filmansicht beenden (K)</button>
+<!-- Drei Bereiche wie im Dashboard (momo.css legt sie ins Raster): Leiste, Kopf der Seite, Inhalt.
+     Jeder Bereich ist eine kleine Vue-App, alle teilen sich denselben Zustand (app.js). -->
+<aside id="momo-seite" aria-label="Momo"></aside>
+<header id="kopf"></header>
+<main id="inhalt"></main>
+<noscript>Das Momo-Studio braucht JavaScript.</noscript>
+
+<script src="/web/icons.js"></script>
+<script src="/web/three.min.js"></script>
+<script src="/web/gsap.min.js"></script>
+<script src="/web/kopf.js"></script>
+<script src="/studio/vendor/vue.global.prod.js"></script>
+<script src="/studio/vendor/OrbitControls.js"></script>
+<script src="/studio/vendor/TransformControls.js"></script>
+<script src="/studio/vendor/GLTFLoader.js"></script>
+<script src="/studio/vendor/RGBELoader.js"></script>
+<script src="/studio/szene3d.js"></script>
+<script src="/studio/pad.js"></script>
+<script src="/studio/app.js"></script>
+<script src="/studio/durchsichtig.js"></script>
+</body>
+</html>

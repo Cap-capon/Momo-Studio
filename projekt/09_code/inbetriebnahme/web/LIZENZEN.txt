@@ -1,0 +1,13 @@
+Fremddateien in diesem Ordner (alle liegen lokal, die Live-Ansicht lädt nichts aus dem Internet):
+
+gsap.min.js          GSAP 3.13.0, GreenSock. Standard "no charge" license: https://gsap.com/standard-license
+three.min.js         three.js r134, MIT (Momos Kopf in 3D, kopf.js)
+vanta.net.min.js     Vanta.js 0.5.24 (Effekt NET), MIT (seit 14.11.2026 nicht mehr benutzt, kann weg)
+unbounded-*.woff2    Unbounded (über @fontsource/unbounded), SIL Open Font License 1.1
+bvp-*.woff2          Be Vietnam Pro (über @fontsource/be-vietnam-pro), SIL Open Font License 1.1
+icons.js             Lucide 1.72.0 (lucide-static), ISC License, lucide.dev; erzeugt mit gen_icons.js
+grotesk-*.woff2      Space Grotesk, SIL Open Font License 1.1 (seit 14.11.2026 nicht mehr benutzt, kann weg)
+mono-*.woff2         JetBrains Mono, SIL Open Font License 1.1 (seit 14.11.2026 nicht mehr benutzt, kann weg)
+qrcode.js            qrcode-generator 1.4.4, Kazuhiko Arase, MIT (QR-Code für den zweiten Faktor, Seite Einstellungen)
+
+momo.css, momo.js, kopf.js   eigener Code (Aussehen, Rahmen und Momos Kopf für alle Seiten der Live-Ansicht)

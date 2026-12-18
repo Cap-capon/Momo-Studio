@@ -1,0 +1,120 @@
+# Momo Studio – Desktop-App bauen (Windows, macOS, Linux). Quelle: 09_code/studio_app/github/app.yml im Projekt.
+# Start: bei jedem Push nach main (oder app-desktop), der app/ oder momo_zwilling/ ändert, oder unter Actions „App bauen“ →
+# Run workflow. Ergebnis: Release „app-v<Version aus app/package.json>“ mit den Installern (gleiche Version wird ersetzt).
+name: App bauen
+
+on:
+  push:
+    branches: [main, app-desktop]
+    paths: ["app/**", "momo_zwilling/**", "daten/**", "projekt/**", "playground_momo/**", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bauen:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS (Apple-Chip), os: macos-15, ziel: mac }
+          - { name: Windows, os: windows-2022, ziel: win }
+          - { name: Linux, os: ubuntu-22.04, ziel: linux }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: astral-sh/setup-uv@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Python, Original-Repos, Modell, Studio-Vorlage
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+        run: uv run --python 3.12 --no-project app/build/vorbereiten.py
+
+      - name: Electron installieren
+        working-directory: app
+        run: npm install --no-audit --no-fund
+
+      - name: Bauen (Windows, Linux)
+        if: matrix.ziel != 'mac'
+        working-directory: app
+        run: npx electron-builder --${{ matrix.ziel }} --publish never
+
+      - name: Bauen (macOS, ad-hoc signiert)
+        if: matrix.ziel == 'mac'
+        working-directory: app
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npx electron-builder --mac dir --arm64 --publish never
+          APP="$(ls -d dist/mac-arm64/*.app | head -1)"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --verbose=1 "$APP"
+          npx electron-builder --mac dmg --arm64 --publish never --prepackaged "$APP"
+
+      - name: Selbsttest (Linux)
+        if: matrix.ziel == 'linux'
+        working-directory: app
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null
+          export MOMO_STUDIO_ORDNER="$RUNNER_TEMP/momo_ws"
+          (xvfb-run -a timeout 120 dist/linux-unpacked/momo-studio --no-sandbox > "$RUNNER_TEMP/app.log" 2>&1 || true) &
+          for i in $(seq 1 90); do
+            grep -q "Momo-Studio läuft" "$MOMO_STUDIO_ORDNER/studio_app.log" 2>/dev/null && break; sleep 1
+          done
+          cat "$MOMO_STUDIO_ORDNER/studio_app.log"
+          grep -q "Momo-Studio läuft" "$MOMO_STUDIO_ORDNER/studio_app.log"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Momo-Studio-${{ matrix.ziel }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            app/dist/*.dmg
+            app/dist/*.exe
+            app/dist/*.AppImage
+            app/dist/*.deb
+
+  release:
+    needs: bauen
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: app/package.json
+      - name: Version
+        id: v
+        run: echo "version=$(jq -r .version app/package.json)" >> "$GITHUB_OUTPUT"
+      - name: Alte Dateien derselben Version entfernen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "app-v${{ steps.v.outputs.version }}" --cleanup-tag --yes -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/download-artifact@v4
+        with:
+          path: installer
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Momo Studio ${{ steps.v.outputs.version }}
+          prerelease: ${{ github.ref_name != 'main' }}
+          files: installer/*
+          body: |
+            Momo Studio als Programm für Windows, macOS (Apple-Chip) und Linux. Kein Docker nötig.
+
+            - **Windows:** `Momo-Studio-…-win-x64.exe` ausführen. Warnt Windows („Der Computer wurde geschützt“): „Weitere Informationen“ → „Trotzdem ausführen“.
+            - **macOS:** `.dmg` öffnen, Momo Studio in „Programme“ ziehen. Beim ersten Start: Rechtsklick → „Öffnen“, oder Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
+            - **Linux:** `.AppImage` ausführbar machen und starten, oder `.deb` installieren.
+
+            Arbeitsordner (Welt, Policies, Protokoll): `Dokumente/Momo Studio`. Xbox-Controller per USB oder Bluetooth.

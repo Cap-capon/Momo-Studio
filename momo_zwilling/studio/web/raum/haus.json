@@ -1,0 +1,2930 @@
+{
+ "hinweis": "Erzeugt von 09_code/unreal/haus/haus_entwurf.py – nicht von Hand ändern. Quelle für Unreal (Bild) und MuJoCo (studio/haus.py: lauf_teile). Maße in m, Hauskoordinaten; versatz legt Momos Start ins Wohnzimmer.",
+ "versatz": [
+  -8.3,
+  -3.4
+ ],
+ "grundriss": {
+  "x": [
+   0.0,
+   12.0
+  ],
+  "y": [
+   0.0,
+   9.0
+  ]
+ },
+ "etagen": [
+  {
+   "name": "EG",
+   "z": 0.0,
+   "hoehe": 2.6
+  },
+  {
+   "name": "OG",
+   "z": 2.8,
+   "hoehe": 2.6
+  }
+ ],
+ "wand": {
+  "aussen": 0.3,
+  "innen": 0.12
+ },
+ "dach": {
+  "dicke": 0.35,
+  "attika": 0.5,
+  "kies": true
+ },
+ "raeume": [
+  {
+   "name": "wohnzimmer",
+   "etage": 0,
+   "x": [
+    7.0,
+    12.0
+   ],
+   "y": [
+    0.0,
+    5.0
+   ],
+   "boden": "holz",
+   "bodenbild": "herringbone_parquet",
+   "bodenton": [
+    0.95,
+    0.9,
+    0.84
+   ],
+   "bodenrau": 5.0
+  },
+  {
+   "name": "kueche",
+   "etage": 0,
+   "x": [
+    7.0,
+    12.0
+   ],
+   "y": [
+    5.0,
+    9.0
+   ],
+   "boden": "fliesen",
+   "bodenbild": "large_floor_tiles_02"
+  },
+  {
+   "name": "flur",
+   "etage": 0,
+   "x": [
+    4.8,
+    7.0
+   ],
+   "y": [
+    0.0,
+    9.0
+   ],
+   "boden": "fliesen",
+   "bodenbild": "large_floor_tiles_02"
+  },
+  {
+   "name": "arbeitszimmer",
+   "etage": 0,
+   "x": [
+    0.0,
+    4.8
+   ],
+   "y": [
+    0.0,
+    4.0
+   ],
+   "boden": "holz",
+   "bodenbild": "herringbone_parquet",
+   "bodenton": [
+    0.95,
+    0.9,
+    0.84
+   ],
+   "bodenrau": 5.0
+  },
+  {
+   "name": "hauswirtschaft",
+   "etage": 0,
+   "x": [
+    0.0,
+    4.8
+   ],
+   "y": [
+    4.0,
+    7.0
+   ],
+   "boden": "fliesen",
+   "bodenbild": "large_floor_tiles_02"
+  },
+  {
+   "name": "wc",
+   "etage": 0,
+   "x": [
+    0.0,
+    4.8
+   ],
+   "y": [
+    7.0,
+    9.0
+   ],
+   "boden": "fliesen",
+   "bodenbild": "large_floor_tiles_02"
+  },
+  {
+   "name": "kinderzimmer",
+   "etage": 1,
+   "x": [
+    8.0,
+    12.0
+   ],
+   "y": [
+    0.0,
+    4.5
+   ],
+   "boden": "holz",
+   "bodenbild": "herringbone_parquet",
+   "bodenton": [
+    0.95,
+    0.9,
+    0.84
+   ],
+   "bodenrau": 5.0
+  },
+  {
+   "name": "schlafzimmer",
+   "etage": 1,
+   "x": [
+    8.0,
+    12.0
+   ],
+   "y": [
+    4.5,
+    9.0
+   ],
+   "boden": "holz",
+   "bodenbild": "herringbone_parquet",
+   "bodenton": [
+    0.95,
+    0.9,
+    0.84
+   ],
+   "bodenrau": 5.0
+  },
+  {
+   "name": "galerie",
+   "etage": 1,
+   "x": [
+    4.8,
+    8.0
+   ],
+   "y": [
+    0.0,
+    9.0
+   ],
+   "boden": "holz",
+   "bodenbild": "herringbone_parquet",
+   "bodenton": [
+    0.95,
+    0.9,
+    0.84
+   ],
+   "bodenrau": 5.0
+  },
+  {
+   "name": "gaestezimmer",
+   "etage": 1,
+   "x": [
+    0.0,
+    4.8
+   ],
+   "y": [
+    0.0,
+    5.0
+   ],
+   "boden": "holz",
+   "bodenbild": "herringbone_parquet",
+   "bodenton": [
+    0.95,
+    0.9,
+    0.84
+   ],
+   "bodenrau": 5.0
+  },
+  {
+   "name": "bad",
+   "etage": 1,
+   "x": [
+    0.0,
+    4.8
+   ],
+   "y": [
+    5.0,
+    9.0
+   ],
+   "boden": "fliesen",
+   "bodenbild": "large_floor_tiles_02"
+  }
+ ],
+ "waende": [
+  {
+   "name": "eg_sued",
+   "von": [
+    0,
+    0
+   ],
+   "bis": [
+    12,
+    0
+   ],
+   "etage": 0,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 2.4,
+     "breite": 1.6,
+     "unten": 0.9,
+     "hoehe": 1.4
+    },
+    {
+     "art": "haustuer",
+     "name": "haustuer",
+     "pos": 5.9,
+     "breite": 1.1,
+     "unten": 0.0,
+     "hoehe": 2.2,
+     "schwelle": 0.015,
+     "offen": true
+    },
+    {
+     "art": "fenster",
+     "pos": 8.1,
+     "breite": 1.6,
+     "unten": 0.0,
+     "hoehe": 2.4
+    },
+    {
+     "art": "schiebetuer",
+     "name": "terrassentuer",
+     "pos": 10.4,
+     "breite": 2.4,
+     "unten": 0.0,
+     "hoehe": 2.4,
+     "schwelle": 0.015,
+     "offen": true
+    }
+   ]
+  },
+  {
+   "name": "eg_ost",
+   "von": [
+    12,
+    0
+   ],
+   "bis": [
+    12,
+    9
+   ],
+   "etage": 0,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 2.5,
+     "breite": 2.6,
+     "unten": 0.0,
+     "hoehe": 2.4
+    },
+    {
+     "art": "fenster",
+     "pos": 7.0,
+     "breite": 1.6,
+     "unten": 1.0,
+     "hoehe": 1.2
+    }
+   ]
+  },
+  {
+   "name": "eg_nord",
+   "von": [
+    12,
+    9
+   ],
+   "bis": [
+    0,
+    9
+   ],
+   "etage": 0,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 2.5,
+     "breite": 2.0,
+     "unten": 1.0,
+     "hoehe": 1.2
+    },
+    {
+     "art": "fenster",
+     "pos": 6.1,
+     "breite": 0.8,
+     "unten": 1.0,
+     "hoehe": 1.2
+    },
+    {
+     "art": "fenster",
+     "pos": 10.0,
+     "breite": 0.6,
+     "unten": 1.5,
+     "hoehe": 0.6
+    }
+   ]
+  },
+  {
+   "name": "eg_west",
+   "von": [
+    0,
+    9
+   ],
+   "bis": [
+    0,
+    0
+   ],
+   "etage": 0,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 3.5,
+     "breite": 1.0,
+     "unten": 1.0,
+     "hoehe": 1.2
+    },
+    {
+     "art": "fenster",
+     "pos": 7.0,
+     "breite": 1.6,
+     "unten": 0.9,
+     "hoehe": 1.4
+    }
+   ]
+  },
+  {
+   "name": "eg_flur_west",
+   "von": [
+    4.8,
+    0
+   ],
+   "bis": [
+    4.8,
+    9
+   ],
+   "etage": 0,
+   "aussen": false,
+   "oeffnungen": [
+    {
+     "art": "tuer",
+     "name": "arbeitszimmer",
+     "pos": 2.6,
+     "breite": 0.9,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.01,
+     "offen": true
+    },
+    {
+     "art": "tuer",
+     "name": "hwr",
+     "pos": 5.5,
+     "breite": 0.9,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.0,
+     "offen": false
+    },
+    {
+     "art": "tuer",
+     "name": "wc",
+     "pos": 8.0,
+     "breite": 0.8,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.0,
+     "offen": false
+    }
+   ]
+  },
+  {
+   "name": "eg_flur_wohn",
+   "von": [
+    7,
+    0
+   ],
+   "bis": [
+    7,
+    5
+   ],
+   "etage": 0,
+   "aussen": false,
+   "oeffnungen": [
+    {
+     "art": "tuer",
+     "name": "wohnzimmer",
+     "pos": 3.6,
+     "breite": 1.0,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.01,
+     "offen": true
+    }
+   ]
+  },
+  {
+   "name": "eg_flur_kueche",
+   "von": [
+    7,
+    5
+   ],
+   "bis": [
+    7,
+    9
+   ],
+   "etage": 0,
+   "aussen": false,
+   "oeffnungen": [
+    {
+     "art": "tuer",
+     "name": "kueche",
+     "pos": 2.8,
+     "breite": 0.9,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.0,
+     "offen": true
+    }
+   ]
+  },
+  {
+   "name": "eg_wohn_kueche",
+   "von": [
+    7,
+    5
+   ],
+   "bis": [
+    12,
+    5
+   ],
+   "etage": 0,
+   "aussen": false,
+   "oeffnungen": [
+    {
+     "art": "durchgang",
+     "pos": 2.6,
+     "breite": 2.4,
+     "unten": 0.0,
+     "hoehe": 2.3
+    }
+   ]
+  },
+  {
+   "name": "eg_arbeit_hwr",
+   "von": [
+    0,
+    4
+   ],
+   "bis": [
+    4.8,
+    4
+   ],
+   "etage": 0,
+   "aussen": false,
+   "oeffnungen": []
+  },
+  {
+   "name": "eg_hwr_wc",
+   "von": [
+    0,
+    7
+   ],
+   "bis": [
+    4.8,
+    7
+   ],
+   "etage": 0,
+   "aussen": false,
+   "oeffnungen": []
+  },
+  {
+   "name": "og_sued",
+   "von": [
+    0,
+    0
+   ],
+   "bis": [
+    12,
+    0
+   ],
+   "etage": 1,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 2.4,
+     "breite": 1.6,
+     "unten": 0.9,
+     "hoehe": 1.4
+    },
+    {
+     "art": "fenster",
+     "pos": 6.4,
+     "breite": 1.2,
+     "unten": 1.0,
+     "hoehe": 1.2
+    },
+    {
+     "art": "fenster",
+     "pos": 10.0,
+     "breite": 2.4,
+     "unten": 0.0,
+     "hoehe": 2.4
+    }
+   ]
+  },
+  {
+   "name": "og_ost",
+   "von": [
+    12,
+    0
+   ],
+   "bis": [
+    12,
+    9
+   ],
+   "etage": 1,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 2.2,
+     "breite": 1.6,
+     "unten": 0.9,
+     "hoehe": 1.4
+    },
+    {
+     "art": "fenster",
+     "pos": 6.8,
+     "breite": 2.0,
+     "unten": 0.9,
+     "hoehe": 1.4
+    }
+   ]
+  },
+  {
+   "name": "og_nord",
+   "von": [
+    12,
+    9
+   ],
+   "bis": [
+    0,
+    9
+   ],
+   "etage": 1,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 2.0,
+     "breite": 2.0,
+     "unten": 0.9,
+     "hoehe": 1.4
+    },
+    {
+     "art": "fenster",
+     "pos": 9.5,
+     "breite": 1.0,
+     "unten": 1.4,
+     "hoehe": 0.8
+    }
+   ]
+  },
+  {
+   "name": "og_west",
+   "von": [
+    0,
+    9
+   ],
+   "bis": [
+    0,
+    0
+   ],
+   "etage": 1,
+   "aussen": true,
+   "oeffnungen": [
+    {
+     "art": "fenster",
+     "pos": 2.0,
+     "breite": 1.0,
+     "unten": 1.4,
+     "hoehe": 0.8
+    },
+    {
+     "art": "fenster",
+     "pos": 6.5,
+     "breite": 1.6,
+     "unten": 0.9,
+     "hoehe": 1.4
+    }
+   ]
+  },
+  {
+   "name": "og_galerie_west",
+   "von": [
+    4.8,
+    0
+   ],
+   "bis": [
+    4.8,
+    9
+   ],
+   "etage": 1,
+   "aussen": false,
+   "oeffnungen": [
+    {
+     "art": "tuer",
+     "name": "gaestezimmer",
+     "pos": 2.5,
+     "breite": 0.9,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.01,
+     "offen": true
+    },
+    {
+     "art": "tuer",
+     "name": "bad",
+     "pos": 7.0,
+     "breite": 0.9,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.01,
+     "offen": true
+    }
+   ]
+  },
+  {
+   "name": "og_galerie_ost",
+   "von": [
+    8,
+    0
+   ],
+   "bis": [
+    8,
+    9
+   ],
+   "etage": 1,
+   "aussen": false,
+   "oeffnungen": [
+    {
+     "art": "tuer",
+     "name": "kinderzimmer",
+     "pos": 2.0,
+     "breite": 0.9,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.01,
+     "offen": true
+    },
+    {
+     "art": "tuer",
+     "name": "schlafzimmer",
+     "pos": 7.0,
+     "breite": 0.9,
+     "unten": 0.0,
+     "hoehe": 2.1,
+     "schwelle": 0.01,
+     "offen": true
+    }
+   ]
+  },
+  {
+   "name": "og_kind_schlaf",
+   "von": [
+    8,
+    4.5
+   ],
+   "bis": [
+    12,
+    4.5
+   ],
+   "etage": 1,
+   "aussen": false,
+   "oeffnungen": []
+  },
+  {
+   "name": "og_gast_bad",
+   "von": [
+    0,
+    5
+   ],
+   "bis": [
+    4.8,
+    5
+   ],
+   "etage": 1,
+   "aussen": false,
+   "oeffnungen": []
+  }
+ ],
+ "treppe": {
+  "etage": 0,
+  "richtung": "+y",
+  "quer": [
+   5.85,
+   6.9
+  ],
+  "start": 4.45,
+  "stufen": 16,
+  "steigung": 0.175,
+  "auftritt": 0.27,
+  "mat": "eiche"
+ },
+ "deckenloecher": [
+  {
+   "ueber_etage": 0,
+   "x": [
+    5.8,
+    6.95
+   ],
+   "y": [
+    4.4,
+    8.8
+   ]
+  }
+ ],
+ "gelaender": [
+  {
+   "etage": 1,
+   "von": [
+    5.75,
+    4.35
+   ],
+   "bis": [
+    5.75,
+    8.85
+   ]
+  },
+  {
+   "etage": 1,
+   "von": [
+    5.75,
+    4.35
+   ],
+   "bis": [
+    7.0,
+    4.35
+   ]
+  }
+ ],
+ "aussen": [
+  {
+   "name": "terrasse",
+   "x": [
+    7.0,
+    12.4
+   ],
+   "y": [
+    -3.2,
+    -0.15
+   ],
+   "z": -0.025,
+   "boden": "holz",
+   "bodenbild": "wood_planks_grey"
+  },
+  {
+   "name": "weg_haustuer",
+   "x": [
+    5.2,
+    6.6
+   ],
+   "y": [
+    -6.0,
+    -0.15
+   ],
+   "z": -0.025,
+   "boden": "stein",
+   "bodenbild": "patio_tiles"
+  }
+ ],
+ "garten": {
+  "z": -0.065,
+  "groesse": 400.0
+ },
+ "fassade": {
+  "putz": "white_stucco",
+  "holz": "japanese_cedar_planks",
+  "holz_bereiche": [
+   {
+    "wand": "eg_ost"
+   },
+   {
+    "wand": "og_sued",
+    "x": [
+     7.5,
+     12.3
+    ]
+   }
+  ]
+ },
+ "innen": {
+  "wand": "painted_plaster_wall",
+  "wand_farbe": [
+   0.93,
+   0.92,
+   0.9
+  ],
+  "decke_farbe": [
+   0.95,
+   0.95,
+   0.94
+  ],
+  "fliesen_wand": "long_white_tiles"
+ },
+ "moebel": [
+  {
+   "name": "sofa",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.09
+     ],
+     "groesse": [
+      0.92,
+      2.24,
+      0.2
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.06,
+      -0.53,
+      0.29
+     ],
+     "groesse": [
+      0.78,
+      1.04,
+      0.16
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.06,
+      0.53,
+      0.29
+     ],
+     "groesse": [
+      0.78,
+      1.04,
+      0.16
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.37,
+      0,
+      0.29
+     ],
+     "groesse": [
+      0.18,
+      2.24,
+      0.5
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.21,
+      -0.53,
+      0.45
+     ],
+     "groesse": [
+      0.2,
+      1.0,
+      0.4
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.21,
+      0.53,
+      0.45
+     ],
+     "groesse": [
+      0.2,
+      1.0,
+      0.4
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      -1.04,
+      0.29
+     ],
+     "groesse": [
+      0.92,
+      0.16,
+      0.3
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      1.04,
+      0.29
+     ],
+     "groesse": [
+      0.92,
+      0.16,
+      0.3
+     ],
+     "mat": "stoff_sand"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.38,
+      -1.0,
+      0
+     ],
+     "r": 0.02,
+     "h": 0.09,
+     "mat": "anthrazit"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.38,
+      1.0,
+      0
+     ],
+     "r": 0.02,
+     "h": 0.09,
+     "mat": "anthrazit"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.38,
+      -1.0,
+      0
+     ],
+     "r": 0.02,
+     "h": 0.09,
+     "mat": "anthrazit"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.38,
+      1.0,
+      0
+     ],
+     "r": 0.02,
+     "h": 0.09,
+     "mat": "anthrazit"
+    }
+   ],
+   "pos": [
+    11.2,
+    2.6,
+    0
+   ],
+   "dreh": 180,
+   "etage": 0,
+   "huelle": [
+    0.95,
+    2.3,
+    0.8
+   ]
+  },
+  {
+   "name": "couchtisch",
+   "polyhaven": "modern_coffee_table_01",
+   "pos": [
+    9.9,
+    2.6,
+    0
+   ],
+   "dreh": 90,
+   "etage": 0,
+   "huelle": [
+    1.2,
+    0.6,
+    0.45
+   ]
+  },
+  {
+   "name": "sessel",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.12
+     ],
+     "groesse": [
+      0.8,
+      0.78,
+      0.3
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.32,
+      0,
+      0.42
+     ],
+     "groesse": [
+      0.16,
+      0.78,
+      0.42
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      -0.36,
+      0.42
+     ],
+     "groesse": [
+      0.8,
+      0.08,
+      0.2
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0.36,
+      0.42
+     ],
+     "groesse": [
+      0.8,
+      0.08,
+      0.2
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.32,
+      -0.3,
+      0
+     ],
+     "r": 0.018,
+     "h": 0.12,
+     "mat": "eiche"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      -0.32,
+      0.3,
+      0
+     ],
+     "r": 0.018,
+     "h": 0.12,
+     "mat": "eiche"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.32,
+      -0.3,
+      0
+     ],
+     "r": 0.018,
+     "h": 0.12,
+     "mat": "eiche"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.32,
+      0.3,
+      0
+     ],
+     "r": 0.018,
+     "h": 0.12,
+     "mat": "eiche"
+    }
+   ],
+   "pos": [
+    9.3,
+    0.95,
+    0
+   ],
+   "dreh": 60,
+   "etage": 0,
+   "huelle": [
+    0.8,
+    0.8,
+    0.85
+   ]
+  },
+  {
+   "name": "sideboard",
+   "polyhaven": "modern_wooden_cabinet",
+   "pos": [
+    7.3,
+    2.0,
+    0
+   ],
+   "dreh": -90,
+   "etage": 0,
+   "huelle": [
+    1.8,
+    0.45,
+    0.65
+   ]
+  },
+  {
+   "name": "vase",
+   "polyhaven": "ceramic_vase_01",
+   "pos": [
+    7.3,
+    1.4,
+    0.65
+   ],
+   "dreh": 0,
+   "etage": 0
+  },
+  {
+   "name": "regal",
+   "polyhaven": "wooden_display_shelves_01",
+   "pos": [
+    11.15,
+    4.65,
+    0
+   ],
+   "dreh": 180,
+   "etage": 0,
+   "huelle": [
+    1.2,
+    0.5,
+    1.9
+   ]
+  },
+  {
+   "name": "pflanze_w1",
+   "polyhaven": "pachira_aquatica_01",
+   "pos": [
+    11.5,
+    0.5,
+    0
+   ],
+   "dreh": 30,
+   "etage": 0,
+   "huelle": [
+    0.5,
+    0.5,
+    1.5
+   ]
+  },
+  {
+   "name": "pflanze_w2",
+   "polyhaven": "calathea_orbifolia_01",
+   "pos": [
+    7.5,
+    4.5,
+    0
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "huelle": [
+    0.4,
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "name": "lampe_wohn",
+   "polyhaven": "modern_ceiling_lamp_01",
+   "pos": [
+    9.9,
+    2.6,
+    1.5
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "licht": true
+  },
+  {
+   "name": "teppich_wohn",
+   "teppich": {
+    "groesse": [
+     2.8,
+     2.0
+    ],
+    "farbe": [
+     0.62,
+     0.6,
+     0.56
+    ]
+   },
+   "pos": [
+    10.1,
+    2.6,
+    0
+   ],
+   "etage": 0
+  },
+  {
+   "name": "kuechenzeile",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.1
+     ],
+     "groesse": [
+      0.58,
+      4.4,
+      0.76
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.01,
+      0,
+      0.86
+     ],
+     "groesse": [
+      0.62,
+      4.4,
+      0.04
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.0,
+      0,
+      0.0
+     ],
+     "groesse": [
+      0.5,
+      4.4,
+      0.1
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.12,
+      -1.9000000000000001,
+      1.45
+     ],
+     "groesse": [
+      0.35,
+      0.5950000000000001,
+      0.72
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.12,
+      1.0999999999999999,
+      1.45
+     ],
+     "groesse": [
+      0.35,
+      0.595,
+      0.72
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.12,
+      1.7,
+      1.45
+     ],
+     "groesse": [
+      0.35,
+      0.5950000000000001,
+      0.72
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.12,
+      2.1,
+      1.45
+     ],
+     "groesse": [
+      0.35,
+      0.19500000000000017,
+      0.72
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.0,
+      1.3000000000000003,
+      0.9
+     ],
+     "groesse": [
+      0.5,
+      0.6,
+      0.01
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "zylinder",
+     "pos": [
+      0.05,
+      -1.0000000000000002,
+      0.9
+     ],
+     "r": 0.2,
+     "h": 0.2,
+     "mat": "anthrazit"
+    }
+   ],
+   "pos": [
+    9.5,
+    8.53,
+    0
+   ],
+   "dreh": -90,
+   "etage": 0,
+   "huelle": [
+    0.62,
+    4.4,
+    0.9
+   ]
+  },
+  {
+   "name": "insel",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.1
+     ],
+     "groesse": [
+      0.9,
+      1.8,
+      0.76
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.86
+     ],
+     "groesse": [
+      1.0,
+      1.9,
+      0.04
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      0.8,
+      1.7,
+      0.1
+     ],
+     "mat": "anthrazit"
+    }
+   ],
+   "pos": [
+    9.0,
+    6.9,
+    0
+   ],
+   "dreh": 90,
+   "etage": 0,
+   "huelle": [
+    1.0,
+    1.9,
+    0.9
+   ]
+  },
+  {
+   "name": "esstisch",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.72
+     ],
+     "groesse": [
+      1.6,
+      0.9,
+      0.03
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.76,
+      -0.41000000000000003,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.76,
+      0.41000000000000003,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.76,
+      -0.41000000000000003,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.76,
+      0.41000000000000003,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    }
+   ],
+   "pos": [
+    11.1,
+    6.6,
+    0
+   ],
+   "dreh": 90,
+   "etage": 0,
+   "huelle": [
+    1.6,
+    0.9,
+    0.75
+   ]
+  },
+  {
+   "name": "lampe_kueche",
+   "polyhaven": "modern_ceiling_lamp_01",
+   "pos": [
+    11.1,
+    6.6,
+    1.55
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "licht": true
+  },
+  {
+   "name": "pflanze_k",
+   "polyhaven": "potted_plant_04",
+   "pos": [
+    9.9,
+    8.6,
+    0.9
+   ],
+   "dreh": 0,
+   "etage": 0
+  },
+  {
+   "name": "stuhl_0",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      0.44,
+      0.44,
+      0.05
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.04,
+      0.42,
+      0.38
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.18,
+      0,
+      0.62
+     ],
+     "groesse": [
+      0.03,
+      0.4,
+      0.22
+     ],
+     "mat": "stoff_grau"
+    }
+   ],
+   "pos": [
+    10.55,
+    6.15,
+    0
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "huelle": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "stuhl_1",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      0.44,
+      0.44,
+      0.05
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.04,
+      0.42,
+      0.38
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.18,
+      0,
+      0.62
+     ],
+     "groesse": [
+      0.03,
+      0.4,
+      0.22
+     ],
+     "mat": "stoff_grau"
+    }
+   ],
+   "pos": [
+    10.55,
+    7.05,
+    0
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "huelle": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "stuhl_2",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      0.44,
+      0.44,
+      0.05
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.04,
+      0.42,
+      0.38
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.18,
+      0,
+      0.62
+     ],
+     "groesse": [
+      0.03,
+      0.4,
+      0.22
+     ],
+     "mat": "stoff_grau"
+    }
+   ],
+   "pos": [
+    11.6,
+    6.15,
+    0
+   ],
+   "dreh": 180,
+   "etage": 0,
+   "huelle": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "stuhl_3",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      0.44,
+      0.44,
+      0.05
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.04,
+      0.42,
+      0.38
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.18,
+      0,
+      0.62
+     ],
+     "groesse": [
+      0.03,
+      0.4,
+      0.22
+     ],
+     "mat": "stoff_grau"
+    }
+   ],
+   "pos": [
+    11.6,
+    7.05,
+    0
+   ],
+   "dreh": 180,
+   "etage": 0,
+   "huelle": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "schreibtisch",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.72
+     ],
+     "groesse": [
+      1.6,
+      0.75,
+      0.03
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.76,
+      -0.335,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.76,
+      0.335,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.76,
+      -0.335,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.76,
+      0.335,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.72
+     ],
+     "mat": "anthrazit"
+    }
+   ],
+   "pos": [
+    2.4,
+    0.6,
+    0
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "huelle": [
+    1.6,
+    0.75,
+    0.75
+   ]
+  },
+  {
+   "name": "lampe_tisch",
+   "polyhaven": "desk_lamp_arm_01",
+   "pos": [
+    3.0,
+    0.45,
+    0.75
+   ],
+   "dreh": 200,
+   "etage": 0
+  },
+  {
+   "name": "buecher",
+   "polyhaven": "book_encyclopedia_set_01",
+   "pos": [
+    0.3,
+    3.4,
+    1.12
+   ],
+   "dreh": 90,
+   "etage": 0
+  },
+  {
+   "name": "buerostuhl",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      -0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.19,
+      0.19,
+      0
+     ],
+     "groesse": [
+      0.035,
+      0.035,
+      0.45
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      0.44,
+      0.44,
+      0.05
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.2,
+      0,
+      0.5
+     ],
+     "groesse": [
+      0.04,
+      0.42,
+      0.38
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.18,
+      0,
+      0.62
+     ],
+     "groesse": [
+      0.03,
+      0.4,
+      0.22
+     ],
+     "mat": "stoff_grau"
+    }
+   ],
+   "pos": [
+    2.4,
+    1.2,
+    0
+   ],
+   "dreh": -90,
+   "etage": 0,
+   "huelle": [
+    0.45,
+    0.45,
+    0.9
+   ]
+  },
+  {
+   "name": "regal_buero",
+   "polyhaven": "steel_frame_shelves_02",
+   "pos": [
+    0.4,
+    3.2,
+    0
+   ],
+   "dreh": 90,
+   "etage": 0,
+   "huelle": [
+    1.0,
+    0.45,
+    1.8
+   ]
+  },
+  {
+   "name": "pflanze_b",
+   "polyhaven": "potted_plant_02",
+   "pos": [
+    4.4,
+    0.4,
+    0
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "huelle": [
+    0.4,
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "name": "garderobe",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "groesse": [
+      0.4,
+      1.2,
+      0.45
+     ],
+     "mat": "eiche"
+    }
+   ],
+   "pos": [
+    5.05,
+    1.8,
+    0
+   ],
+   "dreh": 0,
+   "etage": 0,
+   "huelle": [
+    0.4,
+    1.2,
+    0.45
+   ]
+  },
+  {
+   "name": "bild_flur",
+   "polyhaven": "hanging_picture_frame_02",
+   "pos": [
+    4.88,
+    1.8,
+    1.5
+   ],
+   "dreh": 0,
+   "etage": 0
+  },
+  {
+   "name": "bett_kind",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.1
+     ],
+     "groesse": [
+      2.1,
+      1.0,
+      0.25
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.05,
+      0,
+      0.35
+     ],
+     "groesse": [
+      2.0,
+      0.9,
+      0.2
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -1.02,
+      0,
+      0.1
+     ],
+     "groesse": [
+      0.08,
+      1.0,
+      0.9
+     ],
+     "mat": "salbei"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.35,
+      0,
+      0.55
+     ],
+     "groesse": [
+      1.2,
+      0.88,
+      0.03
+     ],
+     "mat": "salbei"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.75,
+      0,
+      0.55
+     ],
+     "groesse": [
+      0.35,
+      0.55,
+      0.14
+     ],
+     "mat": "weiss"
+    }
+   ],
+   "pos": [
+    11.0,
+    3.4,
+    0
+   ],
+   "dreh": 180,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "schreibtisch_kind",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.62
+     ],
+     "groesse": [
+      1.1,
+      0.6,
+      0.03
+     ],
+     "mat": "weiss"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.51,
+      -0.26,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.62
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.51,
+      0.26,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.62
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.51,
+      -0.26,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.62
+     ],
+     "mat": "anthrazit"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.51,
+      0.26,
+      0
+     ],
+     "groesse": [
+      0.04,
+      0.04,
+      0.62
+     ],
+     "mat": "anthrazit"
+    }
+   ],
+   "pos": [
+    8.5,
+    0.6,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "spielteppich",
+   "teppich": {
+    "groesse": [
+     1.8,
+     1.4
+    ],
+    "farbe": [
+     0.55,
+     0.68,
+     0.78
+    ]
+   },
+   "pos": [
+    9.9,
+    1.8,
+    0
+   ],
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "spielkiste",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      0.6,
+      0.4,
+      0.4
+     ],
+     "mat": "terrakotta"
+    }
+   ],
+   "pos": [
+    8.5,
+    3.9,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "regal_kind",
+   "polyhaven": "wooden_display_shelves_01",
+   "pos": [
+    11.7,
+    0.9,
+    0
+   ],
+   "dreh": 180,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "ente",
+   "polyhaven": "rubber_duck_toy",
+   "pos": [
+    8.5,
+    3.9,
+    0.4
+   ],
+   "dreh": 30,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "bett_eltern",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.1
+     ],
+     "groesse": [
+      2.1,
+      1.9000000000000001,
+      0.25
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.05,
+      0,
+      0.35
+     ],
+     "groesse": [
+      2.0,
+      1.8,
+      0.2
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -1.02,
+      0,
+      0.1
+     ],
+     "groesse": [
+      0.08,
+      1.9000000000000001,
+      0.9
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.35,
+      0,
+      0.55
+     ],
+     "groesse": [
+      1.2,
+      1.78,
+      0.03
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.75,
+      -0.45,
+      0.55
+     ],
+     "groesse": [
+      0.35,
+      0.55,
+      0.14
+     ],
+     "mat": "weiss"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.75,
+      0.45,
+      0.55
+     ],
+     "groesse": [
+      0.35,
+      0.55,
+      0.14
+     ],
+     "mat": "weiss"
+    }
+   ],
+   "pos": [
+    11.0,
+    6.8,
+    0
+   ],
+   "dreh": 180,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "kleiderschrank",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.02
+     ],
+     "groesse": [
+      0.6,
+      2.4,
+      2.18
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.302,
+      0,
+      1.1
+     ],
+     "groesse": [
+      0.01,
+      0.012,
+      0.25
+     ],
+     "mat": "anthrazit"
+    }
+   ],
+   "pos": [
+    8.4,
+    7.6,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "nachttisch",
+   "polyhaven": "side_table_01",
+   "pos": [
+    11.6,
+    5.4,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "bett_gast",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.1
+     ],
+     "groesse": [
+      2.1,
+      1.5,
+      0.25
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.05,
+      0,
+      0.35
+     ],
+     "groesse": [
+      2.0,
+      1.4,
+      0.2
+     ],
+     "mat": "weiss_matt"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -1.02,
+      0,
+      0.1
+     ],
+     "groesse": [
+      0.08,
+      1.5,
+      0.9
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.35,
+      0,
+      0.55
+     ],
+     "groesse": [
+      1.2,
+      1.38,
+      0.03
+     ],
+     "mat": "stoff_grau"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.75,
+      -0.35,
+      0.55
+     ],
+     "groesse": [
+      0.35,
+      0.55,
+      0.14
+     ],
+     "mat": "weiss"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.75,
+      0.35,
+      0.55
+     ],
+     "groesse": [
+      0.35,
+      0.55,
+      0.14
+     ],
+     "mat": "weiss"
+    }
+   ],
+   "pos": [
+    1.3,
+    2.5,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "waschtisch",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.45
+     ],
+     "groesse": [
+      0.5,
+      1.2,
+      0.4
+     ],
+     "mat": "eiche"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0.85
+     ],
+     "groesse": [
+      0.52,
+      1.22,
+      0.03
+     ],
+     "mat": "weiss"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      -0.24,
+      0,
+      1.0
+     ],
+     "groesse": [
+      0.02,
+      1.0,
+      0.8
+     ],
+     "mat": "glas_spiegel"
+    }
+   ],
+   "pos": [
+    0.35,
+    7.0,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "dusche",
+   "bausteine": [
+    {
+     "form": "quader",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "groesse": [
+      1.0,
+      1.0,
+      0.03
+     ],
+     "mat": "weiss"
+    },
+    {
+     "form": "quader",
+     "pos": [
+      0.5,
+      0,
+      0.03
+     ],
+     "groesse": [
+      0.01,
+      1.0,
+      2.0
+     ],
+     "mat": "glas"
+    }
+   ],
+   "pos": [
+    4.2,
+    8.4,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  },
+  {
+   "name": "pflanze_g",
+   "polyhaven": "pachira_aquatica_01",
+   "pos": [
+    7.6,
+    0.5,
+    0
+   ],
+   "dreh": 0,
+   "etage": 1,
+   "z_etage": 2.8
+  }
+ ]
+}

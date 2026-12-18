@@ -1,0 +1,22 @@
+{
+ "raum": "park",
+ "bereich": [
+  -12.0,
+  3.0,
+  -10.0,
+  10.0
+ ],
+ "raster": 0.05,
+ "form": [
+  401,
+  301
+ ],
+ "z_start": 10.0,
+ "z_ende": -3.0,
+ "momo_start": [
+  -7.0,
+  -11.0,
+  -7.175
+ ],
+ "hinweis": "Höhe in m relativ zu Momos Boden (z = 0); Zeile j = y0 + j·raster, Spalte i = x0 + i·raster · Holzsteg 1,6 m breit (x −0,4…1,2, y −9…9) aus 1-m-Abschnitten, je Abschnitt höchstens 3,5 cm höher; Momos Start (Ursprung) auf dem Steg; Wasser = 1,0; Bäume/Gras durchstrahlt; Lücken aus Nachbarwerten"
+}

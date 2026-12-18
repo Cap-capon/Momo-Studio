@@ -1,0 +1,390 @@
+# ERZEUGT aus requirements.txt (uv pip compile, Python 3.12, nur Wheels) – nicht von Hand ändern
+absl-py==2.5.1
+    # via
+    #   brax
+    #   chex
+    #   keras
+    #   ml-collections
+    #   mujoco
+    #   mujoco-mjx
+    #   optax
+    #   orbax-checkpoint
+    #   tensorboard
+    #   tensorflow
+asttokens==3.0.2
+    # via stack-data
+astunparse==1.6.3
+    # via tensorflow
+blinker==1.9.0
+    # via flask
+brax==0.12.4
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   playground
+certifi==2026.11.20
+    # via requests
+charset-normalizer==3.5.3
+    # via requests
+chex==0.1.92
+    # via optax
+click==8.5.1
+    # via flask
+coloredlogs==15.0.1
+    # via onnxruntime
+contourpy==1.3.3
+    # via matplotlib
+cycler==0.12.1
+    # via matplotlib
+etils==1.13.0
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   mujoco
+    #   mujoco-mjx
+    #   orbax-checkpoint
+    #   playground
+executing==2.3.0
+    # via stack-data
+fast-simplification==0.2.0
+    # via -r /tmp/r_cpu.txt
+flask==3.1.3
+    # via
+    #   brax
+    #   flask-cors
+flask-cors==6.0.5
+    # via brax
+flatbuffers==25.12.19
+    # via
+    #   onnxruntime
+    #   tensorflow
+    #   tf2onnx
+flax==0.10.7
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   playground
+fonttools==4.68.0
+    # via matplotlib
+fsspec==2026.9.0
+    # via etils
+gast==0.7.0
+    # via tensorflow
+glfw==2.11.0
+    # via mujoco
+google-pasta==0.2.0
+    # via tensorflow
+grpcio==1.85.3
+    # via
+    #   tensorboard
+    #   tensorflow
+h5py==3.16.0
+    # via
+    #   keras
+    #   tensorflow
+humanfriendly==10.0
+    # via coloredlogs
+humanize==4.17.0
+    # via orbax-checkpoint
+idna==3.20
+    # via requests
+imageio==2.37.0
+    # via -r /tmp/r_cpu.txt
+imageio-ffmpeg==0.6.0
+    # via -r /tmp/r_cpu.txt
+importlib-resources==7.1.0
+    # via etils
+ipython==9.19.1
+    # via mediapy
+ipython-pygments-lexers==1.1.1
+    # via ipython
+itsdangerous==2.2.0
+    # via flask
+jax==0.7.0
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   chex
+    #   flax
+    #   jaxopt
+    #   mujoco-mjx
+    #   optax
+    #   orbax-checkpoint
+    #   playground
+jaxlib==0.7.0
+    # via
+    #   brax
+    #   chex
+    #   jax
+    #   jaxopt
+    #   mujoco-mjx
+    #   optax
+jaxopt==0.8.5
+    # via brax
+jedi==0.20.1
+    # via ipython
+jinja2==3.1.6
+    # via
+    #   brax
+    #   flask
+keras==3.15.1
+    # via tensorflow
+kiwisolver==1.5.1
+    # via matplotlib
+libclang==18.1.1
+    # via tensorflow
+lxml==6.1.3
+    # via playground
+markdown==3.11.3
+    # via tensorboard
+markdown-it-py==4.3.0
+    # via rich
+markupsafe==3.0.4
+    # via
+    #   flask
+    #   jinja2
+    #   werkzeug
+matplotlib==3.10.3
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   mediapy
+matplotlib-inline==0.2.2
+    # via ipython
+mdurl==0.1.2
+    # via markdown-it-py
+mediapy==1.2.4
+    # via -r /tmp/r_cpu.txt
+ml-collections==1.1.0
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   playground
+ml-dtypes==0.5.4
+    # via
+    #   jax
+    #   jaxlib
+    #   keras
+    #   tensorflow
+    #   tensorstore
+mpmath==1.3.0
+    # via sympy
+msgpack==1.2.4
+    # via
+    #   flax
+    #   orbax-checkpoint
+mujoco==3.3.5
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   mujoco-mjx
+    #   playground
+mujoco-mjx==3.3.5
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   playground
+namex==0.1.0
+    # via keras
+nest-asyncio==1.6.0
+    # via orbax-checkpoint
+numpy==1.26.4
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   chex
+    #   contourpy
+    #   fast-simplification
+    #   flax
+    #   h5py
+    #   imageio
+    #   jax
+    #   jaxlib
+    #   jaxopt
+    #   keras
+    #   matplotlib
+    #   mediapy
+    #   ml-dtypes
+    #   mujoco
+    #   onnx
+    #   onnxruntime
+    #   optax
+    #   orbax-checkpoint
+    #   scipy
+    #   tensorboard
+    #   tensorboardx
+    #   tensorflow
+    #   tensorstore
+    #   tf2onnx
+    #   treescope
+    #   trimesh
+onnx==1.17.0
+    # via tf2onnx
+onnxruntime==1.22.1
+    # via -r /tmp/r_cpu.txt
+opt-einsum==3.4.0
+    # via
+    #   jax
+    #   tensorflow
+optax==0.2.5
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   flax
+optree==0.20.0
+    # via keras
+orbax-checkpoint==0.11.19
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   flax
+packaging==26.4
+    # via
+    #   keras
+    #   matplotlib
+    #   onnxruntime
+    #   tensorboard
+    #   tensorboardx
+    #   tensorflow
+    #   wheel
+parso==0.8.7
+    # via jedi
+pexpect==4.9.0
+    # via ipython
+pillow==13.0.0
+    # via
+    #   brax
+    #   imageio
+    #   matplotlib
+    #   mediapy
+playground==0.0.5
+    # via -r /tmp/r_cpu.txt
+prompt-toolkit==3.0.53
+    # via ipython
+protobuf==3.20.3
+    # via
+    #   onnx
+    #   onnxruntime
+    #   orbax-checkpoint
+    #   tensorboard
+    #   tensorboardx
+    #   tensorflow
+    #   tf2onnx
+psutil==7.2.2
+    # via ipython
+ptyprocess==0.7.0
+    # via pexpect
+pure-eval==0.2.4
+    # via stack-data
+pygments==2.21.0
+    # via
+    #   ipython
+    #   ipython-pygments-lexers
+    #   rich
+pyopengl==3.1.9
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   mujoco
+pyparsing==3.3.3
+    # via matplotlib
+python-dateutil==4.0.0
+    # via matplotlib
+pyyaml==6.0.2
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   flax
+    #   ml-collections
+    #   orbax-checkpoint
+requests==2.34.2
+    # via
+    #   tensorflow
+    #   tf2onnx
+rich==15.0.0
+    # via
+    #   flax
+    #   keras
+scipy==1.15.3
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   jax
+    #   jaxlib
+    #   jaxopt
+    #   mujoco-mjx
+setuptools==84.2.1
+    # via
+    #   tensorboard
+    #   tensorflow
+simplejson==4.3.0
+    # via orbax-checkpoint
+six==1.17.0
+    # via
+    #   astunparse
+    #   google-pasta
+    #   tensorboard
+    #   tensorflow
+    #   tf2onnx
+stack-data==0.6.3
+    # via ipython
+sympy==1.14.0
+    # via onnxruntime
+tensorboard==2.19.0
+    # via tensorflow
+tensorboard-data-server==0.7.2
+    # via tensorboard
+tensorboardx==2.6.4
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+tensorflow==2.19.0
+    # via -r /tmp/r_cpu.txt
+tensorstore==0.1.86
+    # via
+    #   flax
+    #   orbax-checkpoint
+termcolor==3.3.0
+    # via tensorflow
+tf2onnx==1.16.1
+    # via -r /tmp/r_cpu.txt
+toolz==1.2.0
+    # via chex
+tqdm==4.70.1
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   playground
+traitlets==5.16.1
+    # via
+    #   ipython
+    #   matplotlib-inline
+treescope==0.1.11
+    # via flax
+trimesh==4.7.1
+    # via
+    #   -r /tmp/r_cpu.txt
+    #   brax
+    #   mujoco-mjx
+typing-extensions==4.16.0
+    # via
+    #   brax
+    #   chex
+    #   etils
+    #   flax
+    #   grpcio
+    #   optree
+    #   orbax-checkpoint
+    #   tensorflow
+tzdata==2026.6
+    # via python-dateutil
+urllib3==2.8.0
+    # via requests
+wcwidth==0.9.5
+    # via prompt-toolkit
+werkzeug==3.1.9
+    # via
+    #   flask
+    #   flask-cors
+    #   tensorboard
+wheel==0.48.0
+    # via astunparse
+wrapt==2.5.2
+    # via tensorflow
+zipp==4.1.2
+    # via etils

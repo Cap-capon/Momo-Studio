@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv*/
+ausgabe/
+extern/
+cache/
+eigene/
+mein_studio.env
+*.bak
