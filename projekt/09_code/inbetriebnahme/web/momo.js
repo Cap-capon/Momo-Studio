@@ -60,7 +60,7 @@
   }
 
   /* ---- Icons vor die Überschriften der Felder ---- */
-  const BILD = [[/^akku/i, 'battery-charging'], [/^tempo/i, 'gauge'], [/hinstellen/i, 'power'], [/so steht momo/i, 'bot'], [/geradeaus/i, 'arrow-right'], [/fortgeschrittene/i, 'sliders-horizontal'], [/mail|kalender/i, 'mail'], [/recherche/i, 'search'], [/merkzettel/i, 'list-checks'], [/wissensnetz/i, 'waypoints'], [/kamera|sieht/i, 'camera'], [/gespr[aä]ch|h[oö]rt und/i, 'messages-square'], [/gedanken|alles, was/i, 'sparkles'], [/antwort|wer macht/i, 'waypoints'], [/internet/i, 'globe'], [/protokoll/i, 'scroll-text'],
+  const BILD = [[/^akku/i, 'battery-charging'], [/^tempo/i, 'gauge'], [/hinstellen/i, 'power'], [/momo steuern/i, 'gamepad-2'], [/so steht momo/i, 'bot'], [/geradeaus/i, 'arrow-right'], [/fortgeschrittene/i, 'sliders-horizontal'], [/mail|kalender/i, 'mail'], [/recherche/i, 'search'], [/merkzettel/i, 'list-checks'], [/wissensnetz/i, 'waypoints'], [/kamera|sieht/i, 'camera'], [/gespr[aä]ch|h[oö]rt und/i, 'messages-square'], [/gedanken|alles, was/i, 'sparkles'], [/antwort|wer macht/i, 'waypoints'], [/internet/i, 'globe'], [/protokoll/i, 'scroll-text'],
     [/konto|sicherheit/i, 'shield-check'], [/gehirn|sprachmodell|modell/i, 'brain'], [/verhalten/i, 'sliders-horizontal'], [/bluetooth|controller/i, 'gamepad-2'], [/netz|wlan/i, 'wifi'], [/token/i, 'coins'], [/aktivit/i, 'activity'], [/eingabe und ausgabe/i, 'arrow-right'], [/aufrufe/i, 'brain'], [/tagesverlauf/i, 'layers'], [/schnittstellen/i, 'network'], [/dienste/i, 'server'], [/sichere adresse/i, 'lock'], [/r[uü]ckenmark/i, 'cpu'],
     [/wissensnetz/i, 'waypoints'], [/gelernt/i, 'brain'], [/prozess|l[aä]uft/i, 'list-tree'], [/strom|leistung|schiene/i, 'zap'], [/speicher/i, 'hard-drive'], [/geht es|k[oö]rper|vital/i, 'heart-pulse'], [/3d|raum/i, 'layers'], [/sprach/i, 'mic']];
   /* Icon und Titel stecken zusammen in .tt: so bleibt das Icon beim Umbrechen neben dem Titel, und Filter, Suchfeld oder
@@ -77,21 +77,23 @@
   const k = window.momoKopf ? window.momoKopf(kopfHalter) : null;
   window.momoKopfLive = k;
   const zst = document.getElementById('momo-zustand');
-  let ab = 0, zustand = null, musik = false;
+  let ab = 0, zustand = null, musik = false, start = null;
+  const tippt = () => { const e = document.activeElement; return !!e && (e.tagName === 'TEXTAREA' || e.isContentEditable || (e.tagName === 'INPUT' && !/^(checkbox|radio|range|button)$/.test(e.type))); };
   const frag = () => fetch('/puls.json?ab=' + ab).then(r => { if (r.status === 401) { location.href = '/anmelden'; return null; } return r.ok ? r.json() : null; }).then(d => { if (!d) return;
+    if (d.start) { if (start && d.start !== start && !tippt()) { location.reload(); return; } start = start || d.start; }   // Momo neu gestartet, vielleicht mit neuem Stand: Seite neu laden, aber nicht beim Tippen
     if (window.momoVerdecken) window.momoVerdecken(d.vorfuehr);
     (d.neu || []).forEach(a => { if (a === 'musik') musik = true; if (k && (a === 'antwort' || a === 'sagt' || a === 'suche' || a === 'musik')) k.schlag(); });
     if ((d.aus ? '1' : '0') !== schalter.dataset.aus) schalterZeigen(!!d.aus);
     const z = d.aus ? 'ausgeschaltet' : (d.zustand || ''); if (z !== zustand) { zustand = z; zst.textContent = z || ' '; if (k) k.zustand(d.aus ? 'schläft' : z + (d.musik ? ' tanzt' : '')); }
     if (lage) { if (d.zeit) document.getElementById('momo-uhr').innerHTML = ic('clock', 16) + '<b></b>', document.querySelector('#momo-uhr b').textContent = d.zeit;
       const w = document.getElementById('momo-wlan'); if (d.wlan && d.wlan.ssid) { w.innerHTML = ic('wifi', 16) + '<b></b>'; w.lastChild.textContent = d.wlan.ssid + (d.wlan.signal_dbm != null ? ' · ' + d.wlan.signal_dbm + ' dBm' : ''); } else if (d.wlan) { w.innerHTML = ic('wifi', 16) + 'kein WLAN'; } }
-    verbindung(d.verbindung, d.stumm);
+    verbindung(d.verbindung, d.stumm, d.scharf);
     ab = d.bis; }).catch(() => {});
   /* Verbindung (verbindung.py): Tunnel und großes Gehirn neben Uhr und WLAN; fehlt etwas, steht es als eine Zeile über dem
      Inhalt jeder Seite, bis es wieder da ist (die Ausfälle des
      Tages standen nirgends). Dieselbe Zeile zeigt den Stumm-Modus. */
   let warnzeile = null;
-  const verbindung = (v, stumm) => {
+  const verbindung = (v, stumm, scharf) => {
     const t = document.getElementById('momo-tunnel'), g = document.getElementById('momo-gehirn');
     if (v && v.geprueft && t && g) {
       t.innerHTML = v.tunnel == null ? '' : ic('network', 16) + '<b></b>'; if (v.tunnel != null) { t.lastChild.textContent = v.tunnel ? 'Tunnel' : 'kein Tunnel'; t.classList.toggle('fehlt', !v.tunnel); }
@@ -99,12 +101,13 @@
       if (v.gehirn != null) { g.lastChild.textContent = v.gehirn ? 'großes Gehirn' + (v.gehirn_ms != null ? ' · ' + (v.gehirn_ms / 1000).toFixed(1).replace('.', ',') + ' s' : '') : 'nur Jetson'; g.classList.toggle('fehlt', !v.gehirn);
         g.title = v.gehirn ? 'erreichbar über ' + (v.gehirn_weg === 'Tunnel' ? 'den Tailscale-Tunnel' : 'die öffentliche Adresse') + ' (' + (v.gehirn_name || '') + ')' : 'Das große Gehirn antwortet nicht: Momo denkt allein.'; } }
     const teile = [];
+    if (scharf) teile.push('Achtung, Momo ist scharf: Mit dem linken Knüppel läuft er los');
     if (v && v.fehlt) v.fehlt.forEach(f => teile.push(f.was + ' fehlt seit ' + f.seit + ' Uhr'));
     if (stumm) teile.push('Stumm-Modus: Momo antwortet nur als Text');
     const haupt = document.querySelector('main'); if (!haupt) return;
     if (!teile.length) { if (warnzeile) { warnzeile.remove(); warnzeile = null; } return; }
     if (!warnzeile) { warnzeile = el('div', 'ms-warn'); warnzeile.setAttribute('role', 'status'); haupt.parentNode.insertBefore(warnzeile, haupt); }
-    const text = teile.join(' · '); if (warnzeile.dataset.t !== text) { warnzeile.dataset.t = text; warnzeile.innerHTML = ic('circle-alert', 18) + '<span></span>'; warnzeile.lastChild.textContent = text; warnzeile.classList.toggle('nur-hinweis', !(v && v.fehlt && v.fehlt.length)); }
+    const text = teile.join(' · '); if (warnzeile.dataset.t !== text) { warnzeile.dataset.t = text; warnzeile.innerHTML = ic('circle-alert', 18) + '<span></span>'; warnzeile.lastChild.textContent = text; warnzeile.classList.toggle('nur-hinweis', !scharf && !(v && v.fehlt && v.fehlt.length)); }
   };
   frag(); setInterval(() => { if (!document.hidden) frag(); }, 2000);
 

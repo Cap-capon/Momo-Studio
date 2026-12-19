@@ -78,7 +78,7 @@ ARTEN_BELEGUNG = ("nichts", "satz", "musik", "geste", "pause", "antenne", "gesti
 TEILE = [
     {"teil": "LT", "name": "LT (Schultertaste links unten)", "art": "zug", "original": "Rechte Antenne, je weiter gedrückt, desto weiter gekippt.", "vorgabe": {"art": "arm", "wert": "l"}},
     {"teil": "LB", "name": "LB (Schultertaste links oben)", "art": "taste", "original": "Gehalten: schnellere Schritte (Schrittfrequenz × 1,3).", "vorgabe": {"art": "gestik", "wert": "Winken links"}},
-    {"teil": "LS", "name": "Linker Knüppel", "art": "knueppel", "original": "Laufen: vor und zurück bis 0,15 m/s, seitwärts bis 0,2 m/s. Im Kopf-Modus: Kopf drehen und nicken.", "fest": "Laufen, solange LB gehalten wird. Einschalten auf der Seite „Bewegung“."},
+    {"teil": "LS", "name": "Linker Knüppel", "art": "knueppel", "original": "Laufen: vor und zurück bis 0,15 m/s, seitwärts bis 0,2 m/s. Im Kopf-Modus: Kopf drehen und nicken.", "fest": "Laufen: nach vorn drücken. Vorher einmal die Menü-Taste."},
     {"teil": "L3", "name": "Linker Knüppel, gedrückt", "art": "taste", "original": "Nicht belegt.", "vorgabe": {"art": "geste", "wert": "Nachdenken"}},
     {"teil": "DU", "name": "Steuerkreuz hoch", "art": "kreuz", "original": "Schrittfrequenz um 0,05 erhöhen.", "vorgabe": {"art": "satz", "wert": "Momo, sprich lauter"}},
     {"teil": "DL", "name": "Steuerkreuz links", "art": "kreuz", "original": "Nicht belegt.", "vorgabe": {"art": "musik", "wert": "zurueck"}},
@@ -92,9 +92,9 @@ TEILE = [
     {"teil": "X", "name": "X", "art": "taste", "original": "Projektor an und aus.", "vorgabe": {"art": "gestik", "wert": "Begrüßen"}},
     {"teil": "B", "name": "B", "art": "taste", "original": "Spielt ein zufälliges Geräusch.", "vorgabe": {"art": "gestik", "wert": "Winken rechts"}},
     {"teil": "A", "name": "A", "art": "taste", "original": "Pause und weiter.", "vorgabe": {"art": "gestik", "wert": "Freuen"}},
-    {"teil": "RS", "name": "Rechter Knüppel", "art": "knueppel", "original": "Drehen auf der Stelle bis 1 rad/s. Im Kopf-Modus: Kopf zur Seite neigen.", "fest": "Drehen beim Laufen, wenn auf der Seite „Bewegung“ alle Richtungen an sind."},
+    {"teil": "RS", "name": "Rechter Knüppel", "art": "knueppel", "original": "Drehen auf der Stelle bis 1 rad/s. Im Kopf-Modus: Kopf zur Seite neigen.", "fest": "Drehen beim Laufen, wenn auf der Seite „Bewegung“ „Alle Richtungen“ an ist."},
     {"teil": "R3", "name": "Rechter Knüppel, gedrückt", "art": "taste", "original": "Nicht belegt.", "vorgabe": {"art": "geste", "wert": "Tanzen Wippen"}},
-    {"teil": "MN", "name": "Menü-Taste", "art": "taste", "original": "Nicht belegt.", "fest": "Scharf schalten (Beine an, er stellt sich hin), danach Pause und weiter, wie im Studio"},
+    {"teil": "MN", "name": "Menü-Taste", "art": "taste", "original": "Nicht belegt.", "fest": "Laufen an und aus: Er stellt sich hin und ist scharf, noch einmal drücken hält ihn an."},
 ]
 _TEIL = {t["teil"]: t for t in TEILE}
 BELEGBAR = [t["teil"] for t in TEILE if "vorgabe" in t]

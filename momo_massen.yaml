@@ -1,6 +1,6 @@
 # Momo – Massen für den digitalen Zwilling. ERZEUGT, nicht von Hand ändern.
 # Eingaben: daten/kaufteile.yaml, daten/druckteile.yaml, daten/druck_abweichungen.yaml, daten/wiegen.yaml, konfig.yaml
-stand: 2026-12-05 13:14
+stand: 2026-12-06 13:03
 erzeugt_von: '09_code/zwilling: momo_zwilling.massen (nicht von Hand ändern – Eingaben in daten/*.yaml und konfig.yaml)'
 kopf: v2
 regel_druckteile: 'Voxel-Schalenmodell: Wandbahnen (außen 0,42 + innen 0,45 × (n−1) mm) voll, Kern × Infill; Dichte und Flussfaktor je Material (konfig.yaml)'
@@ -30,12 +30,12 @@ materialien:
     fluss: 0.98
     quelle: Generic PLA (Druckprofil)
 gesamt:
-  masse_kg: 4.7806
-  masse_vor_abgleich_kg: 5.1445
+  masse_kg: 4.73
+  masse_vor_abgleich_kg: 5.0693
   schwerpunkt_grundstellung_m:
-  - -0.02369
-  - -0.00018
-  - 0.07509
+  - -0.02305
+  - -0.00021
+  - 0.0767
   hinweis: Schwerpunkt bei allen Gelenken 0 (Beine gestreckt) im Rahmen trunk_assembly; Grundhaltung (Hocke) prüft pruefen.py
 wiegungen:
   W1:
@@ -88,17 +88,17 @@ wiegungen:
       Vergleich bis zur Nachwiegung'
     abweichung_prozent: 20.2
     abgleich: 'nein (wiegen.yaml: abgleich false)'
-    nach_abgleich_g: 154.9
+    nach_abgleich_g: 152.0
   W7:
     name: Momo komplett mit Jetson, ohne Beincover (Gesamtwägung)
     waage_g: 4640
-    rechnung_g: 4972.4
+    rechnung_g: 4894.2
     teile: 210
     annahme: 'Widerspricht den Teilwägungen (W15 + W16 + W10 = 4905 g) um −5,4 %, vermutlich Waagen-Differenz (Personenwaage, Unsicherheit etwa ±50–100 g). Entscheidung
       27.11.2026: Nominal = diese Gesamtwägung. Nach dem Abgleich der Teilwägungen werden alle Teile anteilig auf 4640 g skaliert (gesamt_skalierung), damit Massenverhältnisse
       und Schwerpunkt erhalten bleiben; die Teilwägungen liegen danach je etwa 5,4 % unter ihrem Wert.'
-    abweichung_prozent: 7.2
-    abgleich: Gesamtskalierung × 0.9331 (alle Teile anteilig)
+    abweichung_prozent: 5.5
+    abgleich: Gesamtskalierung × 0.9427 (alle Teile anteilig)
     nach_abgleich_g: 4640.0
   W8:
     name: Hals-/Kopf-Mechanik
@@ -149,13 +149,13 @@ wiegungen:
   W13:
     name: Roboter ohne Kopf, Deckel und Arme, mit Akku – grobe Waage (100-g-Schritte)
     waage_g: 2700
-    rechnung_g: 3312.7
+    rechnung_g: 3237.5
     teile: 125
     annahme: Kopf ab wie W3, Hals-Mechanik (W8) bleibt dran, Arme ab Servo B ab (Schulterbügel am Körper, Foto); Waage nur auf 100 g genau, Roboter lehnte evtl. an
       → nur Vergleich
-    abweichung_prozent: 22.7
+    abweichung_prozent: 19.9
     abgleich: 'nein (wiegen.yaml: abgleich false)'
-    nach_abgleich_g: 3305.3
+    nach_abgleich_g: 3187.9
   W14:
     name: Kopf mit Hals-Mechanik (W3 + W8), alter Kopfdruck v5 – überholt durch W16 (Kabel hing von der Waage)
     waage_g: 1247.3
@@ -169,12 +169,12 @@ wiegungen:
   W15:
     name: Körper mit Akku, Armen, Beinen, Deckel und Rückenhaube – ohne Kopf, Hals-Mechanik und Jetson
     waage_g: 3379.5
-    rechnung_g: 3634.8
-    teile: 168
+    rechnung_g: 3471.6
+    teile: 166
     annahme: Nick-Servo mit Blechen (neck_pitch_assembly) am Körper; Jetson-Rahmen hängt am Jetson (W10); ein paar Schrauben fehlen
-    abweichung_prozent: 7.6
-    abgleich: 'nein: Abweichung über 5 % – erst Zuordnung/Rechnung prüfen (konfig.yaml abgleich.trotzdem)'
-    nach_abgleich_g: 3586.9
+    abweichung_prozent: 2.7
+    abgleich: ja
+    nach_abgleich_g: 3379.5
   W16:
     name: Kopf mit Hals-Mechanik und allen Kopfleitungen (Kabel ganz auf der Waage)
     waage_g: 1325.9
@@ -185,83 +185,99 @@ wiegungen:
     abgleich: ja
     nach_abgleich_g: 1325.9
   W17:
-    name: Beincover (left_cache oder right_cache, beide gleich), einzeln
+    name: Beincover Original (left_cache), einzeln, nicht mehr verbaut
     waage_g: 70.3
-    rechnung_g: 81.6
-    teile: 1
-    annahme: Beincover seit 05.12. montiert; Rechnung nach Platte (PETG-GF, 4 Wände / 20 %) 81,6 g je Cover, Waage 70,3 g
-    abweichung_prozent: 16.0
-    abgleich: ja
-    nach_abgleich_g: 70.3
-  W17r:
-    name: Beincover rechts
-    waage_g: 70.3
-    rechnung_g: 81.6
+    rechnung_g: 0.0
+    teile: 0
+    annahme: Original-Cover; an Momo sitzt seit dem Umbau die Abdeckung S1 (W18), Cover nicht im Modell
+    abgleich: nein (keine Teile ausgewählt)
+  W18:
+    name: Oberschenkel-Abdeckung S1 links, einzeln
+    waage_g: 45
+    rechnung_g: 43.9
     teile: 1
     annahme: null
-    abweichung_prozent: 16.0
+    abweichung_prozent: -2.3
     abgleich: ja
-    nach_abgleich_g: 70.3
+    nach_abgleich_g: 45.0
+  W18r:
+    name: Oberschenkel-Abdeckung S1 rechts (wie W18)
+    waage_g: 45
+    rechnung_g: 43.9
+    teile: 1
+    annahme: null
+    abweichung_prozent: -2.3
+    abgleich: ja
+    nach_abgleich_g: 45.0
+  W19:
+    name: Kopfschale unten v2, Neudruck, leer
+    waage_g: 454.5
+    rechnung_g: 465.9
+    teile: 1
+    annahme: leeres Kopfgehäuse = kopfschale_unten v2 mit angeformter Trägerplatte
+    abweichung_prozent: 2.5
+    abgleich: ja
+    nach_abgleich_g: 454.5
 koerper:
   foot_assembly:
-    masse_kg: 0.08483
+    masse_kg: 0.08532
     schwerpunkt_koerper_m:
     - 0.010879
-    - -0.023486
-    - 0.019034
+    - -0.02349
+    - 0.019045
     schwerpunkt_welt_m:
     - -0.024181
-    - 0.089916
-    - -0.180861
+    - 0.089905
+    - -0.180864
     traegheit_kgm2:
-      ixx: 2.4842e-05
-      iyy: 8.2427e-05
-      izz: 7.4386e-05
-      ixy: 2.2414e-06
-      ixz: -2.6755e-08
-      iyz: 1.0027e-07
+      ixx: 2.4982e-05
+      iyy: 8.2896e-05
+      izz: 7.4811e-05
+      ixy: 2.2539e-06
+      ixz: -2.5235e-08
+      iyz: 9.4809e-08
     teile: 4
     quelle: rechnung (Summe der Teile, abgeglichen)
   foot_assembly_2:
-    masse_kg: 0.08483
+    masse_kg: 0.08532
     schwerpunkt_koerper_m:
     - 0.010879
-    - -0.023486
-    - 0.019034
+    - -0.02349
+    - 0.019045
     schwerpunkt_welt_m:
     - -0.024181
-    - -0.091284
-    - -0.180861
+    - -0.091295
+    - -0.180864
     traegheit_kgm2:
-      ixx: 2.4842e-05
-      iyy: 8.2427e-05
-      izz: 7.4386e-05
-      ixy: 2.2414e-06
-      ixz: -2.6755e-08
-      iyz: 1.0027e-07
+      ixx: 2.4982e-05
+      iyy: 8.2896e-05
+      izz: 7.4811e-05
+      ixy: 2.2539e-06
+      ixz: -2.5235e-08
+      iyz: 9.4809e-08
     teile: 4
     quelle: rechnung (Summe der Teile, abgeglichen)
   head_assembly:
-    masse_kg: 1.00208
+    masse_kg: 1.02765
     schwerpunkt_koerper_m:
-    - 0.057595
-    - -0.000587
-    - 0.009604
+    - 0.057494
+    - -0.000586
+    - 0.009885
     schwerpunkt_welt_m:
-    - 0.032346
-    - -0.000487
-    - 0.251446
+    - 0.032065
+    - -0.000486
+    - 0.251345
     traegheit_kgm2:
-      ixx: 0.0051937
-      iyy: 0.004795
-      izz: 0.004361
-      ixy: 1.223e-05
-      ixz: -0.00023187
-      iyz: 1.8643e-05
+      ixx: 0.0053502
+      iyy: 0.004916
+      izz: 0.0044819
+      ixy: 1.2623e-05
+      ixz: -0.00023348
+      iyz: 1.8885e-05
     teile: 22
     quelle: rechnung (Summe der Teile, abgeglichen)
   head_pitch_to_yaw:
-    masse_kg: 0.02006
+    masse_kg: 0.02027
     schwerpunkt_koerper_m:
     - -0.006253
     - 0.02235
@@ -271,16 +287,16 @@ koerper:
     - 0.00038
     - 0.178351
     traegheit_kgm2:
-      ixx: 1.3017e-05
-      iyy: 6.8911e-06
-      izz: 9.9976e-06
-      ixy: 1.7725e-06
-      ixz: 2.0554e-08
-      iyz: -6.0743e-08
+      ixx: 1.3151e-05
+      iyy: 6.962e-06
+      izz: 1.01e-05
+      ixy: 1.7907e-06
+      ixz: 2.0765e-08
+      iyz: -6.1367e-08
     teile: 1
     quelle: rechnung (Summe der Teile, abgeglichen)
   hip_roll_assembly:
-    masse_kg: 0.07214
+    masse_kg: 0.07282
     schwerpunkt_koerper_m:
     - 0.000539
     - -4.1e-05
@@ -290,16 +306,16 @@ koerper:
     - 0.034959
     - 0.013262
     traegheit_kgm2:
-      ixx: 2.7307e-05
-      iyy: 3.1851e-05
-      izz: 1.6244e-05
-      ixy: 1.5628e-10
-      ixz: -4.5254e-07
-      iyz: -5.676e-08
+      ixx: 2.7559e-05
+      iyy: 3.2148e-05
+      izz: 1.6397e-05
+      ixy: 1.6015e-10
+      ixz: -4.5696e-07
+      iyz: -5.7256e-08
     teile: 5
     quelle: rechnung (Summe der Teile, abgeglichen)
   hip_roll_assembly_2:
-    masse_kg: 0.07214
+    masse_kg: 0.07282
     schwerpunkt_koerper_m:
     - 0.000539
     - -4.1e-05
@@ -309,92 +325,92 @@ koerper:
     - -0.035041
     - 0.013262
     traegheit_kgm2:
-      ixx: 2.7307e-05
-      iyy: 3.1851e-05
-      izz: 1.6244e-05
-      ixy: 1.5628e-10
-      ixz: -4.5254e-07
-      iyz: -5.676e-08
+      ixx: 2.7559e-05
+      iyy: 3.2148e-05
+      izz: 1.6397e-05
+      ixy: 1.6015e-10
+      ixz: -4.5696e-07
+      iyz: -5.7256e-08
     teile: 5
     quelle: rechnung (Summe der Teile, abgeglichen)
   knee_and_ankle_assembly:
-    masse_kg: 0.1486
+    masse_kg: 0.12404
     schwerpunkt_koerper_m:
-    - 0.002897
-    - -0.034834
-    - 0.009137
+    - -0.000862
+    - -0.046442
+    - 0.009043
     schwerpunkt_welt_m:
-    - -0.032163
-    - 0.100013
-    - -0.034908
+    - -0.035922
+    - 0.100107
+    - -0.046516
     traegheit_kgm2:
-      ixx: 0.00025892
-      iyy: 0.00010116
-      izz: 0.0002795
-      ixy: -3.4824e-05
-      ixz: 4.8209e-06
-      iyz: 2.3191e-05
+      ixx: 0.00015174
+      iyy: 6.0502e-05
+      izz: 0.00013567
+      ixy: -4.1797e-06
+      ixz: 2.6305e-06
+      iyz: 1.8104e-05
     teile: 7
     quelle: rechnung (Summe der Teile, abgeglichen)
   knee_and_ankle_assembly_2:
-    masse_kg: 0.0783
+    masse_kg: 0.07904
     schwerpunkt_koerper_m:
     - -2.0e-06
-    - -0.054564
+    - -0.054571
     - 0.018164
     schwerpunkt_welt_m:
     - -0.035062
     - 0.090886
-    - -0.133288
+    - -0.133295
     traegheit_kgm2:
-      ixx: 5.8003e-05
-      iyy: 2.1591e-05
-      izz: 4.8233e-05
-      ixy: 1.2634e-08
-      ixz: 1.8478e-09
-      iyz: 4.8122e-07
+      ixx: 5.8538e-05
+      iyy: 2.1791e-05
+      izz: 4.8678e-05
+      ixy: 1.2755e-08
+      ixz: 1.8668e-09
+      iyz: 4.8511e-07
     teile: 6
     quelle: rechnung (Summe der Teile, abgeglichen)
   knee_and_ankle_assembly_3:
-    masse_kg: 0.1486
+    masse_kg: 0.12404
     schwerpunkt_koerper_m:
-    - 0.002898
-    - 0.034838
-    - 0.009572
+    - -0.000847
+    - 0.046443
+    - 0.009552
     schwerpunkt_welt_m:
-    - -0.032162
-    - -0.099578
-    - -0.034912
+    - -0.035907
+    - -0.099598
+    - -0.046517
     traegheit_kgm2:
-      ixx: 0.00026
-      iyy: 0.00010222
-      izz: 0.00027959
-      ixy: 3.4831e-05
-      ixz: 4.981e-06
-      iyz: -2.3316e-05
+      ixx: 0.00015286
+      iyy: 6.1595e-05
+      izz: 0.00013578
+      ixy: 4.2111e-06
+      ixz: 2.6126e-06
+      iyz: -1.7592e-05
     teile: 7
     quelle: rechnung (Summe der Teile, abgeglichen)
   knee_and_ankle_assembly_4:
-    masse_kg: 0.0783
+    masse_kg: 0.07904
     schwerpunkt_koerper_m:
     - -2.0e-06
-    - -0.054564
+    - -0.054571
     - 0.018164
     schwerpunkt_welt_m:
     - -0.035062
     - -0.090314
-    - -0.133288
+    - -0.133295
     traegheit_kgm2:
-      ixx: 5.8003e-05
-      iyy: 2.1591e-05
-      izz: 4.8233e-05
-      ixy: 1.2634e-08
-      ixz: 1.8478e-09
-      iyz: 4.8122e-07
+      ixx: 5.8538e-05
+      iyy: 2.1791e-05
+      izz: 4.8678e-05
+      ixy: 1.2755e-08
+      ixz: 1.8668e-09
+      iyz: 4.8511e-07
     teile: 6
     quelle: rechnung (Summe der Teile, abgeglichen)
   left_antenne:
-    masse_kg: 0.01186
+    masse_kg: 0.01198
     schwerpunkt_koerper_m:
     - -0.008052
     - 3.0e-06
@@ -404,16 +420,16 @@ koerper:
     - 0.040103
     - 0.312449
     traegheit_kgm2:
-      ixx: 2.0364e-05
-      iyy: 2.0347e-05
-      izz: 7.2389e-07
-      ixy: -2.4868e-10
-      ixz: 8.4844e-07
-      iyz: 1.5027e-09
+      ixx: 2.0574e-05
+      iyy: 2.0556e-05
+      izz: 7.3133e-07
+      ixy: -2.5124e-10
+      ixz: 8.5716e-07
+      iyz: 1.5182e-09
     teile: 5
     quelle: rechnung (Summe der Teile, abgeglichen)
   left_finger:
-    masse_kg: 0.00907
+    masse_kg: 0.00916
     schwerpunkt_koerper_m:
     - -0.000938
     - -0.000221
@@ -423,16 +439,16 @@ koerper:
     - 0.172279
     - -0.085888
     traegheit_kgm2:
-      ixx: 2.8953e-06
-      iyy: 2.8847e-06
-      izz: 3.7921e-07
-      ixy: -1.1101e-08
-      ixz: -1.3818e-07
-      iyz: -2.4897e-07
+      ixx: 2.925e-06
+      iyy: 2.9144e-06
+      izz: 3.8311e-07
+      ixy: -1.1215e-08
+      ixz: -1.396e-07
+      iyz: -2.5153e-07
     teile: 3
     quelle: rechnung (Summe der Teile, abgeglichen)
   left_hand:
-    masse_kg: 0.05452
+    masse_kg: 0.05508
     schwerpunkt_koerper_m:
     - 0.00242
     - 0.000952
@@ -442,16 +458,16 @@ koerper:
     - 0.160952
     - -0.058699
     traegheit_kgm2:
-      ixx: 2.3013e-05
-      iyy: 2.0391e-05
-      izz: 1.3053e-05
-      ixy: 7.8291e-07
-      ixz: -2.3022e-06
-      iyz: 1.8239e-06
+      ixx: 2.325e-05
+      iyy: 2.0601e-05
+      izz: 1.3187e-05
+      ixy: 7.9097e-07
+      ixz: -2.3259e-06
+      iyz: 1.8427e-06
     teile: 6
     quelle: rechnung (Summe der Teile, abgeglichen)
   left_oberarm:
-    masse_kg: 0.11626
+    masse_kg: 0.11746
     schwerpunkt_koerper_m:
     - -0.000423
     - 0.003428
@@ -461,54 +477,54 @@ koerper:
     - 0.163428
     - 0.065969
     traegheit_kgm2:
-      ixx: 7.5654e-05
-      iyy: 7.907e-05
-      izz: 3.9376e-05
-      ixy: 5.8605e-07
-      ixz: 3.1017e-07
-      iyz: -4.4303e-06
+      ixx: 7.6433e-05
+      iyy: 7.9884e-05
+      izz: 3.9781e-05
+      ixy: 5.9207e-07
+      ixz: 3.1336e-07
+      iyz: -4.4758e-06
     teile: 8
     quelle: rechnung (Summe der Teile, abgeglichen)
   left_roll_to_pitch_assembly:
-    masse_kg: 0.08355
+    masse_kg: 0.08422
     schwerpunkt_koerper_m:
-    - 0.049282
-    - -0.000572
-    - 0.018994
+    - 0.049303
+    - -0.00057
+    - 0.019005
     schwerpunkt_welt_m:
-    - -0.018944
-    - 0.084282
-    - 0.000497
+    - -0.018955
+    - 0.084303
+    - 0.000496
     traegheit_kgm2:
-      ixx: 2.7937e-05
-      iyy: 5.0297e-05
-      izz: 3.592e-05
-      ixy: 3.5151e-07
-      ixz: 4.3138e-08
-      iyz: -5.9645e-08
+      ixx: 2.8152e-05
+      iyy: 5.0653e-05
+      izz: 3.6166e-05
+      ixy: 3.5219e-07
+      ixz: 3.9358e-08
+      iyz: -6.0521e-08
     teile: 4
     quelle: rechnung (Summe der Teile, abgeglichen)
   left_schulter:
-    masse_kg: 0.08518
+    masse_kg: 0.08591
     schwerpunkt_koerper_m:
-    - -0.000168
-    - 0.027856
-    - 0.013775
+    - -0.000169
+    - 0.027864
+    - 0.01377
     schwerpunkt_welt_m:
-    - -0.044168
-    - 0.157856
-    - 0.131775
+    - -0.044169
+    - 0.157864
+    - 0.13177
     traegheit_kgm2:
-      ixx: 2.5805e-05
-      iyy: 2.7251e-05
-      izz: 1.9255e-05
-      ixy: 1.0149e-08
-      ixz: 1.6107e-07
-      iyz: -1.6246e-06
+      ixx: 2.6001e-05
+      iyy: 2.7473e-05
+      izz: 1.9404e-05
+      ixy: 1.0377e-08
+      ixz: 1.6279e-07
+      iyz: -1.632e-06
     teile: 3
     quelle: rechnung (Summe der Teile, abgeglichen)
   left_unterarm:
-    masse_kg: 0.08102
+    masse_kg: 0.08185
     schwerpunkt_koerper_m:
     - 0.000637
     - 0.000332
@@ -518,35 +534,35 @@ koerper:
     - 0.161432
     - -0.008962
     traegheit_kgm2:
-      ixx: 4.9583e-05
-      iyy: 4.2314e-05
-      izz: 2.4301e-05
-      ixy: 1.2757e-07
-      ixz: 3.7428e-06
-      iyz: -2.3915e-06
+      ixx: 5.0093e-05
+      iyy: 4.2749e-05
+      izz: 2.4551e-05
+      ixy: 1.2888e-07
+      ixz: 3.7813e-06
+      iyz: -2.4161e-06
     teile: 9
     quelle: rechnung (Summe der Teile, abgeglichen)
   neck_pitch_assembly:
-    masse_kg: 0.07987
+    masse_kg: 0.08064
     schwerpunkt_koerper_m:
-    - -0.002264
-    - 0.049229
-    - 0.01825
+    - -0.002265
+    - 0.049233
+    - 0.018251
     schwerpunkt_welt_m:
-    - -0.001264
-    - 0.0009
-    - 0.13923
+    - -0.001265
+    - 0.000899
+    - 0.139234
     traegheit_kgm2:
-      ixx: 4.3552e-05
-      iyy: 2.1864e-05
-      izz: 3.71e-05
-      ixy: 1.9456e-06
-      ixz: 1.5803e-07
-      iyz: -7.3091e-07
+      ixx: 4.3964e-05
+      iyy: 2.2073e-05
+      izz: 3.7454e-05
+      ixy: 1.9649e-06
+      ixz: 1.5955e-07
+      iyz: -7.373e-07
     teile: 6
     quelle: rechnung (Summe der Teile, abgeglichen)
   neck_yaw_assembly:
-    masse_kg: 0.08508
+    masse_kg: 0.08595
     schwerpunkt_koerper_m:
     - 0.00768
     - 6.0e-06
@@ -556,16 +572,16 @@ koerper:
     - 0.000106
     - 0.191098
     traegheit_kgm2:
-      ixx: 2.9658e-05
-      iyy: 5.8701e-05
-      izz: 5.7995e-05
-      ixy: 8.8926e-09
-      ixz: -4.1761e-06
-      iyz: -6.565e-09
+      ixx: 2.9963e-05
+      iyy: 5.9305e-05
+      izz: 5.8592e-05
+      ixy: 8.9841e-09
+      ixz: -4.219e-06
+      iyz: -6.6325e-09
     teile: 4
     quelle: rechnung (Summe der Teile, abgeglichen)
   right_antenne:
-    masse_kg: 0.01185
+    masse_kg: 0.01198
     schwerpunkt_koerper_m:
     - -0.008051
     - 1.0e-06
@@ -575,16 +591,16 @@ koerper:
     - -0.039899
     - 0.312454
     traegheit_kgm2:
-      ixx: 2.0363e-05
-      iyy: 2.0345e-05
-      izz: 7.2352e-07
-      ixy: 2.2427e-10
-      ixz: 8.4862e-07
-      iyz: 1.0533e-09
+      ixx: 2.0572e-05
+      iyy: 2.0555e-05
+      izz: 7.3096e-07
+      ixy: 2.2658e-10
+      ixz: 8.5734e-07
+      iyz: 1.0641e-09
     teile: 5
     quelle: rechnung (Summe der Teile, abgeglichen)
   right_finger:
-    masse_kg: 0.00907
+    masse_kg: 0.00916
     schwerpunkt_koerper_m:
     - -0.000939
     - 0.000156
@@ -594,16 +610,16 @@ koerper:
     - -0.172344
     - -0.085931
     traegheit_kgm2:
-      ixx: 2.8897e-06
-      iyy: 2.8794e-06
-      izz: 3.7895e-07
-      ixy: 1.123e-08
-      ixz: -1.3802e-07
-      iyz: 2.4458e-07
+      ixx: 2.9195e-06
+      iyy: 2.909e-06
+      izz: 3.8285e-07
+      ixy: 1.1345e-08
+      ixz: -1.3943e-07
+      iyz: 2.471e-07
     teile: 3
     quelle: rechnung (Summe der Teile, abgeglichen)
   right_hand:
-    masse_kg: 0.05453
+    masse_kg: 0.05509
     schwerpunkt_koerper_m:
     - 0.00242
     - -0.000952
@@ -613,16 +629,16 @@ koerper:
     - -0.160952
     - -0.058699
     traegheit_kgm2:
-      ixx: 2.3015e-05
-      iyy: 2.0393e-05
-      izz: 1.3054e-05
-      ixy: -7.8346e-07
-      ixz: -2.3024e-06
-      iyz: -1.8239e-06
+      ixx: 2.3252e-05
+      iyy: 2.0603e-05
+      izz: 1.3188e-05
+      ixy: -7.9152e-07
+      ixz: -2.3261e-06
+      iyz: -1.8426e-06
     teile: 6
     quelle: rechnung (Summe der Teile, abgeglichen)
   right_oberarm:
-    masse_kg: 0.11629
+    masse_kg: 0.11748
     schwerpunkt_koerper_m:
     - -0.000426
     - -0.003433
@@ -632,54 +648,54 @@ koerper:
     - -0.163433
     - 0.065967
     traegheit_kgm2:
-      ixx: 7.5684e-05
-      iyy: 7.9116e-05
-      izz: 3.9379e-05
-      ixy: -5.9043e-07
-      ixz: 3.1732e-07
-      iyz: 4.4456e-06
+      ixx: 7.6463e-05
+      iyy: 7.993e-05
+      izz: 3.9784e-05
+      ixy: -5.965e-07
+      ixz: 3.2058e-07
+      iyz: 4.4913e-06
     teile: 8
     quelle: rechnung (Summe der Teile, abgeglichen)
   right_roll_to_pitch_assembly:
-    masse_kg: 0.08341
+    masse_kg: 0.08408
     schwerpunkt_koerper_m:
-    - -0.049306
-    - -0.000571
-    - 0.019013
+    - -0.049327
+    - -0.00057
+    - 0.019025
     schwerpunkt_welt_m:
-    - -0.018963
-    - -0.084306
-    - 0.000497
+    - -0.018975
+    - -0.084327
+    - 0.000495
     traegheit_kgm2:
-      ixx: 2.7876e-05
-      iyy: 5.0138e-05
-      izz: 3.5799e-05
-      ixy: -3.5978e-07
-      ixz: -4.7074e-08
-      iyz: -4.3846e-08
+      ixx: 2.8092e-05
+      iyy: 5.0493e-05
+      izz: 3.6045e-05
+      ixy: -3.6055e-07
+      ixz: -4.3392e-08
+      iyz: -4.4557e-08
     teile: 4
     quelle: rechnung (Summe der Teile, abgeglichen)
   right_schulter:
-    masse_kg: 0.08493
+    masse_kg: 0.08566
     schwerpunkt_koerper_m:
-    - -0.000173
-    - -0.027721
-    - 0.013754
+    - -0.000174
+    - -0.027729
+    - 0.013749
     schwerpunkt_welt_m:
-    - -0.044173
-    - -0.157721
-    - 0.131754
+    - -0.044174
+    - -0.157729
+    - 0.131749
     traegheit_kgm2:
-      ixx: 2.5695e-05
-      iyy: 2.7194e-05
-      izz: 1.9153e-05
-      ixy: -1.2599e-08
-      ixz: 1.6553e-07
-      iyz: 1.6304e-06
+      ixx: 2.5891e-05
+      iyy: 2.7417e-05
+      izz: 1.9302e-05
+      ixy: -1.2847e-08
+      ixz: 1.6727e-07
+      iyz: 1.6379e-06
     teile: 3
     quelle: rechnung (Summe der Teile, abgeglichen)
   right_unterarm:
-    masse_kg: 0.08099
+    masse_kg: 0.08183
     schwerpunkt_koerper_m:
     - 0.000632
     - -0.000391
@@ -689,49 +705,43 @@ koerper:
     - -0.161491
     - -0.008974
     traegheit_kgm2:
-      ixx: 4.9584e-05
-      iyy: 4.2302e-05
-      izz: 2.4329e-05
-      ixy: -1.592e-07
-      ixz: 3.7454e-06
-      iyz: 2.4288e-06
+      ixx: 5.0094e-05
+      iyy: 4.2737e-05
+      izz: 2.4579e-05
+      ixy: -1.6084e-07
+      ixz: 3.7839e-06
+      iyz: 2.4538e-06
     teile: 9
     quelle: rechnung (Summe der Teile, abgeglichen)
   trunk_assembly:
-    masse_kg: 1.94327
+    masse_kg: 1.90212
     schwerpunkt_koerper_m:
-    - -0.04613
-    - -0.00026
-    - 0.05157
+    - -0.045289
+    - -0.000335
+    - 0.051847
     schwerpunkt_welt_m:
-    - -0.04613
-    - -0.00026
-    - 0.05157
+    - -0.045289
+    - -0.000335
+    - 0.051847
     traegheit_kgm2:
-      ixx: 0.0088123
-      iyy: 0.010382
-      izz: 0.012131
-      ixy: -7.4729e-06
-      ixz: 0.00052954
-      iyz: 4.8561e-06
+      ixx: 0.0087315
+      iyy: 0.010252
+      izz: 0.011988
+      ixy: -1.2053e-05
+      ixz: 0.00055235
+      iyz: 9.7334e-07
     teile: 57
     quelle: rechnung (Summe der Teile, abgeglichen)
 hinweise:
-- 'left_cache: nicht im Druckprofil, Standard 4 Wände / 20 % PETG-GF'
-- 'right_cache: nicht im Druckprofil, Standard 4 Wände / 20 % PETG-GF'
 - 'hals_buegel_verstaerkt: nicht im Druckprofil, Standard 4 Wände / 20 % PETG-GF'
 - 'head_yaw_to_roll: nicht im Druckprofil, Standard 4 Wände / 20 % PETG-GF'
 - Druckteil head_yaw_to_roll_momo_v5 (1×) aus der 3MF hat kein Netz im Modell
-- Druckteil oberschenkel_S1_links (1×) aus der 3MF hat kein Netz im Modell
-- Druckteil oberschenkel_S1_rechts (1×) aus der 3MF hat kein Netz im Modell
 - Druckteil hals_buegel_v5 (1×) aus der 3MF hat kein Netz im Modell
-- 'WARNUNG W15 (Körper mit Akku, Armen, Beinen, Deckel und Rückenhaube – ohne Kopf, Hals-Mechanik und Jetson): Rechnung 3634.8 g, Waage 3379.5 g (+7.6 %) – nicht
-  abgeglichen, Zuordnung und Druckangaben prüfen'
-- 'W7: alle Teile × 0.9331 auf 4640 g (Gesamtwägung; Teilwägungen danach um -6.7 %)'
+- 'W7: alle Teile × 0.9427 auf 4640 g (Gesamtwägung; Teilwägungen danach um -5.7 %)'
 teile:
 - id: foot_assembly/foot_bottom_pla
   art: druck
-  masse_g: 13.38
+  masse_g: 13.48
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -740,10 +750,10 @@ teile:
   masse_rechnung_g: 14.33
   masse_min_g: 9.66
   volumen_cm3: 15.88
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.94
 - id: foot_assembly/foot_bottom_tpu
   art: druck
-  masse_g: 20.74
+  masse_g: 20.87
   quelle: rechnung
   material: TPU
   waende: 4
@@ -752,10 +762,10 @@ teile:
   masse_rechnung_g: 22.23
   masse_min_g: 17.46
   volumen_cm3: 23.6
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.939
 - id: foot_assembly/foot_side
   art: druck
-  masse_g: 18.39
+  masse_g: 18.51
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -764,10 +774,10 @@ teile:
   masse_rechnung_g: 19.7
   masse_min_g: 13.5
   volumen_cm3: 21.45
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.939
 - id: foot_assembly/foot_top
   art: druck
-  masse_g: 32.32
+  masse_g: 32.46
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -776,10 +786,10 @@ teile:
   masse_rechnung_g: 34.64
   masse_min_g: 23.77
   volumen_cm3: 39.66
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.937
 - id: foot_assembly_2/foot_bottom_pla
   art: druck
-  masse_g: 13.38
+  masse_g: 13.48
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -788,10 +798,10 @@ teile:
   masse_rechnung_g: 14.33
   masse_min_g: 9.66
   volumen_cm3: 15.88
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.94
 - id: foot_assembly_2/foot_bottom_tpu
   art: druck
-  masse_g: 20.74
+  masse_g: 20.87
   quelle: rechnung
   material: TPU
   waende: 4
@@ -800,10 +810,10 @@ teile:
   masse_rechnung_g: 22.23
   masse_min_g: 17.46
   volumen_cm3: 23.6
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.939
 - id: foot_assembly_2/foot_side
   art: druck
-  masse_g: 18.39
+  masse_g: 18.51
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -812,10 +822,10 @@ teile:
   masse_rechnung_g: 19.7
   masse_min_g: 13.5
   volumen_cm3: 21.45
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.939
 - id: foot_assembly_2/foot_top
   art: druck
-  masse_g: 32.32
+  masse_g: 32.46
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -824,10 +834,10 @@ teile:
   masse_rechnung_g: 34.64
   masse_min_g: 23.77
   volumen_cm3: 39.66
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.937
 - id: head_assembly/bodenplatte_kopf
   art: druck
-  masse_g: 37.76
+  masse_g: 38.15
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -836,10 +846,10 @@ teile:
   masse_rechnung_g: 40.46
   masse_min_g: 31.96
   volumen_cm3: 32.89
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/gesichtsblende
   art: druck
-  masse_g: 35.66
+  masse_g: 36.03
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -848,10 +858,10 @@ teile:
   masse_rechnung_g: 38.22
   masse_min_g: 29.15
   volumen_cm3: 33.87
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/head_roll_mount
   art: druck
-  masse_g: 15.71
+  masse_g: 15.88
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -860,10 +870,10 @@ teile:
   masse_rechnung_g: 15.18
   masse_min_g: 10.63
   volumen_cm3: 12.93
-  abgleich_faktor: 1.035
+  abgleich_faktor: 1.045
 - id: head_assembly/kamera_klemme
   art: druck
-  masse_g: 1.77
+  masse_g: 1.78
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -872,10 +882,10 @@ teile:
   masse_rechnung_g: 1.89
   masse_min_g: 1.68
   volumen_cm3: 1.59
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/kopfdeckel
   art: druck
-  masse_g: 87.85
+  masse_g: 88.75
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -884,10 +894,10 @@ teile:
   masse_rechnung_g: 94.14
   masse_min_g: 64.67
   volumen_cm3: 75.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/kopfschale_unten
   art: druck
-  masse_g: 434.76
+  masse_g: 454.5
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -896,10 +906,10 @@ teile:
   masse_rechnung_g: 465.91
   masse_min_g: 254.55
   volumen_cm3: 405.68
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.976
 - id: head_assembly/schallwand_links
   art: druck
-  masse_g: 3.04
+  masse_g: 3.08
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -908,10 +918,10 @@ teile:
   masse_rechnung_g: 3.26
   masse_min_g: 3.26
   volumen_cm3: 2.58
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/schallwand_rechts
   art: druck
-  masse_g: 3.04
+  masse_g: 3.08
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -920,123 +930,123 @@ teile:
   masse_rechnung_g: 3.26
   masse_min_g: 3.26
   volumen_cm3: 2.58
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/crowpanel
   art: kauf
-  masse_g: 119.56
+  masse_g: 120.79
   quelle: schaetzung
   masse_liste_g: 130.0
   beleg: 'datenblattmasse/kopf_elektronik.md §4: Produktseite 290 g, Bezug unklar (vermutlich mit Gehäuse/Verpackung) → K3 wiegen; Lage aus Fusion Momo - Gesamtbaugruppe
     v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.4
-  abgleich_faktor: 0.92
+  abgleich_faktor: 0.929
 - id: head_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.97
+  masse_g: 1.99
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.955
+  abgleich_faktor: 0.965
 - id: head_assembly/kabel_kopf
   art: kauf
-  masse_g: 23.23
+  masse_g: 23.47
   quelle: schaetzung
   masse_liste_g: 25.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.929
+  abgleich_faktor: 0.939
 - id: head_assembly/kamera
   art: kauf
-  masse_g: 9.32
+  masse_g: 9.42
   quelle: schaetzung
   masse_liste_g: 10.0
   beleg: nicht belegt; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper
   unsicherheit: 0.4
-  abgleich_faktor: 0.932
+  abgleich_faktor: 0.942
 - id: head_assembly/kleinteile_kopf
   art: kauf
-  masse_g: 13.96
+  masse_g: 14.1
   quelle: schaetzung
   masse_liste_g: 15.0
   beleg: 'nicht belegt (Checkliste: K1…K8 vs. K10, ca. 10–20 g); Netz/Quader aus daten/kaufteile.yaml'
   unsicherheit: 0.5
-  abgleich_faktor: 0.931
+  abgleich_faktor: 0.94
 - id: head_assembly/kopf_traeger
   art: kauf
-  masse_g: 41.87
+  masse_g: 42.3
   quelle: schaetzung
   masse_liste_g: 45.0
   beleg: Bus-Adapter 16 g (Waveshare); Hub, Mini560, CP2102 nicht belegt; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 7 Körper
   unsicherheit: 0.3
-  abgleich_faktor: 0.931
+  abgleich_faktor: 0.94
 - id: head_assembly/lager_antenne
   art: kauf
-  masse_g: 5.6
+  masse_g: 5.65
   quelle: schaetzung
   masse_liste_g: 6.0
   beleg: Katalogrichtwert 61701 ca. 0,003 kg; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 2 Körper
   unsicherheit: 0.3
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: head_assembly/lautsprecher
   art: kauf
-  masse_g: 40.86
+  masse_g: 41.28
   quelle: schaetzung
   masse_liste_g: 44.0
   beleg: 'Abnahme.md: gemessen Ø 39,65 × 23,8, Masse nicht belegt; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 2 Körper'
   unsicherheit: 0.4
-  abgleich_faktor: 0.929
+  abgleich_faktor: 0.938
 - id: head_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.51
+  masse_g: 1.52
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.95
+  abgleich_faktor: 0.96
 - id: head_assembly/respeaker
   art: kauf
-  masse_g: 22.38
+  masse_g: 22.61
   quelle: haendler
   masse_liste_g: 24.0
   beleg: 'bastelgarage.ch: ReSpeaker Lite 21 g; XIAO ca. 3 g; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.2
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: head_assembly/roll_bearing#0
   art: kauf
-  masse_g: 3.73
+  masse_g: 3.77
   quelle: schaetzung
   masse_liste_g: 4.0
   beleg: roll_bearing aus dem Original-URDF; Momo hat 6804ZZ (20×32×7) im trunk_bottom geplant, Richtwert Katalog ca. 18 g, verbaut offen (Abnahme.md)
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/servo_antenne
   art: kauf
-  masse_g: 38.44
+  masse_g: 38.84
   quelle: datenblatt
   masse_liste_g: 41.2
   beleg: 'datenblattmasse/kopf_elektronik.md §6: 20,6 ± 1 g (Datenblatt S. 4); Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 2 Körper'
   unsicherheit: 0.05
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: head_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 52.59
+  masse_g: 53.13
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.956
+  abgleich_faktor: 0.966
 - id: head_assembly/xt60_kopf
   art: kauf
-  masse_g: 7.45
+  masse_g: 7.53
   quelle: schaetzung
   masse_liste_g: 8.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.932
+  abgleich_faktor: 0.941
 - id: head_pitch_to_yaw/hals_buegel_verstaerkt
   art: druck
-  masse_g: 20.06
+  masse_g: 20.27
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1045,10 +1055,10 @@ teile:
   masse_rechnung_g: 18.93
   masse_min_g: 13.07
   volumen_cm3: 16.64
-  abgleich_faktor: 1.06
+  abgleich_faktor: 1.071
 - id: hip_roll_assembly/roll_motor_bottom
   art: druck
-  masse_g: 8.77
+  masse_g: 8.85
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1057,10 +1067,10 @@ teile:
   masse_rechnung_g: 9.4
   masse_min_g: 6.72
   volumen_cm3: 8.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: hip_roll_assembly/roll_motor_top
   art: druck
-  masse_g: 8.63
+  masse_g: 8.71
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1069,34 +1079,34 @@ teile:
   masse_rechnung_g: 9.25
   masse_min_g: 6.55
   volumen_cm3: 9.18
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: hip_roll_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: hip_roll_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: hip_roll_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: hip_roll_assembly_2/roll_motor_bottom
   art: druck
-  masse_g: 8.77
+  masse_g: 8.85
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1105,10 +1115,10 @@ teile:
   masse_rechnung_g: 9.4
   masse_min_g: 6.72
   volumen_cm3: 8.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: hip_roll_assembly_2/roll_motor_top
   art: druck
-  masse_g: 8.63
+  masse_g: 8.71
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1117,34 +1127,34 @@ teile:
   masse_rechnung_g: 9.25
   masse_min_g: 6.55
   volumen_cm3: 9.18
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: hip_roll_assembly_2/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: hip_roll_assembly_2/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: hip_roll_assembly_2/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly/knee_to_ankle_left_sheet
   art: druck
-  masse_g: 8.72
+  masse_g: 8.79
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1153,10 +1163,10 @@ teile:
   masse_rechnung_g: 9.34
   masse_min_g: 6.39
   volumen_cm3: 8.26
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly/knee_to_ankle_right_sheet
   art: druck
-  masse_g: 7.41
+  masse_g: 7.47
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1165,22 +1175,10 @@ teile:
   masse_rechnung_g: 7.94
   masse_min_g: 5.63
   volumen_cm3: 6.54
-  abgleich_faktor: 0.933
-- id: knee_and_ankle_assembly/left_cache
-  art: druck
-  masse_g: 70.3
-  quelle: rechnung
-  material: PETG-GF
-  waende: 4
-  infill: 0.2
-  beleg: Standard (nicht in der 3MF)
-  masse_rechnung_g: 81.58
-  masse_min_g: 46.99
-  volumen_cm3: 64.61
-  abgleich_faktor: 0.862
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly/leg_spacer
   art: druck
-  masse_g: 7.44
+  masse_g: 7.51
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1189,34 +1187,46 @@ teile:
   masse_rechnung_g: 7.98
   masse_min_g: 5.21
   volumen_cm3: 7.05
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
+- id: knee_and_ankle_assembly/oberschenkel_S1_links
+  art: druck
+  masse_g: 45.0
+  quelle: rechnung
+  material: PETG-GF
+  waende: 4
+  infill: 0.2
+  beleg: Momo_alle_Teile.3mf (Extruder 1, 4 Wände, 20 % gyroid)
+  masse_rechnung_g: 43.95
+  masse_min_g: 32.27
+  volumen_cm3: 34.81
+  abgleich_faktor: 1.024
 - id: knee_and_ankle_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_2/knee_to_ankle_left_sheet
   art: druck
-  masse_g: 8.72
+  masse_g: 8.79
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1225,10 +1235,10 @@ teile:
   masse_rechnung_g: 9.34
   masse_min_g: 6.39
   volumen_cm3: 8.26
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_2/knee_to_ankle_right_sheet
   art: druck
-  masse_g: 7.41
+  masse_g: 7.47
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1237,10 +1247,10 @@ teile:
   masse_rechnung_g: 7.94
   masse_min_g: 5.63
   volumen_cm3: 6.54
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_2/leg_spacer
   art: druck
-  masse_g: 7.44
+  masse_g: 7.51
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1249,34 +1259,34 @@ teile:
   masse_rechnung_g: 7.98
   masse_min_g: 5.21
   volumen_cm3: 7.05
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_2/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_2/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_2/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_3/knee_to_ankle_left_sheet
   art: druck
-  masse_g: 8.72
+  masse_g: 8.79
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1285,10 +1295,10 @@ teile:
   masse_rechnung_g: 9.34
   masse_min_g: 6.39
   volumen_cm3: 8.26
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_3/knee_to_ankle_right_sheet
   art: druck
-  masse_g: 7.41
+  masse_g: 7.47
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1297,10 +1307,10 @@ teile:
   masse_rechnung_g: 7.94
   masse_min_g: 5.63
   volumen_cm3: 6.54
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_3/leg_spacer
   art: druck
-  masse_g: 7.44
+  masse_g: 7.51
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1309,46 +1319,46 @@ teile:
   masse_rechnung_g: 7.98
   masse_min_g: 5.21
   volumen_cm3: 7.05
-  abgleich_faktor: 0.933
-- id: knee_and_ankle_assembly_3/right_cache
+  abgleich_faktor: 0.941
+- id: knee_and_ankle_assembly_3/oberschenkel_S1_rechts
   art: druck
-  masse_g: 70.3
+  masse_g: 45.0
   quelle: rechnung
   material: PETG-GF
   waende: 4
   infill: 0.2
-  beleg: Standard (nicht in der 3MF)
-  masse_rechnung_g: 81.58
-  masse_min_g: 46.97
-  volumen_cm3: 64.61
-  abgleich_faktor: 0.862
+  beleg: Momo_alle_Teile.3mf (Extruder 1, 4 Wände, 20 % gyroid)
+  masse_rechnung_g: 43.95
+  masse_min_g: 32.23
+  volumen_cm3: 34.81
+  abgleich_faktor: 1.024
 - id: knee_and_ankle_assembly_3/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_3/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_3/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_4/knee_to_ankle_left_sheet
   art: druck
-  masse_g: 8.72
+  masse_g: 8.79
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1357,10 +1367,10 @@ teile:
   masse_rechnung_g: 9.34
   masse_min_g: 6.39
   volumen_cm3: 8.26
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_4/knee_to_ankle_right_sheet
   art: druck
-  masse_g: 7.41
+  masse_g: 7.47
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1369,10 +1379,10 @@ teile:
   masse_rechnung_g: 7.94
   masse_min_g: 5.63
   volumen_cm3: 6.54
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_4/leg_spacer
   art: druck
-  masse_g: 7.44
+  masse_g: 7.51
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1381,34 +1391,34 @@ teile:
   masse_rechnung_g: 7.98
   masse_min_g: 5.21
   volumen_cm3: 7.05
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: knee_and_ankle_assembly_4/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_4/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: knee_and_ankle_assembly_4/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: left_antenne/antenne_huelse_links
   art: druck
-  masse_g: 0.41
+  masse_g: 0.42
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1417,10 +1427,10 @@ teile:
   masse_rechnung_g: 0.44
   masse_min_g: 0.44
   volumen_cm3: 0.35
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: left_antenne/antenne_nabe_links
   art: druck
-  masse_g: 7.5
+  masse_g: 7.58
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1429,10 +1439,10 @@ teile:
   masse_rechnung_g: 8.04
   masse_min_g: 8.04
   volumen_cm3: 6.36
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: left_antenne/antenne_welle_links
   art: druck
-  masse_g: 1.22
+  masse_g: 1.23
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1441,10 +1451,10 @@ teile:
   masse_rechnung_g: 1.3
   masse_min_g: 1.3
   volumen_cm3: 1.03
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: left_antenne/kugel_antenne_1
   art: druck
-  masse_g: 1.51
+  masse_g: 1.53
   quelle: rechnung
   material: TPU
   waende: 4
@@ -1453,18 +1463,18 @@ teile:
   masse_rechnung_g: 1.62
   masse_min_g: 1.62
   volumen_cm3: 1.31
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: left_antenne/cfk_stab_links
   art: kauf
-  masse_g: 1.21
+  masse_g: 1.23
   quelle: rechnung
   masse_liste_g: 1.3
   beleg: π/4 · 0,3² · 11,5 cm³ × 1,55 g/cm³; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.15
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: left_finger/greiffinger_links
   art: druck
-  masse_g: 6.87
+  masse_g: 6.94
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -1473,10 +1483,10 @@ teile:
   masse_rechnung_g: 7.4
   masse_min_g: 5.19
   volumen_cm3: 8.68
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.938
 - id: left_finger/pad_finger_tpu_links
   art: druck
-  masse_g: 0.82
+  masse_g: 0.83
   quelle: rechnung
   material: TPU
   waende: 4
@@ -1485,18 +1495,18 @@ teile:
   masse_rechnung_g: 0.88
   masse_min_g: 0.88
   volumen_cm3: 0.71
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: left_finger/horn_g_links
   art: kauf
-  masse_g: 1.38
+  masse_g: 1.39
   quelle: schaetzung
   masse_liste_g: 1.5
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.3
-  abgleich_faktor: 0.919
+  abgleich_faktor: 0.929
 - id: left_hand/hand_links
   art: druck
-  masse_g: 26.78
+  masse_g: 27.06
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -1505,10 +1515,10 @@ teile:
   masse_rechnung_g: 29.3
   masse_min_g: 20.72
   volumen_cm3: 36.08
-  abgleich_faktor: 0.914
+  abgleich_faktor: 0.923
 - id: left_hand/lagerwange_finger_links
   art: druck
-  masse_g: 4.22
+  masse_g: 4.26
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -1517,10 +1527,10 @@ teile:
   masse_rechnung_g: 4.53
   masse_min_g: 3.24
   volumen_cm3: 4.79
-  abgleich_faktor: 0.93
+  abgleich_faktor: 0.94
 - id: left_hand/pad_daumen_tpu_links
   art: druck
-  masse_g: 0.75
+  masse_g: 0.76
   quelle: rechnung
   material: TPU
   waende: 4
@@ -1529,34 +1539,34 @@ teile:
   masse_rechnung_g: 0.81
   masse_min_g: 0.81
   volumen_cm3: 0.65
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: left_hand/horn_d_links
   art: kauf
-  masse_g: 1.38
+  masse_g: 1.39
   quelle: schaetzung
   masse_liste_g: 1.5
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.3
-  abgleich_faktor: 0.919
+  abgleich_faktor: 0.929
 - id: left_hand/lager_arm_5_links
   art: kauf
-  masse_g: 2.28
+  masse_g: 2.3
   quelle: schaetzung
   masse_liste_g: 2.5
   beleg: 623ZZ ca. 1,6 g + Schraube; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.3
-  abgleich_faktor: 0.91
+  abgleich_faktor: 0.92
 - id: left_hand/servo_arm_g_links
   art: kauf
-  masse_g: 19.11
+  masse_g: 19.31
   quelle: datenblatt
   masse_liste_g: 20.6
   beleg: 20,6 ± 1 g (Feetech-Datenblatt); Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.05
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: left_oberarm/ellbogenhalter_links
   art: druck
-  masse_g: 13.6
+  masse_g: 13.74
   quelle: rechnung
   material: PETG-GF
   waende: 5
@@ -1565,10 +1575,10 @@ teile:
   masse_rechnung_g: 14.72
   masse_min_g: 11.08
   volumen_cm3: 14.08
-  abgleich_faktor: 0.924
+  abgleich_faktor: 0.933
 - id: left_oberarm/oberarm_schale_links
   art: druck
-  masse_g: 16.76
+  masse_g: 16.93
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1577,10 +1587,10 @@ teile:
   masse_rechnung_g: 18.19
   masse_min_g: 14.91
   volumen_cm3: 14.4
-  abgleich_faktor: 0.921
+  abgleich_faktor: 0.931
 - id: left_oberarm/oberarm_schenkel_hinten_links
   art: druck
-  masse_g: 8.51
+  masse_g: 8.6
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1589,10 +1599,10 @@ teile:
   masse_rechnung_g: 9.18
   masse_min_g: 6.17
   volumen_cm3: 8.65
-  abgleich_faktor: 0.927
+  abgleich_faktor: 0.937
 - id: left_oberarm/oberarm_schenkel_vorn_links
   art: druck
-  masse_g: 8.64
+  masse_g: 8.73
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1601,42 +1611,42 @@ teile:
   masse_rechnung_g: 9.33
   masse_min_g: 6.26
   volumen_cm3: 8.8
-  abgleich_faktor: 0.927
+  abgleich_faktor: 0.937
 - id: left_oberarm/kabel_oberarm_links
   art: kauf
-  masse_g: 3.33
+  masse_g: 3.36
   quelle: schaetzung
   masse_liste_g: 4.0
   beleg: ca. 200 mm × 20 g/m; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.831
+  abgleich_faktor: 0.84
 - id: left_oberarm/kleinteile_arm_links
   art: kauf
-  masse_g: 7.53
+  masse_g: 7.61
   quelle: schaetzung
   masse_liste_g: 12.0
   beleg: ca. 30 Schrauben M2/M3 + 12 Einsätze, nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.628
+  abgleich_faktor: 0.634
 - id: left_oberarm/servo_arm_e_links
   art: kauf
-  masse_g: 56.12
+  masse_g: 56.7
   quelle: datenblatt
   masse_liste_g: 60.5
   beleg: 55 ± 1 g (DFRobot) + Scheiben ca. 5,5 g; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.03
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: left_oberarm/stecker_arm_e_links
   art: kauf
-  masse_g: 1.76
+  masse_g: 1.78
   quelle: schaetzung
   masse_liste_g: 2.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.882
+  abgleich_faktor: 0.891
 - id: left_roll_to_pitch_assembly/left_roll_to_pitch
   art: druck
-  masse_g: 28.82
+  masse_g: 28.96
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1645,34 +1655,34 @@ teile:
   masse_rechnung_g: 30.88
   masse_min_g: 20.84
   volumen_cm3: 29.38
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.938
 - id: left_roll_to_pitch_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: left_roll_to_pitch_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: left_roll_to_pitch_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: left_schulter/schulterbuegel_links
   art: druck
-  masse_g: 27.29
+  masse_g: 27.43
   quelle: rechnung
   material: PETG-GF
   waende: 5
@@ -1681,26 +1691,26 @@ teile:
   masse_rechnung_g: 29.25
   masse_min_g: 21.58
   volumen_cm3: 23.7
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.938
 - id: left_schulter/servo_arm_b_links
   art: kauf
-  masse_g: 56.12
+  masse_g: 56.7
   quelle: datenblatt
   masse_liste_g: 60.5
   beleg: 55 ± 1 g (DFRobot) + Antriebs- und mitlaufende Scheibe ca. 5,5 g (Netz Original, Alu); Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.03
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: left_schulter/stecker_arm_b_links
   art: kauf
-  masse_g: 1.76
+  masse_g: 1.78
   quelle: schaetzung
   masse_liste_g: 2.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.882
+  abgleich_faktor: 0.891
 - id: left_unterarm/handgelenkbock_links
   art: druck
-  masse_g: 13.3
+  masse_g: 13.43
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1709,10 +1719,10 @@ teile:
   masse_rechnung_g: 14.39
   masse_min_g: 9.93
   volumen_cm3: 15.78
-  abgleich_faktor: 0.924
+  abgleich_faktor: 0.933
 - id: left_unterarm/unterarm_elektronikfach_links
   art: druck
-  masse_g: 8.37
+  masse_g: 8.46
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1721,10 +1731,10 @@ teile:
   masse_rechnung_g: 9.03
   masse_min_g: 6.99
   volumen_cm3: 7.71
-  abgleich_faktor: 0.927
+  abgleich_faktor: 0.937
 - id: left_unterarm/unterarm_schenkel_aussen_links
   art: druck
-  masse_g: 11.32
+  masse_g: 11.44
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1733,10 +1743,10 @@ teile:
   masse_rechnung_g: 12.23
   masse_min_g: 8.28
   volumen_cm3: 11.56
-  abgleich_faktor: 0.925
+  abgleich_faktor: 0.935
 - id: left_unterarm/unterarm_schenkel_innen_links
   art: druck
-  masse_g: 10.96
+  masse_g: 11.07
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1745,50 +1755,50 @@ teile:
   masse_rechnung_g: 11.84
   masse_min_g: 7.95
   volumen_cm3: 11.25
-  abgleich_faktor: 0.925
+  abgleich_faktor: 0.935
 - id: left_unterarm/geflecht_arm_links
   art: kauf
-  masse_g: 2.57
+  masse_g: 2.6
   quelle: schaetzung
   masse_liste_g: 3.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.857
+  abgleich_faktor: 0.866
 - id: left_unterarm/kabel_unterarm_links
   art: kauf
-  masse_g: 3.33
+  masse_g: 3.36
   quelle: schaetzung
   masse_liste_g: 4.0
   beleg: ca. 200 mm × 20 g/m; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.831
+  abgleich_faktor: 0.84
 - id: left_unterarm/lager_arm_4_links
   art: kauf
-  masse_g: 6.33
+  masse_g: 6.4
   quelle: schaetzung
   masse_liste_g: 7.0
   beleg: Katalogrichtwert 61802 ca. 0,007 kg; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.2
-  abgleich_faktor: 0.905
+  abgleich_faktor: 0.914
 - id: left_unterarm/mini560_arm_links
   art: kauf
-  masse_g: 5.73
+  masse_g: 5.79
   quelle: schaetzung
   masse_liste_g: 7.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.4
-  abgleich_faktor: 0.819
+  abgleich_faktor: 0.828
 - id: left_unterarm/servo_arm_d_links
   art: kauf
-  masse_g: 19.11
+  masse_g: 19.31
   quelle: datenblatt
   masse_liste_g: 20.6
   beleg: 20,6 ± 1 g (Feetech-Datenblatt); Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.05
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: neck_pitch_assembly/neck_left_sheet
   art: druck
-  masse_g: 7.47
+  masse_g: 7.53
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1797,10 +1807,10 @@ teile:
   masse_rechnung_g: 8.0
   masse_min_g: 5.53
   volumen_cm3: 8.06
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: neck_pitch_assembly/neck_right_sheet
   art: druck
-  masse_g: 6.41
+  masse_g: 6.46
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1809,42 +1819,42 @@ teile:
   masse_rechnung_g: 6.86
   masse_min_g: 4.97
   volumen_cm3: 6.16
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: neck_pitch_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: neck_pitch_assembly/kabel_hals
   art: kauf
-  masse_g: 11.27
+  masse_g: 11.39
   quelle: schaetzung
   masse_liste_g: 12.0
   beleg: 'Kabelplan §3.3: 64 + 117 mm frei + Schlaufen, ca. 50 g/m; Netz/Quader aus daten/kaufteile.yaml'
   unsicherheit: 0.5
-  abgleich_faktor: 0.939
+  abgleich_faktor: 0.949
 - id: neck_pitch_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: neck_pitch_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: neck_yaw_assembly/head_yaw_to_roll
   art: druck
-  masse_g: 29.0
+  masse_g: 29.3
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1853,34 +1863,34 @@ teile:
   masse_rechnung_g: 26.16
   masse_min_g: 18.01
   volumen_cm3: 29.43
-  abgleich_faktor: 1.109
+  abgleich_faktor: 1.12
 - id: neck_yaw_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.97
+  masse_g: 1.99
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.955
+  abgleich_faktor: 0.965
 - id: neck_yaw_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.51
+  masse_g: 1.52
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.95
+  abgleich_faktor: 0.96
 - id: neck_yaw_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 52.59
+  masse_g: 53.13
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.956
+  abgleich_faktor: 0.966
 - id: right_antenne/antenne_huelse_rechts
   art: druck
-  masse_g: 0.41
+  masse_g: 0.42
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1889,10 +1899,10 @@ teile:
   masse_rechnung_g: 0.44
   masse_min_g: 0.44
   volumen_cm3: 0.35
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: right_antenne/antenne_nabe_rechts
   art: druck
-  masse_g: 7.5
+  masse_g: 7.57
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1901,10 +1911,10 @@ teile:
   masse_rechnung_g: 8.03
   masse_min_g: 8.03
   volumen_cm3: 6.36
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: right_antenne/antenne_welle_rechts
   art: druck
-  masse_g: 1.22
+  masse_g: 1.23
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -1913,10 +1923,10 @@ teile:
   masse_rechnung_g: 1.3
   masse_min_g: 1.3
   volumen_cm3: 1.03
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: right_antenne/kugel_antenne_2
   art: druck
-  masse_g: 1.51
+  masse_g: 1.53
   quelle: rechnung
   material: TPU
   waende: 4
@@ -1925,18 +1935,18 @@ teile:
   masse_rechnung_g: 1.62
   masse_min_g: 1.62
   volumen_cm3: 1.31
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: right_antenne/cfk_stab_rechts
   art: kauf
-  masse_g: 1.21
+  masse_g: 1.23
   quelle: rechnung
   masse_liste_g: 1.3
   beleg: π/4 · 0,3² · 11,5 cm³ × 1,55 g/cm³; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.15
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: right_finger/greiffinger_rechts
   art: druck
-  masse_g: 6.87
+  masse_g: 6.94
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -1945,10 +1955,10 @@ teile:
   masse_rechnung_g: 7.4
   masse_min_g: 5.19
   volumen_cm3: 8.68
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.938
 - id: right_finger/pad_finger_tpu_rechts
   art: druck
-  masse_g: 0.82
+  masse_g: 0.83
   quelle: rechnung
   material: TPU
   waende: 4
@@ -1957,18 +1967,18 @@ teile:
   masse_rechnung_g: 0.88
   masse_min_g: 0.88
   volumen_cm3: 0.71
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: right_finger/horn_g_rechts
   art: kauf
-  masse_g: 1.38
+  masse_g: 1.39
   quelle: schaetzung
   masse_liste_g: 1.5
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.3
-  abgleich_faktor: 0.919
+  abgleich_faktor: 0.929
 - id: right_hand/hand_rechts
   art: druck
-  masse_g: 26.79
+  masse_g: 27.06
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -1977,10 +1987,10 @@ teile:
   masse_rechnung_g: 29.3
   masse_min_g: 20.72
   volumen_cm3: 36.08
-  abgleich_faktor: 0.914
+  abgleich_faktor: 0.924
 - id: right_hand/lagerwange_finger_rechts
   art: druck
-  masse_g: 4.22
+  masse_g: 4.26
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -1989,10 +1999,10 @@ teile:
   masse_rechnung_g: 4.53
   masse_min_g: 3.24
   volumen_cm3: 4.79
-  abgleich_faktor: 0.93
+  abgleich_faktor: 0.94
 - id: right_hand/pad_daumen_tpu_rechts
   art: druck
-  masse_g: 0.75
+  masse_g: 0.76
   quelle: rechnung
   material: TPU
   waende: 4
@@ -2001,34 +2011,34 @@ teile:
   masse_rechnung_g: 0.81
   masse_min_g: 0.81
   volumen_cm3: 0.65
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: right_hand/horn_d_rechts
   art: kauf
-  masse_g: 1.38
+  masse_g: 1.39
   quelle: schaetzung
   masse_liste_g: 1.5
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.3
-  abgleich_faktor: 0.919
+  abgleich_faktor: 0.929
 - id: right_hand/lager_arm_5_rechts
   art: kauf
-  masse_g: 2.28
+  masse_g: 2.3
   quelle: schaetzung
   masse_liste_g: 2.5
   beleg: 623ZZ ca. 1,6 g + Schraube; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.3
-  abgleich_faktor: 0.91
+  abgleich_faktor: 0.92
 - id: right_hand/servo_arm_g_rechts
   art: kauf
-  masse_g: 19.12
+  masse_g: 19.31
   quelle: datenblatt
   masse_liste_g: 20.6
   beleg: 20,6 ± 1 g (Feetech-Datenblatt); Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.05
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: right_oberarm/ellbogenhalter_rechts
   art: druck
-  masse_g: 13.6
+  masse_g: 13.74
   quelle: rechnung
   material: PETG-GF
   waende: 5
@@ -2037,10 +2047,10 @@ teile:
   masse_rechnung_g: 14.72
   masse_min_g: 11.08
   volumen_cm3: 14.08
-  abgleich_faktor: 0.924
+  abgleich_faktor: 0.933
 - id: right_oberarm/oberarm_schale_rechts
   art: druck
-  masse_g: 16.76
+  masse_g: 16.94
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2049,10 +2059,10 @@ teile:
   masse_rechnung_g: 18.19
   masse_min_g: 14.92
   volumen_cm3: 14.4
-  abgleich_faktor: 0.921
+  abgleich_faktor: 0.931
 - id: right_oberarm/oberarm_schenkel_hinten_rechts
   art: druck
-  masse_g: 8.52
+  masse_g: 8.6
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2061,10 +2071,10 @@ teile:
   masse_rechnung_g: 9.18
   masse_min_g: 6.17
   volumen_cm3: 8.65
-  abgleich_faktor: 0.927
+  abgleich_faktor: 0.937
 - id: right_oberarm/oberarm_schenkel_vorn_rechts
   art: druck
-  masse_g: 8.65
+  masse_g: 8.73
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2073,42 +2083,42 @@ teile:
   masse_rechnung_g: 9.33
   masse_min_g: 6.26
   volumen_cm3: 8.8
-  abgleich_faktor: 0.927
+  abgleich_faktor: 0.937
 - id: right_oberarm/kabel_oberarm_rechts
   art: kauf
-  masse_g: 3.33
+  masse_g: 3.36
   quelle: schaetzung
   masse_liste_g: 4.0
   beleg: ca. 200 mm × 20 g/m; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.832
+  abgleich_faktor: 0.84
 - id: right_oberarm/kleinteile_arm_rechts
   art: kauf
-  masse_g: 7.55
+  masse_g: 7.63
   quelle: schaetzung
   masse_liste_g: 12.0
   beleg: ca. 30 Schrauben M2/M3 + 12 Einsätze, nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.629
+  abgleich_faktor: 0.636
 - id: right_oberarm/servo_arm_e_rechts
   art: kauf
-  masse_g: 56.12
+  masse_g: 56.7
   quelle: datenblatt
   masse_liste_g: 60.5
   beleg: 55 ± 1 g (DFRobot) + Scheiben ca. 5,5 g; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.03
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: right_oberarm/stecker_arm_e_rechts
   art: kauf
-  masse_g: 1.77
+  masse_g: 1.78
   quelle: schaetzung
   masse_liste_g: 2.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.883
+  abgleich_faktor: 0.892
 - id: right_roll_to_pitch_assembly/right_roll_to_pitch
   art: druck
-  masse_g: 28.68
+  masse_g: 28.82
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2117,34 +2127,34 @@ teile:
   masse_rechnung_g: 30.73
   masse_min_g: 20.75
   volumen_cm3: 29.38
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.938
 - id: right_roll_to_pitch_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: right_roll_to_pitch_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: right_roll_to_pitch_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: right_schulter/schulterbuegel_rechts
   art: druck
-  masse_g: 27.04
+  masse_g: 27.18
   quelle: rechnung
   material: PETG-GF
   waende: 5
@@ -2153,26 +2163,26 @@ teile:
   masse_rechnung_g: 28.98
   masse_min_g: 21.59
   volumen_cm3: 23.7
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.938
 - id: right_schulter/servo_arm_b_rechts
   art: kauf
-  masse_g: 56.12
+  masse_g: 56.7
   quelle: datenblatt
   masse_liste_g: 60.5
   beleg: 55 ± 1 g (DFRobot) + Antriebs- und mitlaufende Scheibe ca. 5,5 g (Netz Original, Alu); Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.03
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: right_schulter/stecker_arm_b_rechts
   art: kauf
-  masse_g: 1.77
+  masse_g: 1.78
   quelle: schaetzung
   masse_liste_g: 2.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.883
+  abgleich_faktor: 0.892
 - id: right_unterarm/handgelenkbock_rechts
   art: druck
-  masse_g: 13.3
+  masse_g: 13.44
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2181,10 +2191,10 @@ teile:
   masse_rechnung_g: 14.4
   masse_min_g: 9.92
   volumen_cm3: 15.78
-  abgleich_faktor: 0.924
+  abgleich_faktor: 0.933
 - id: right_unterarm/unterarm_elektronikfach_rechts
   art: druck
-  masse_g: 8.32
+  masse_g: 8.4
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2193,10 +2203,10 @@ teile:
   masse_rechnung_g: 8.97
   masse_min_g: 7.01
   volumen_cm3: 7.71
-  abgleich_faktor: 0.927
+  abgleich_faktor: 0.937
 - id: right_unterarm/unterarm_schenkel_aussen_rechts
   art: druck
-  masse_g: 11.32
+  masse_g: 11.44
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2205,10 +2215,10 @@ teile:
   masse_rechnung_g: 12.23
   masse_min_g: 8.28
   volumen_cm3: 11.56
-  abgleich_faktor: 0.925
+  abgleich_faktor: 0.935
 - id: right_unterarm/unterarm_schenkel_innen_rechts
   art: druck
-  masse_g: 10.97
+  masse_g: 11.08
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2217,50 +2227,50 @@ teile:
   masse_rechnung_g: 11.86
   masse_min_g: 7.98
   volumen_cm3: 11.25
-  abgleich_faktor: 0.925
+  abgleich_faktor: 0.935
 - id: right_unterarm/geflecht_arm_rechts
   art: kauf
-  masse_g: 2.57
+  masse_g: 2.6
   quelle: schaetzung
   masse_liste_g: 3.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.857
+  abgleich_faktor: 0.866
 - id: right_unterarm/kabel_unterarm_rechts
   art: kauf
-  masse_g: 3.33
+  masse_g: 3.36
   quelle: schaetzung
   masse_liste_g: 4.0
   beleg: ca. 200 mm × 20 g/m; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.832
+  abgleich_faktor: 0.84
 - id: right_unterarm/lager_arm_4_rechts
   art: kauf
-  masse_g: 6.33
+  masse_g: 6.4
   quelle: schaetzung
   masse_liste_g: 7.0
   beleg: Katalogrichtwert 61802 ca. 0,007 kg; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.2
-  abgleich_faktor: 0.905
+  abgleich_faktor: 0.914
 - id: right_unterarm/mini560_arm_rechts
   art: kauf
-  masse_g: 5.74
+  masse_g: 5.8
   quelle: schaetzung
   masse_liste_g: 7.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.4
-  abgleich_faktor: 0.82
+  abgleich_faktor: 0.828
 - id: right_unterarm/servo_arm_d_rechts
   art: kauf
-  masse_g: 19.12
+  masse_g: 19.31
   quelle: datenblatt
   masse_liste_g: 20.6
   beleg: 20,6 ± 1 g (Feetech-Datenblatt); Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.05
-  abgleich_faktor: 0.928
+  abgleich_faktor: 0.937
 - id: trunk_assembly/akkuhalter
   art: druck
-  masse_g: 35.36
+  masse_g: 35.72
   quelle: rechnung
   material: PETG-GF
   waende: 5
@@ -2270,10 +2280,10 @@ teile:
   masse_rechnung_g: 36.15
   masse_min_g: 31.32
   volumen_cm3: 28.82
-  abgleich_faktor: 0.978
+  abgleich_faktor: 0.988
 - id: trunk_assembly/body_middle_bottom
   art: druck
-  masse_g: 120.38
+  masse_g: 121.61
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2282,10 +2292,10 @@ teile:
   masse_rechnung_g: 146.5
   masse_min_g: 94.43
   volumen_cm3: 170.03
-  abgleich_faktor: 0.822
+  abgleich_faktor: 0.83
 - id: trunk_assembly/deckel_mod
   art: druck
-  masse_g: 95.37
+  masse_g: 96.35
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2294,10 +2304,10 @@ teile:
   masse_rechnung_g: 105.99
   masse_min_g: 67.28
   volumen_cm3: 94.04
-  abgleich_faktor: 0.9
+  abgleich_faktor: 0.909
 - id: trunk_assembly/front_hohl
   art: druck
-  masse_g: 102.89
+  masse_g: 101.94
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -2306,10 +2316,10 @@ teile:
   masse_rechnung_g: 110.26
   masse_min_g: 74.5
   volumen_cm3: 117.43
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.925
 - id: trunk_assembly/halter_oben
   art: druck
-  masse_g: 24.08
+  masse_g: 24.22
   quelle: rechnung
   material: PETG-GF
   waende: 5
@@ -2318,10 +2328,10 @@ teile:
   masse_rechnung_g: 25.81
   masse_min_g: 21.59
   volumen_cm3: 21.2
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.938
 - id: trunk_assembly/jetson_rahmen
   art: druck
-  masse_g: 8.82
+  masse_g: 8.91
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -2330,10 +2340,10 @@ teile:
   masse_rechnung_g: 9.44
   masse_min_g: 7.54
   volumen_cm3: 7.95
-  abgleich_faktor: 0.934
+  abgleich_faktor: 0.944
 - id: trunk_assembly/jochblende_links
   art: druck
-  masse_g: 7.35
+  masse_g: 7.42
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2342,10 +2352,10 @@ teile:
   masse_rechnung_g: 7.88
   masse_min_g: 7.88
   volumen_cm3: 6.23
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: trunk_assembly/jochblende_rechts
   art: druck
-  masse_g: 7.35
+  masse_g: 7.42
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2354,10 +2364,10 @@ teile:
   masse_rechnung_g: 7.88
   masse_min_g: 7.88
   volumen_cm3: 6.23
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.941
 - id: trunk_assembly/lagerdeckel_schulter_links
   art: druck
-  masse_g: 3.69
+  masse_g: 3.72
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2366,10 +2376,10 @@ teile:
   masse_rechnung_g: 3.95
   masse_min_g: 3.58
   volumen_cm3: 3.13
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/lagerdeckel_schulter_rechts
   art: druck
-  masse_g: 3.69
+  masse_g: 3.72
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2378,10 +2388,10 @@ teile:
   masse_rechnung_g: 3.95
   masse_min_g: 3.58
   volumen_cm3: 3.13
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/notaus_rahmen_tpu
   art: druck
-  masse_g: 0.4
+  masse_g: 0.41
   quelle: rechnung
   material: TPU
   waende: 4
@@ -2390,10 +2400,10 @@ teile:
   masse_rechnung_g: 0.43
   masse_min_g: 0.43
   volumen_cm3: 0.35
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: trunk_assembly/notaus_zuglasche_tpu
   art: druck
-  masse_g: 1.34
+  masse_g: 1.35
   quelle: rechnung
   material: TPU
   waende: 4
@@ -2402,10 +2412,10 @@ teile:
   masse_rechnung_g: 1.43
   masse_min_g: 1.43
   volumen_cm3: 1.16
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: trunk_assembly/pi_traeger
   art: druck
-  masse_g: 32.35
+  masse_g: 32.48
   quelle: rechnung
   material: PETG-GF
   waende: 5
@@ -2414,10 +2424,10 @@ teile:
   masse_rechnung_g: 34.66
   masse_min_g: 34.66
   volumen_cm3: 27.43
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.937
 - id: trunk_assembly/rucksack_wanne
   art: druck
-  masse_g: 52.15
+  masse_g: 52.17
   quelle: rechnung
   material: PETG
   waende: 4
@@ -2426,10 +2436,10 @@ teile:
   masse_rechnung_g: 55.89
   masse_min_g: 36.13
   volumen_cm3: 47.49
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.934
 - id: trunk_assembly/rueckenhaube
   art: druck
-  masse_g: 64.07
+  masse_g: 63.95
   quelle: rechnung
   material: PETG
   waende: 4
@@ -2438,10 +2448,10 @@ teile:
   masse_rechnung_g: 68.66
   masse_min_g: 49.83
   volumen_cm3: 56.64
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.931
 - id: trunk_assembly/schulterdeckel_links
   art: druck
-  masse_g: 4.26
+  masse_g: 4.3
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -2450,10 +2460,10 @@ teile:
   masse_rechnung_g: 4.56
   masse_min_g: 3.69
   volumen_cm3: 3.84
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/schulterdeckel_rechts
   art: druck
-  masse_g: 4.26
+  masse_g: 4.3
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -2462,10 +2472,10 @@ teile:
   masse_rechnung_g: 4.56
   masse_min_g: 3.69
   volumen_cm3: 3.84
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/schulterjoch
   art: druck
-  masse_g: 157.33
+  masse_g: 154.25
   quelle: rechnung
   material: PETG-CF
   waende: 5
@@ -2474,10 +2484,10 @@ teile:
   masse_rechnung_g: 168.6
   masse_min_g: 122.82
   volumen_cm3: 173.09
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.915
 - id: trunk_assembly/trunk_bottom
   art: druck
-  masse_g: 46.76
+  masse_g: 46.83
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2486,10 +2496,10 @@ teile:
   masse_rechnung_g: 50.11
   masse_min_g: 34.54
   volumen_cm3: 82.56
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.934
 - id: trunk_assembly/trunk_top_mod
   art: druck
-  masse_g: 89.32
+  masse_g: 88.72
   quelle: rechnung
   material: PETG-GF
   waende: 4
@@ -2498,10 +2508,10 @@ teile:
   masse_rechnung_g: 95.72
   masse_min_g: 62.45
   volumen_cm3: 143.63
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.927
 - id: trunk_assembly/xt60_buegel
   art: druck
-  masse_g: 1.28
+  masse_g: 1.3
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -2510,10 +2520,10 @@ teile:
   masse_rechnung_g: 1.38
   masse_min_g: 1.26
   volumen_cm3: 1.16
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: trunk_assembly/xt60_buegel_werkstatt
   art: druck
-  masse_g: 0.95
+  masse_g: 0.96
   quelle: rechnung
   material: PETG-CF
   waende: 4
@@ -2522,287 +2532,287 @@ teile:
   masse_rechnung_g: 1.02
   masse_min_g: 0.85
   volumen_cm3: 0.86
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.943
 - id: trunk_assembly/akku_zellen
   art: kauf
-  masse_g: 217.33
+  masse_g: 219.56
   quelle: datenblatt
   masse_liste_g: 223.5
   beleg: 'datenblattmasse/sensorik_bedienteile.md §11: 74,5 ± 2,0 g (Molicel); Netz/Quader aus daten/kaufteile.yaml'
   unsicherheit: 0.03
-  abgleich_faktor: 0.972
+  abgleich_faktor: 0.982
 - id: trunk_assembly/bms
   art: kauf
-  masse_g: 13.73
+  masse_g: 13.87
   quelle: haendler
   masse_liste_g: 12.0
   beleg: 'datenblattmasse/rumpf_elektronik.md §9: ca. 12 g (Händlerseite); Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.3
-  abgleich_faktor: 1.144
+  abgleich_faktor: 1.156
 - id: trunk_assembly/bno055
   art: kauf
-  masse_g: 2.8
+  masse_g: 2.81
   quelle: schaetzung
   masse_liste_g: 3.0
   beleg: 'datenblattmasse/rumpf_elektronik.md §3: nicht belegt; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.3
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.936
 - id: trunk_assembly/bus_3
   art: kauf
-  masse_g: 14.93
+  masse_g: 15.02
   quelle: haendler
   masse_liste_g: 16.0
   beleg: 16 g (Waveshare-Produktseite); in Fusion v100 im Bauraum Pi-Träger; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.939
 - id: trunk_assembly/bus_arme
   art: kauf
-  masse_g: 14.93
+  masse_g: 15.02
   quelle: haendler
   masse_liste_g: 16.0
   beleg: 'datenblattmasse/rumpf_elektronik.md §1: 16 g (Waveshare-Produktseite); Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.939
 - id: trunk_assembly/bus_beine
   art: kauf
-  masse_g: 14.93
+  masse_g: 15.02
   quelle: haendler
   masse_liste_g: 16.0
   beleg: 'datenblattmasse/rumpf_elektronik.md §1: 16 g (Waveshare-Produktseite); Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.939
 - id: trunk_assembly/drive_palonier#0
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/drive_palonier#1
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/drive_palonier#2
   art: kauf
-  masse_g: 1.93
+  masse_g: 1.95
   quelle: rechnung
   masse_liste_g: 2.07
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/hauptschalter
   art: kauf
-  masse_g: 29.86
+  masse_g: 27.79
   quelle: haendler
   masse_liste_g: 32.0
   beleg: 'datenblattmasse/sensorik_bedienteile.md §6: ca. 32 g (Händler); Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.3
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.868
 - id: trunk_assembly/ina226
   art: kauf
-  masse_g: 4.67
+  masse_g: 4.61
   quelle: schaetzung
   masse_liste_g: 5.0
   beleg: 'datenblattmasse/rumpf_elektronik.md §5: Händler 10 g inkl. Verpackung; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54), 1 Körper'
   unsicherheit: 0.4
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.922
 - id: trunk_assembly/jetson
   art: kauf
-  masse_g: 167.58
+  masse_g: 169.3
   quelle: haendler
   masse_liste_g: 174.0
   beleg: 'NVIDIA-Forum (Moderator, 17.02.2023): Orin Nano Devkit 0,174 kg; Modul NX statt Nano, ohne Sockel → W10 wiegen; Lage aus Fusion Momo - Gesamtbaugruppe v100
     (2026-11-24 09:54), 1380 Körper'
   unsicherheit: 0.1
-  abgleich_faktor: 0.963
+  abgleich_faktor: 0.973
 - id: trunk_assembly/kabel_kopf_rumpf
   art: kauf
-  masse_g: 96.01
+  masse_g: 97.0
   quelle: messung
   masse_liste_g: 102.0
   beleg: W16 − W3 − W8 − kabel_hals = 1325,9 − 1021,9 − 189,6 − 12 g (24.11., Foto zwilling_fotos/W16_kopf_hals_kabel.jpg); Lage im Rumpf geschätzt; Netz/Quader aus
     daten/kaufteile.yaml
   unsicherheit: 0.2
-  abgleich_faktor: 0.941
+  abgleich_faktor: 0.951
 - id: trunk_assembly/kabel_rumpf
   art: kauf
-  masse_g: 65.32
+  masse_g: 34.39
   quelle: schaetzung
   masse_liste_g: 70.0
   beleg: Kabelplan 11_Kabelplan.md §3 (Wege 60–260 mm) × 10–25 g/m; Reserve geschätzt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.491
 - id: trunk_assembly/kleinteile_rumpf
   art: kauf
-  masse_g: 32.66
+  masse_g: 25.1
   quelle: schaetzung
   masse_liste_g: 35.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.717
 - id: trunk_assembly/lager_arm_1_links
   art: kauf
-  masse_g: 20.53
+  masse_g: 20.24
   quelle: schaetzung
   masse_liste_g: 22.0
   beleg: Katalogrichtwert 61805 ca. 0,022 kg; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.2
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.92
 - id: trunk_assembly/lager_arm_1_rechts
   art: kauf
-  masse_g: 20.53
+  masse_g: 20.24
   quelle: schaetzung
   masse_liste_g: 22.0
   beleg: Katalogrichtwert 61805 ca. 0,022 kg; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.2
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.92
 - id: trunk_assembly/litzen_rucksack
   art: kauf
-  masse_g: 11.2
+  masse_g: 10.38
   quelle: schaetzung
   masse_liste_g: 12.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.865
 - id: trunk_assembly/mini560_rumpf
   art: kauf
-  masse_g: 6.53
+  masse_g: 6.4
   quelle: schaetzung
   masse_liste_g: 7.0
   beleg: Masse wie mini560_arm (nicht belegt); Lage wie D36V50F5; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.4
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.914
 - id: trunk_assembly/passive_palonier#0
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/passive_palonier#1
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/passive_palonier#2
   art: kauf
-  masse_g: 1.48
+  masse_g: 1.49
   quelle: rechnung
   masse_liste_g: 1.59
   beleg: Aluminium 2,70 g/cm³ × Netzvolumen drive_palonier / passive_palonier (Original-URDF)
   unsicherheit: 0.1
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/pi_zero
   art: kauf
-  masse_g: 10.26
+  masse_g: 10.25
   quelle: schaetzung
   masse_liste_g: 11.0
   beleg: 'datenblattmasse/rumpf_elektronik.md §2: nicht belegt; Pi Zero 2 W ca. 10 g + Stiftleiste; Lage aus Fusion Momo - Gesamtbaugruppe v100 (2026-11-24 09:54),
     1 Körper'
   unsicherheit: 0.2
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.931
 - id: trunk_assembly/roll_bearing#0
   art: kauf
-  masse_g: 3.73
+  masse_g: 3.67
   quelle: schaetzung
   masse_liste_g: 4.0
   beleg: roll_bearing aus dem Original-URDF; Momo hat 6804ZZ (20×32×7) im trunk_bottom geplant, Richtwert Katalog ca. 18 g, verbaut offen (Abnahme.md)
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.917
 - id: trunk_assembly/roll_bearing#1
   art: kauf
-  masse_g: 3.73
+  masse_g: 3.67
   quelle: schaetzung
   masse_liste_g: 4.0
   beleg: roll_bearing aus dem Original-URDF; Momo hat 6804ZZ (20×32×7) im trunk_bottom geplant, Richtwert Katalog ca. 18 g, verbaut offen (Abnahme.md)
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.917
 - id: trunk_assembly/servo_arm_a_links
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070: 55 ± 1 g; Netz/Quader aus daten/kaufteile.yaml'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/servo_arm_a_rechts
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070: 55 ± 1 g; Netz/Quader aus daten/kaufteile.yaml'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/servo_sts3215#0
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/servo_sts3215#1
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/servo_sts3215#2
   art: kauf
-  masse_g: 51.32
+  masse_g: 51.82
   quelle: datenblatt
   masse_liste_g: 55.0
   beleg: 'DFRobot SER0070 ST3215 12 V: Weight 55 ± 1 g (https://www.dfrobot.com/product-2962.html); C001/C018/C047 gleiches Gehäuse (servodatabase.com)'
   unsicherheit: 0.02
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.942
 - id: trunk_assembly/sicherungen
   art: kauf
-  masse_g: 23.33
+  masse_g: 19.54
   quelle: schaetzung
   masse_liste_g: 25.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.782
 - id: trunk_assembly/ssd
   art: kauf
-  masse_g: 9.49
+  masse_g: 9.58
   quelle: schaetzung
   masse_liste_g: 10.0
   beleg: M.2 2280 ca. 7 g, 2230 ca. 3 g (typisch, nicht belegt); Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.3
-  abgleich_faktor: 0.949
+  abgleich_faktor: 0.958
 - id: trunk_assembly/stecker_jetson
   art: kauf
-  masse_g: 14.0
+  masse_g: 12.69
   quelle: schaetzung
   masse_liste_g: 15.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.5
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.846
 - id: trunk_assembly/xt60_notaus
   art: kauf
-  masse_g: 5.6
+  masse_g: 5.51
   quelle: schaetzung
   masse_liste_g: 6.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.4
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.918
 - id: trunk_assembly/xt60_werkstatt
   art: kauf
-  masse_g: 9.33
+  masse_g: 9.01
   quelle: schaetzung
   masse_liste_g: 10.0
   beleg: nicht belegt; Netz/Quader aus daten/kaufteile.yaml
   unsicherheit: 0.4
-  abgleich_faktor: 0.933
+  abgleich_faktor: 0.901

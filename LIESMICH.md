@@ -185,6 +185,9 @@ Masse ist seit 24.11. auf die Wiegungen abgeglichen (Arme, Kopf mit Hals und Kab
   ausgabe/                  ERZEUGT – nicht von Hand ändern
 ```
 
+Andere Ordner, Ports und Docker-Namen: `mein_studio.beispiel.env` nach `mein_studio.env` kopieren und ausfüllen. Ohne diese Datei gilt
+alles wie bisher.
+
 Regeln: Eingaben nur in `daten/` und `konfig.yaml`. Alles in `ausgabe/` wird neu erzeugt. Die Policy steuert wie im
 Original 14 Gelenke (Beine, Hals/Kopf) mit derselben Beobachtung (101 Werte), damit sie auf dem Rückenmark mit der
 Open_Duck_Mini_Runtime läuft. Antennen und Arme fahren im Training zufällige Gesten aus `gesten.json`.

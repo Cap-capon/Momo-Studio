@@ -181,12 +181,3 @@ button,.filter button{border-radius:6px}
 .gruppe>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
 .gruppe table{width:100%;margin-bottom:10px}
 .gruppe td:not(:first-child),.gruppe th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-ol.stufen{list-style:none;margin:0;padding:0 var(--pk) 6px;display:grid;gap:10px}
-ol.stufen>li{border:1px solid var(--rand,rgba(0,0,0,.1));border-radius:var(--rund-k,8px);padding:12px 14px}
-ol.stufen>li.jetzt{border-color:var(--akzent)}ol.stufen>li.fertig{opacity:.75}
-ol.stufen ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
-ol.stufen ul li{padding-left:22px;position:relative;line-height:1.45}
-ol.stufen ul li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:10px;border-radius:2px;background:var(--warn,#b1621a)}
-ol.stufen ul li.gut::before{background:var(--gut,#0ca30c)}
-ol.stufen ul li button{margin:6px 0 0;display:block;min-height:44px}
-#stufen>p.leise{padding:0 var(--pk)}
