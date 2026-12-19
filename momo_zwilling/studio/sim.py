@@ -27,7 +27,7 @@ KOPF = B.KOPF
 GRENZE_VX, GRENZE_VY, GRENZE_WZ = 0.15, 0.2, 1.0           # wie Runtime (xbox_controller.py) und controller.py
 GESTE_POSE_MIN_S = 0.3                                      # s je Pose einer Geste beim Laufen (wie im Training)
 def _zahl(v, vorgabe=0.0):
-    """Endliche Zahl oder die Vorgabe (NaN, unendlich, Text, Wahrheitswert sind ungültig)."""
+    """Endliche Zahl oder die Vorgabe."""
     if isinstance(v, bool):
         return vorgabe
     try:
@@ -39,8 +39,7 @@ def _zahl(v, vorgabe=0.0):
 
 ANTENNE_MAX = 110.0                                         # Antennen voll hoch (Grad über der Ruhe)
 ANTENNE_UNTEN = -0.22                                       # Anteil von ANTENNE_MAX nach unten (−24°, Gelenk ab −15° absolut)
-# Kopfbereich per Controller (Grad bei vollem Ausschlag, Tempo, Anteil beim Laufen): daten/training_stufen.yaml, Block kopf
-#. Vorzeichen wie im Modell: Nicken + = hoch.
+# Kopfbereich per Controller (Grad bei vollem Ausschlag, Tempo, Anteil beim Laufen): daten/training_stufen.yaml, Block kopf. Vorzeichen wie im Modell: Nicken + = hoch.
 BLICK_VORAUS_S, BLICK_MAX = 0.35, np.radians(20)            # Blick voraus beim Laufen: Gier = 0,35 s × Drehrate + halber Seitwärtswinkel
 KOPF_LAUFEN_ALT = 0.25                                      # Policies ohne kopf_direkt: Anteil beim Laufen (sonst kippt Momo)
 KOPF_GESTE = 0.4                                            # Anteil der Kopfbewegung einer Geste, während die Policy läuft
@@ -115,8 +114,7 @@ class Sim:
         return {g: float(self.d.qpos[self.m.jnt_qposadr[self.m.joint(g).id]]) for g in self.gelenke}
 
     def ding_bewegen(self, ding_id, dx, dy, v=(0.0, 0.0, 0.0)):
-        """Gegenstand verschieben oder werfen, ohne die Szene neu zu übersetzen (das dauerte 9 s, Momo stand so lange und
-        fing danach von vorn an: ). Lose Körper (Ball, Auto) bekommen Lage und Wurf-
+        """Gegenstand verschieben oder werfen, ohne die Szene neu zu übersetzen. Lose Körper (Ball, Auto) bekommen Lage und Wurf-
         geschwindigkeit v (m/s), feste Gegenstände werden im übersetzten Modell verschoben. → neue Welt"""
         with self.sperre:
             dinge = self.welt.get("dinge", [])
@@ -302,8 +300,7 @@ class Sim:
 
     def eingabe(self, vx=0.0, vy=0.0, wz=0.0, lt=0.0, rt=0.0, kopf=None, arme=None):
         """Controller oder Tastatur: Knüppel (−1 … 1), Schultertasten unten (0 … 1); im Kopf- und Arm-Modus zusätzlich
-        kopf = [Gier, Nicken, Rollen] und arme = {"l": {hoch, seit, ellbogen, greifer}, "r": …} (alles −1 … 1).
-        Kopf im Posen-Modus geht beim Loslassen gerade, rechter Stick links/rechts dreht dort den Kopf."""
+        kopf = [Gier, Nicken, Rollen] und arme = {"l": {hoch, seit, ellbogen, greifer}, "r": …} (alles −1 … 1)."""
         with self.sperre:
             # stufenlos: Expo-Kurve und Höchsttempo aus daten/fahrkurve.yaml; die Totzone hat pad.js schon abgezogen
             # ungültige Werte (NaN, unendlich, Text) zählen wie losgelassen = 0
@@ -394,7 +391,6 @@ class Sim:
         with self.sperre:
             haltung = haltung if haltung in ("stehen", "sitzen", "liegen") else "stehen"
             if haltung != "stehen" and not self._sanft_frei:
-                # Sitzen/Liegen nur mit einer Policy, die die sanfte Prüfung bestanden hat
                 self.haltung = "stehen"
                 self.melde("Sitzen/Liegen gesperrt: diese Policy hat die sanfte Prüfung (Stufe 21.1) nicht bestanden", "fehler")
                 return
@@ -481,9 +477,6 @@ class Sim:
     def _arm_nutzer(self):
         """Je Arm: steuert der Nutzer ihn (Knüppel, Halten/Greifer) oder läuft eine Geste? Dann hat das Vorrang vor der
         Policy (nur bei Policies mit Armen, Lernplan Stufe 7). Am Gerät gilt dieselbe Regel."""
-
-        # Schritt und wirft Momo beim Laufen um (vorwärts 0,1 m/s: 10 Stürze in 30 s, mit Armen in Ruhe 0). Darum führen
-        # die Arme immer Ruhe, Geste oder Knüppel; die Policy steuert sie nicht mehr.
         return (True, True)
 
     def _kopf_ziel(self):
@@ -890,7 +883,7 @@ def policies():
 
 def policy_standard():
     """Laufstand für „Los!“ aus daten/studio_policy.json ({"standard": Pfad relativ zu ausgabe/}), None ohne Datei oder wenn der Stand
-    fehlt. Ohne Festlegung wählte die Oberfläche die höchste bestandene Stufe, das war noch Stufe 19 vom 27.11."""
+    fehlt."""
     try:
         import json
         p = os.path.normpath(json.load(open(pfade.daten("studio_policy.json"), encoding="utf-8"))["standard"].replace("\\", "/"))

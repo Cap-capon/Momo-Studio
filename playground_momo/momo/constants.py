@@ -28,8 +28,7 @@ FEET_GEOMS = LEFT_FEET_GEOMS + RIGHT_FEET_GEOMS
 
 
 def fuss_kontakt_geoms(m):
-    """Geom-Ids, mit denen jeder Fuß den Boden berührt → [[links …], [rechts …]]. Seit vier Kugeln
-    <quader>_0 … _3 (momo_zwilling/sohle.py); ältere Modelle: der Quader selbst."""
+    """Geom-Ids, mit denen jeder Fuß den Boden berührt → [[links …], [rechts …]]."""
     aus = []
     for name in FEET_GEOMS:
         ids = [i for i in range(m.ngeom) if (m.geom(i).name or "").startswith(name + "_") and (m.geom(i).name or "")[len(name) + 1:].isdigit()]

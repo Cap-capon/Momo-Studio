@@ -1,8 +1,6 @@
-"""Momo-Studio: Baukasten für eigene Trainings (Nutzer und Schulkinder stellen eigene Stufen aus festen
-Bausteinen zusammen, Sicherheitsgrenzen bleiben gesperrt). Ablage daten/eigene_stufen.yaml, nicht im Lernplan.
+"""Momo-Studio: Baukasten für eigene Trainings. Ablage daten/eigene_stufen.yaml, nicht im Lernplan.
 
-Die Grenzen und die Prüfung kommen aus dem Trainer (playground/momo/baukasten.py, Schema in
-). Das Studio prüft beim Speichern mit genau diesem Code, der Trainer beim Start
+Die Grenzen und die Prüfung kommen aus dem Trainer. Das Studio prüft beim Speichern mit genau diesem Code, der Trainer beim Start
 noch einmal. Gestartet wird auf dem Trainingsrechner: Datei hinschicken, dann
 MOMO_STUFEN=daten/eigene_stufen.yaml ./momo_zwilling.sh kette <nr> <nr>.
 """
@@ -115,7 +113,7 @@ def loeschen(nr):
     return dict(ok=True, stufen=d["stufen"])
 
 
-# Gleiche Sperren wie fortsetzen.sh auf trainingsrechner : kein Trainingscontainer, keine Warteschlange,
+# Gleiche Sperren wie fortsetzen.sh auf trainingsrechner: kein Trainingscontainer, keine Warteschlange,
 # Unreal zu. Zwei Trainings passen nicht in den Grafikspeicher, und solange Unreal offen ist, wird nicht trainiert (Tom).
 _SPERREN = (                                                    # gemeinsamer Prüfbefehl
     'P=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe; '

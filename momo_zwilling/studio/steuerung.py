@@ -24,7 +24,7 @@ _teile = None
 
 
 def teile():
-    """TEILE aus controller.py (Liste von dicts). Fehlt die Datei, die Vorgabe vom 14.11. als Ersatz."""
+    """TEILE aus controller.py (Liste von dicts)."""
     global _teile
     if _teile is None:
         try:

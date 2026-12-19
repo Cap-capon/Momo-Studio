@@ -19,7 +19,6 @@ AUFLOESUNG = ("bildschirm", "1k", "2k", "4k")          # Renderauflösung für O
 RAYTRACING = ("auto", "an", "aus")                          # auto: an, aus solange ein Training auf diesem Rechner läuft
 VERBINDUNG = ("ssh", "tailscale")
 _SPERRE = threading.Lock()
-# Adresse und Benutzer gehen an ssh. Nur Hostname/IP bzw. Benutzername, nie mit „-“ am Anfang (sonst ssh-Option)
 ADRESSE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.:%_\[\]-]{0,252}$")
 BENUTZER = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9._-]{0,63}$")
 

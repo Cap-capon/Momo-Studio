@@ -1,8 +1,8 @@
 # Druckteile, die anders gedruckt wurden als im Druckprofil (Checkliste Digitaler Zwilling, Abschnitt 4).
-# Steffen trägt hier ein, was er weiß. Leer lassen = Werte aus Momo_alle_Teile.3mf.
-# Felder je Teil (alle optional): material (PETG-GF | XPETG | PETG | PETG-CF | TPU), waende, infill (0…1), bemerkung
-# Beispiel:
-#   left_cache: {material: XPETG, waende: 4, infill: 0.20, bemerkung: "Paket 1 vor dem 11.11. in XPETG gedruckt"}
+# Hier eintragen, was bekannt ist. Leer lassen = Werte aus Momo_alle_Teile.3mf.
 teile:
+  # Unterschale und Deckel gibt es in zwei Plattensätzen:
+  # paket1/paket3/nachdruck (6 Wände / 40 %, = Momo_alle_Teile.3mf) und schalen_gf (Momo_schalen_petg_gf.3mf, 4 Wände / 15 %).
+  # Die Waage passt zu schalen_gf: Unterschale W9 − W11 = 129,0 g (PrusaSlicer 4/15: 130,7 g; 6/40: 178 g), Deckel 102,2 g (4/15: 107 g; 6/40: 121 g).
   body_middle_bottom: {waende: 4, infill: 0.15, bemerkung: "aus schalen_gf gedruckt (4 Wände / 15 %), belegt durch W9 − W11"}
   deckel_mod: {waende: 4, infill: 0.15, bemerkung: "aus schalen_gf gedruckt (4 Wände / 15 %), belegt durch W12"}

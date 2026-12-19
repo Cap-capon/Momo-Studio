@@ -97,9 +97,7 @@ class MomoRunner(BaseRunner):
             print(f"KURRIKULUM: {num_steps} mittlere Stufe {float(stufe) / float(schritte):.2f}", flush=True)
 
     def policy_params_fn(self, current_step, make_policy, params):
-        """Checkpoint wie BaseRunner, den ONNX-Export aber in einem eigenen Prozess ohne GPU. Im Trainingsprozess legte
-        TensorFlow (tf2onnx/Grappler) bei jedem Export eigene CUDA-Sitzungen an; neben Training und Studio blieben dafür
-        100–200 MB, und Stufe 30 stürzte nach dem dritten Export in libcuda ab (Signal 11)."""
+        """Checkpoint wie BaseRunner, den ONNX-Export aber in einem eigenen Prozess ohne GPU."""
         d = datetime.now().strftime("%Y_%m_%d_%H%M%S")
         pfad = f"{self.output_dir}/{d}_{current_step}"
         print(f"Saving checkpoint (step: {current_step}): {pfad}")

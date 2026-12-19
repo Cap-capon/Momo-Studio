@@ -1,37 +1,30 @@
 #!/usr/bin/env python3
 """controller.py – Xbox-Controller über Bluetooth an Momo: koppeln, Tasten und Knüppel lesen, Belegung.
 
-gesteuert wird
-nur mit dem Xbox-Controller; Belegung wie im Original.
-
 Koppeln (Seite „Controller“ der Live-Ansicht): suchen, koppeln, verbinden, trennen, vergessen. Dahinter steht
 `bluetoothctl` (BlueZ). Der Benutzer momo braucht dafür die Gruppe „bluetooth“, zum Lesen der Tasten die Gruppe „input“
 (beides setzt dienst_einrichten.sh).
 
+Liste: Gezeigt werden Controller, Xbox zuerst. Geräte ohne Namen (Telefone, Uhren und Kopfhörer in der Nähe
 senden wechselnde Adressen ohne Namen) werden gezählt, aber nicht gezeigt. Vorher standen die ersten 14 gefundenen Geräte
 in der Liste, in der Reihenfolge des Funds; ein Controller dahinter fiel weg.
 
 Tasten: Ein verbundener Controller erscheint unter Linux als /dev/input/js0. Ein Faden liest dessen Ereignisse (8 Byte:
-Zeit, Wert, Art, Nummer). Jede Taste ist belegbar („alle Tasten belegen bzw. belegbar sein, wie im
-Original“): ein Satz, der genauso behandelt wird wie ein getippter Satz in der Live-Ansicht, eine Musik-Taste, eine
+Zeit, Wert, Art, Nummer). Jede Taste ist belegbar: ein Satz, der genauso behandelt wird wie ein getippter Satz in der Live-Ansicht, eine Musik-Taste, eine
 Antennen-Geste, „Pause und weiter“ oder nichts. Steuerkreuz (vier Richtungen), Knüppel-Klick, Ansicht, Menü und die
 Schultertasten zählen einzeln. Vorbelegt ist nach dem Original, soweit Momo das heute kann (TEILE); was abweicht, steht in den
 Einstellungen (einstellungen.json, „belegung“). Die Schultertasten unten (LT, RT) bewegen als Vorgabe die Antennen wie im
 Original. Laufen und Kopf kommen über das Rückenmark; die Knüppel-Stellungen stehen dafür schon in STAND["achsen"].
 
-Belegung im Original: Open_Duck_Mini_Runtime (github.com/apirrone/Open_Duck_Mini_Runtime, Zweig v2, Stand 376de65 vom
+Belegung im Original: Open_Duck_Mini_Runtime, mini_bdx_runtime/xbox_controller.py und scripts/v2_rl_walk_mujoco.py.
 
-„Failed to pair: org.bluez.Error.AuthenticationFailed“, danach „verbunden“, aber nicht gekoppelt). Vorher lief jeder Schritt als
+Koppeln. Vorher lief jeder Schritt als
 eigener Aufruf von bluetoothctl; der Agent, der die Kopplung bestätigt, lebte dabei nur so lange wie der einzelne Aufruf. Jetzt läuft
 das Koppeln in einer einzigen bluetoothctl-Sitzung mit eigenem Agenten (NoInputNoOutput: koppelt ohne Rückfrage, so wie es ein
 Controller ohne Tastatur braucht): halbe Kopplung von vorher entfernen, suchen, koppeln, vertrauen, verbinden; scheitert der erste
 Versuch, wird das Gerät entfernt und einmal neu versucht. Der Fortschritt wird an `bluetoothctl info` abgelesen, nicht an der
 Ausgabe der Sitzung. Der Wortlaut eines Fehlschlags steht im Protokoll und unter „Diagnose“. „Entfernen“ gibt es für jedes Gerät
 der Liste, auch für ein nur halb gekoppeltes. Ob das die Meldung am Gerät behebt, ist nicht geprüft (# MESSEN).
-
-„Controller verbunden: Xbox Wireless Controller“, und LB, RB, A und X lösten die richtige Belegung aus. ERTM war dabei
-eingeschaltet: die Vermutung von 15:20, ERTM sei schuld, ist damit widerlegt, das Einrichtungs-Skript fasst ERTM nicht an.
-Der Controller ist ein Xbox One S ohne Teilen-Taste. Die Liste nennt „verbunden“ erst, wenn auch Tasten ankommen können.
 
 MESSEN am Gerät: Erscheint der Controller als js0 (Kernel-Module joydev/hid, /dev/uhid)? Stimmen die Tastennummern
 (XBOX_TASTEN) am Jetson? Bis dahin ist nur das Lesen der Ereignisse und der Ablauf mit bluetoothctl im Test belegt.
@@ -44,8 +37,7 @@ JS_MUSTER = os.environ.get("MOMO_JS", "/dev/input/js*")
 BT = os.environ.get("MOMO_BLUETOOTHCTL", "bluetoothctl")
 PAUSE = 1.2                     # s zwischen zwei ausgelösten Sätzen (ein Druck = ein Satz)
 SUCH_S = 12                     # s: so lange sucht „Controller suchen“
-FINDEN_S, KOPPELN_S, VERBINDEN_S = 25, 25, 12
-                                                   # Entfernen war der Controller in 15 s nicht wieder gefunden)
+FINDEN_S, KOPPELN_S, VERBINDEN_S = 25, 25, 12      # s: so lange wartet das Koppeln je Schritt
 TASTEN_S = 6                    # s: so lange nach dem Verbinden muss das Eingabegerät (/dev/input/js*) da sein
 KOPPEL_LETZT = {"zeit": "", "mac": "", "ergebnis": "", "versuch": 0, "ausgabe": []}       # letzter Koppelversuch, für „Diagnose“
 STAND = {"verbunden": None, "taste": None, "taste_zeit": "", "achsen": [], "gedrueckt": 0, "tasten": [], "teile": [], "achse_bewegt": None, "bewegt": 0, "akku": None, "abbrueche": 0}
@@ -340,7 +332,7 @@ class _Sitzung:
 
 
 def _koppeln_einfach(mac):
-    """Der Weg jeder Schritt ein eigener Aufruf. Bleibt als Ausweg, wenn die Sitzung nicht startet."""
+    """Der Weg jeder Schritt ein eigener Aufruf."""
     suche = None
     try: suche = subprocess.Popen([BT, "--timeout", "40", "scan", "on"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except OSError: pass
@@ -478,7 +470,7 @@ def bluez_einstellungen(text):
 
 
 def baustein_stand(name, module, modinfo=None):
-    """Ist ein Kernel-Baustein da? → (ok, text). Geladen (steht in /proc/modules), fest im Kernel (modinfo nennt „(builtin)“; ein fest
+    """Ist ein Kernel-Baustein da? → (ok, text). Geladen (steht in /proc/modules), fest im Kernel, als Modul
     vorhanden, aber nicht geladen, oder fehlend. modinfo: Ausgabe von `modinfo -F filename name` (für die Prüfung), sonst wird gefragt."""
     if re.search(rf"^{name}\s", module or "", re.M) or os.path.isdir(f"/sys/module/{name}"): return True, "geladen"
     if modinfo is None:
@@ -638,7 +630,6 @@ def ausloesen(teil, letzte=None):
     b = belegt(teil)
     art, wert = b["art"], b["wert"]
     if art in ("nichts", "antenne", "arm"): return
-    # RB zweimal schnell
     jetzt_ = time.monotonic()
     if teil == "RB" and jetzt_ - _RB[0] <= DOPPEL_S: _RB[0] = 0.0; art, wert = "gestik", "Arme hoch"
     elif teil == "RB": _RB[0] = jetzt_

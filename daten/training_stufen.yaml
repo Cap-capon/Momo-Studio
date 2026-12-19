@@ -1,3 +1,35 @@
+# Momo – Lernplan (Trainingskette). Jede Stufe setzt auf dem Zwischenstand der vorigen auf.
+# Start: ./momo_zwilling.sh kette [von] [bis]   (auf dem Trainingsrechner; im Studio: Seite Training)
+#   schritte:  Trainingsschritte dieser Stufe
+#   gelaende:  Boden als Höhenfeld (playground_momo/momo/gelaende.py). Ohne Angabe: ebener Boden.
+#              Die Mitte (Radius 0,45 m) bleibt eben, dort startet Momo. Viertel: nordost, nordwest, suedwest, suedost.
+#              art: eben | uneben (hoehe m) | stufen (hoehe m, breite m) | schwellen (hoehe m) | rampen (grad)
+#   gelaende.raster: Punkte je Seite des Höhenfelds (10 m; Vorgabe 400 = 2,5 cm). ppo: Trainings-Einstellungen, z. B. num_envs.
+#   gelaende.quader: true = Stufen und Schwellen als echte Quader (scharfe Kanten, Reibung wie der Boden), nicht im Höhenfeld.
+#   umgebung:  Einstellungen der Trainingsumgebung (joystick.py, default_config), Schreibweise a.b.c
+#   zufall:    reibung [min, max], greifer_last_kg (zufällig 0 … Wert je Hand), masse [min, max] (Faktor Gesamtmasse, genau),
+#              oberschenkel_kg
+#   pruefung:  nach der Stufe auf dem Boden der Stufe, 10 s je Fall: höchstens so viele Stürze in allen Fällen zusammen,
+#              mindestens so viel Weg beim Vorwärtslaufen (m), Kopf höchstens so weit vom Befehl (Grad, optional)
+#   kopf_direkt: der Kopf wird direkt gestellt wie am Original-Duck
+#              und im Studio; die Policy lernt, mit bewegtem Kopf zu laufen. Bereich aus dem Block kopf: unten.
+#              Die Prüfung fährt dann jeden Fall ein zweites Mal mit dem Kopf durch die Ecken des Bereichs.
+#   pruefung.kopf_wechsel: zusätzlich schnelle Wechsel zwischen gegenüberliegenden Kopf-Ecken (alle wechsel_s Sekunden)
+#              beim Stehen, Vor, Zurück, Seitwärts, Drehen, je Startrichtung (Grad) und Boden (reibung × weich); zählt bei
+#              den Stürzen. Dazu optional arme_wechsel (Arme springen zwischen den Ecken des Blocks arme:) und schubser
+#              (Stoß staerke_m_s alle alle_s Sekunden, reihum aus vier Richtungen).
+#   arme_direkt (in umgebung, ab Stufe 3): Arme im Training auch frei im Bereich des Blocks arme: (wie per Knüppel im Studio).
+#   nr:        ganze Zahl; Zwischenstufen mit .5 (3.5 = 3b, Start: ./momo_zwilling.sh kette 3 3.5).
+#   basis:     Lauf-Ordner relativ zu ausgabe/, auf dem die Stufe aufsetzt. Ohne basis: letzte bestandene Stufe davor.
+#              Nur Stufe 2 nimmt sonst den jüngsten Lauf unter ausgabe/training*/.
+#   pruefung.boeden: benannte Böden {name: {reibung, weich}} statt reibung × weich; das Gelände der Stufe (uneben je Viertel)
+#              gilt für alle Böden, die Startrichtungen führen in die Viertel.
+#   zufall.weich: Bereich der Nachgiebigkeit des Bodens (Zeitkonstante s; 0,02 hart wie Fliesen, größer wie Teppich, Sand).
+# Stufe 1 ist der jüngste Lauf unter ausgabe/training*/.
+# Kopfbereich für kopf_direkt, in Grad je [min, max]. Nur was Momo wirklich schafft.
+# MESSEN: am Gerät, Kopf noch nicht angebaut.
+# Vorzeichen wie im Modell momo.xml und gesten.py: Nicken und Hals + = hoch/nach hinten,
+# also 20° runter, 18° hoch. Am Gerät offen: rueckenmark.json kopf_vorzeichen (MESSEN).
 kopf:
   hals_grad: [0, 0]
   nicken_grad: [-20, 18]
@@ -5,6 +37,8 @@ kopf:
   rollen_grad: [-12, 12]
   tempo_rad_s: 1.0
   laufen_faktor: 1.0      # Anteil des Ausschlags beim Laufen (Studio zeigt beim Laufen 0,25)
+# Armbereich für arme_direkt, in Grad je [min, max], Modell-Vorzeichen, beide Arme gleich (das Modell spiegelt die Achsen).
+# MESSEN: am Gerät, Arme noch nicht angebaut.
 arme:
   schulter_nicken_grad: [-120, 30]   # − = nach vorn/oben
   schulter_seit_grad: [8, 62]        # abspreizen
@@ -52,6 +86,7 @@ stufen:
     kann: steigt über Kanten und Stufen bis 2 cm und über Schwellen
     basis: kette_stufe5_v1_20261126 # zweiter Durchgang: erster Lauf mit starken Stößen, jetzt Stöße wie Stufe 4
     schritte: 100000000
+    # Schritte/min; ohne quader_bis wieder voll
     gelaende: {quader: true, quader_bis: 3.0, raster: 100, nordost: {art: stufen, hoehe: 0.010, breite: 0.35}, nordwest: {art: stufen, hoehe: 0.020, breite: 0.45}, suedwest: {art: schwellen, hoehe: 0.015}, suedost: {art: uneben, hoehe: 0.010}}
     ppo: {num_envs: 4096}
     umgebung: {kopf_direkt: true, arme_direkt: true} # Stöße wie Stufe 4 (Grundeinstellung 0,1–1,0 alle 5–10 s): stärkere erst nach der BAM
@@ -71,8 +106,7 @@ stufen:
   - nr: 6.2
     name: Keilrampen mit Kante (6c)
     kann: steigt Keilrampen wie im Studio (4–10°, harter Knick am Fuß und oben) vorwärts, schräg und rückwärts hoch und wieder herunter
-    # 10 Keile um die Mitte, je anders
-    # gedreht (hinauf, hinunter, quer), dazu Schwellen 1–3 cm. Läuft nach 12.6 (Warteschlange keilrampe auf trainingsrechner).
+    # Läuft nach 12.6 (Warteschlange keilrampe auf trainingsrechner).
     basis: kette/stufe12.6
     schritte: 100000000
     gelaende: {raster: 100, quader: true, quader_bis: 3.0, keile: [{neigung: 4, laenge: 0.6, breite: 0.5, pos: [0.95, 0.31], dreh: 18}, {neigung: 6, laenge: 0.6, breite: 0.5, pos: [1.06, 1.46], dreh: 234}, {neigung: 8, laenge: 0.6, breite: 0.5, pos: [0.0, 1.0], dreh: 180}, {neigung: 10, laenge: 0.6, breite: 0.5, pos: [-1.06, 1.46], dreh: 126}, {neigung: 5, laenge: 0.6, breite: 0.5, pos: [-0.95, 0.31], dreh: 342}, {neigung: 7, laenge: 0.6, breite: 0.5, pos: [-1.71, -0.56], dreh: 288}, {neigung: 9, laenge: 0.6, breite: 0.5, pos: [-0.59, -0.81], dreh: 234}, {neigung: 10, laenge: 0.6, breite: 0.5, pos: [-0.0, -1.8], dreh: 90}, {neigung: 6, laenge: 0.6, breite: 0.5, pos: [0.59, -0.81], dreh: 36}, {neigung: 8, laenge: 0.6, breite: 0.5, pos: [1.71, -0.56], dreh: 342}], nordost: {art: hindernisse, anzahl: 6, hoehe_bereich: [0.01, 0.03], saat: 31}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
@@ -106,7 +140,7 @@ stufen:
       weg_m: 0.4
       keilrampe: {neigung: 8, laenge: 0.6, breite: 0.5, reibung: 0.6, fuss: 0.12}
       keilrampe_weitere: [{neigung: 8, reibung: 0.3}, {neigung: 12, reibung: 0.8}]             # NEU: mehrere Fälle
-      nur_messen: [{neigung: 8, reibung: 0.15}]                                                 # Steffens Welt, physikalisch grenzwertig
+      nur_messen: [{neigung: 8, reibung: 0.15}] # physikalisch grenzwertig
       befehlswechsel: [[0.3, 0, 0, 2.0], [0, 0, 1.2, 1.5], [-0.2, 0, 0, 1.5], [0, 0, 0, 1.0]]
       kopf_wechsel: {richtungen: [0, 90, 180, 270], reibung: [0.3, 1.0], wechsel_s: 0.8}
       arme_wechsel: {wechsel_s: 0.6}
@@ -154,8 +188,6 @@ stufen:
     name: Wohnung – Schwellen, Teppich, Kabel, Möbel (6f)
     basis: kette/stufe12.2   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
     kann: steigt über Türschwellen und Kabel, geht über Teppich, stößt an Spielzeug, Kissen, Stuhl, Tisch, Schrank, Wand, Spiegel und Glas, ohne umzufallen, und läuft unter dem Tisch durch
-    # alles, was im Studio geht, muss im Training sein. Gegenstücke der Studio-Gegenstände
-    # (gelaende.py WOHNUNG, Maße wie welt.py ARTEN), fest, Reibung wie der Boden, Teppich und Kissen mit eigener Weichheit.
     schritte: 100000000
     gelaende: {raster: 100, quader: true, stossquader: true, wohnung: {arten: [schwelle, schwelle, teppich, kabel, kabel, spielzeug, bauklotz, ring, kegel, wuerfel_gross, kissen, stuhl, tisch, schrank, wand, spiegel, glas], saat: 66}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
     umgebung: {null_p: 0.15, kopf_auto_p: 0.3, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, reward_config.scales.tempo_genau: -1.0, tempo_genau_seit: 1.5}
@@ -166,7 +198,7 @@ stufen:
     name: Draußen – Hügel, Absätze, Rasen, Kies, Pfütze (6g)
     basis: kette/stufe6.6   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
     kann: geht über sanfte Hügel bis 6°, Absätze bis 3,5 cm, Kies, Rasen, einen glatten Weg und durch eine Pfütze, stößt an Bank und Bäume, ohne umzufallen
-    # größere Draußen-Welt im Studio; was dort begehbar ist, muss im Training sein. Hügel nur bis 6°,
+    # Hügel nur bis 6°,
     # weil 6.2 die 8°-Rampe noch nicht schafft. Tiere, Vögel und Blumen sind im Studio nur Bild (keine Kollision). Hügel und
     # Kies zusätzlich als Höhenfeld-Stücke wie im Studio (welt.hoehen_feld), Größe/Steigung/Muster je Bau zufällig.
     schritte: 100000000
@@ -179,6 +211,10 @@ stufen:
     name: Haus EG (Modern House) – Zimmer, Türen, Teppiche, drinnen bleiben (6h)
     basis: kette/stufe6.7   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
     kann: geht im Erdgeschoss des Unreal-Hauses von Zimmer zu Zimmer, über Teppichkanten (bis 2,8 cm), stößt an Wände, Glas, Möbel, Treppe und die Sperren an den Türen nach draußen, ohne umzufallen
+    # Tische und Stühle sind in der Karte volle Blöcke (offen).
+    # Startplätze aus gelaende.haus_karte_startplaetze: ≥ 0,65 m frei (0,40 + Streuung 0,25). Reibung zufällig 0,5–0,8
+    # (Fliesen bis Holzterrasse; eine Fläche für alle Böden). Rohbau-Fallback (haus.json, Teile je Boden):
+    #   gelaende: {raster: 100, stossquader: true, haus: {etage: 0}, ...}, start_punkte: [[0.0, 0.0], [0.5, 2.3], [-2.4, -2.0], [-4.6, -1.2], [2.1, -2.5]]
     schritte: 100000000
     gelaende: {raster: 100, stossquader: true, haus_karte: {datei: momo_zwilling/studio/web/raum/hoehenkarten/hoehenkarte_modernhaus_eg.npy}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
     umgebung: {start_punkte: [[-1.05, 0.65], [-4.5, -7.05], [0.2, -4.55], [-4.35, -2.3], [-3.7, 2.45], [-0.25, -1.65], [-2.25, -6.15], [0.2, 2.5]], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
@@ -189,6 +225,10 @@ stufen:
     name: Park am Ufer – Holzsteg mit Stufen, Hang und Teich gesperrt (6h)
     basis: kette/stufe6.8   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
     kann: geht auf dem Holzsteg am Teich (1,6 m breit, 18 m lang) auf und ab, über die Stufen zwischen den Abschnitten (bis 3,5 cm hoch und runter), stößt an die Sperren zu Hang und Teich, ohne umzufallen
+    # Begehbar ist nur der Steg (eben entlang x, von Momos Start aus über Stufen bis 4 cm
+    # erreichbar); jede Zelle daneben ist Sperre 1 m: der Hang (Median 13°, am Ufer 17°) ist nicht trainiert, der Teich nicht
+    # betretbar. Startplätze auf ebenen Abschnitten mitten auf dem Steg, mit Höhe (z) des Abschnitts, Streuung 0,10 m.
+    # Reibung 0,5–0,7 (Weg bis Holzterrasse). Hang später als eigene Reihe (10° → 15° → 20°), siehe Park_Ufer_Abgleich.
     schritte: 100000000
     gelaende: {raster: 100, stossquader: true, haus_karte: {datei: momo_zwilling/studio/web/raum/hoehenkarten/hoehenkarte_park.npy, tief_max: 1.0, hoch_max: 1.0, eben_entlang: x, nachwachsen: 4, loecher_fuellen: 3, abschnitte_als_quader: true, alles_sperren: true, start_eben: true, kante_name: Stegstufe, start_xy: 0.1}, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}
     umgebung: {start_punkte: [[0.35, 0.45, 0.0], [0.75, -8.55, -0.116], [0.75, 8.55, 0.28], [0.2, -4.3, -0.078], [0.55, 4.5, 0.14], [0.8, -1.75, -0.05], [0.7, -6.4, -0.093], [0.05, 2.5, 0.07]], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
@@ -200,10 +240,8 @@ stufen:
     name: Arme zur Balance
     basis: kette/stufe6.5
     kann: nimmt die Arme nur, wenn er die Balance zu verlieren droht – läuft er sauber, bleiben sie in Grundstellung. Steuert der Nutzer einen Arm oder hält Momo etwas, hat das Vorrang; den Greifer bewegt die Policy nie
-    # Policy mit 24 Ausgängen (arme_policy), je Arm Schalter Nutzer/Policy.
     # Der Zwischenstand davor (14 Ausgänge) wird von kette.py mit playground_momo/momo/warmstart_arme.py umgerechnet.
     schritte: 100000000
-    # Grenze 3 statt 2:
     gelaende: {raster: 100, nordost: {art: uneben, hoehe: 0.010}, nordwest: {art: uneben, hoehe: 0.005}, suedwest: {art: uneben, hoehe: 0.008}, suedost: {art: eben}}
     ppo: {num_envs: 4096}
     # Arme nur, wenn er die Balance verliert: Strafe arme_ruhe, schwach beim Kippen und nach Stößen
@@ -251,8 +289,7 @@ stufen:
   - nr: 12.2
     name: Gangbild – ruhig gehen statt watscheln (12a)
     kann: geht mit ruhigem Rumpf (höchstens ±3° seitliches Kippen), hebt die Füße 3–4 cm und beugt die Knie wie die Vorlage
-    # – (Rumpf ±6,4°,
-    # Knie halb so viel wie die Vorlage). Strafen Rumpflage und Seitschwanken, Ziel-Fußhöhe, Nachahmung 2,5 bis 0,22 m/s.
+    # Strafen Rumpflage und Seitschwanken, Ziel-Fußhöhe, Nachahmung 2,5 bis 0,22 m/s.
     basis: kette/stufe22 # nach Stufe 22 angehängt
     schritte: 80000000
     umgebung: {null_p: 0.15, reward_config.scales.tempo_genau: -1.0, kopf_auto_p: 0.3, reward_config.scales.sanft: -0.5, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, reward_config.scales.rumpf_lage: -5.0, reward_config.scales.seitschwanken: -2.0, reward_config.scales.fusshoehe: 1.0, reward_config.scales.imitation: 2.5, nachahmung_bis: 0.22}
@@ -272,8 +309,6 @@ stufen:
   - nr: 12.6
     name: Tempo langsam in alle Richtungen (12c)
     kann: geht auch ganz langsam (ab 0,03 m/s) vor, zurück, nach links und rechts und dreht langsam (ab 0,2 rad/s); stufenlos bis zum Höchsttempo der Fahrkurve
-    # stufenlos in allen Richtungen, auch ganz langsam. 35 % einzelne kleine Befehle (|v| 0,02–0,08 m/s,
-    # |ω| 0,1–0,4 rad/s), sonst der ganze Bereich (daten/fahrkurve.yaml) auch gemischt; Stillstehen bei Befehl kostet.
     # Gangbild-Belohnungen aus 12.2 bleiben an, damit der ruhige Gang nicht verloren geht.
     basis: kette/stufe12.2   # nach dem Gangbild (Warteschlange tempo_langsam auf trainingsrechner)
     schritte: 100000000
@@ -285,6 +320,7 @@ stufen:
     name: Schleichen, gehen, rennen
     basis: kette/stufe22.1   # Nachgang: wird beim Start auf den letzten vorhandenen Stand gesetzt
     kann: Wenig Knüppel – schleicht ganz langsam, voll – rennt. Hält das Tempo auch seitwärts genau und steht bei losgelassenem Knüppel still.
+    # 12.6: 0,03 m/s seitwärts befohlen → 0,13 m/s, 0,30 vor → 0,20. tempo_genau bestraft Abweichung in beide Richtungen.
     schritte: 100000000
     umgebung: {null_p: 0.15, kopf_auto_p: 0.3, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, lin_vel_x: [-0.25, 0.30], lin_vel_y: [-0.20, 0.20], ang_vel_yaw: [-1.5, 1.5], langsam_p: 0.5, kommando_wechsel_range: [2.0, 6.0], reward_config.scales.stillstand: -2.0, reward_config.scales.tempo_genau: -2.0, tempo_genau_seit: 1.5, reward_config.scales.tracking_lin_vel: 3.5, reward_config.scales.rumpf_lage: -5.0, reward_config.scales.seitschwanken: -2.0, reward_config.scales.fusshoehe: 1.0, reward_config.scales.imitation: 2.5, nachahmung_bis: 0.22}
     zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}
@@ -367,7 +403,6 @@ stufen:
     name: Aufstehen sanft (Wiederholung mit Sicherheitsgrenzen)
     basis: kette/stufe21.1   # hinter 6.4 und 21.1 (Warteschlange sanft auf trainingsrechner)
     kann: steht aus Bauch-, Rücken- und Seitenlage auf, ohne hart aufzuschlagen (Rumpf sinkt höchstens 0,15 m/s, Kontaktkraft höchstens 1,5 × Gewicht)
-    # – gilt auch fürs Aufstehen
     schritte: 100000000
     gelaende: {raster: 100, stossquader: true, nordost: {art: eben}, nordwest: {art: eben}, suedwest: {art: eben}, suedost: {art: eben}}   # Rumpf und Kopf mit Kollision (sonst sinkt der liegende Rumpf durch den Boden)
     umgebung: {null_p: 0.15, reward_config.scales.tempo_genau: -1.0, kopf_auto_p: 0.3, befehle_erweitert: true, haltung_p: 0.15, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -2.0, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, start_liegend_p: 0.5, sturz_ende: false, reward_config.scales.aufrichten: 5.0}
@@ -378,9 +413,8 @@ stufen:
     name: Kontrolliert hinsetzen und hinlegen
     basis: kette/stufe15
     kann: setzt sich auf Befehl weich in die Hocke (11 cm) oder legt sich ganz tief (8 cm) und steht wieder auf, statt umzufallen
-    # Beobachtung +7 (Haltungsbefehl sitzen/liegen, Ball) mit Warmstart. Auslöser (STOP, Akku leer) bleibt
-    # beim Rückenmark/Gehirn-Regelwerk, die Policy führt nur weich aus. Momos Rumpf hat in der Simulation keinen Bodenkontakt:
-    # „Hinlegen“ ist darum die tiefste Hocke; ganz auf den Boden legen braucht Kontaktflächen am Rumpf (CAD, offen).
+    # Auslöser (STOP, Akku leer) bleibt
+    # beim Rückenmark/Gehirn-Regelwerk, die Policy führt nur weich aus.
     schritte: 80000000
     umgebung: {kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, befehle_erweitert: true, haltung_p: 0.4, reward_config.scales.haltung: 6.0, reward_config.scales.weich: -20.0}
     zufall: {reibung: [0.4, 1.2], weich: [0.02, 0.04]}
@@ -419,7 +453,7 @@ stufen:
     name: Tragen bis 150 g je Hand
     basis: kette/stufe22.1
     kann: läuft, dreht und steht still mit Last in einer oder beiden Händen (je Hand 0–150 g, wechselt beim Aufnehmen und Abgeben)
-    # Greifen bleibt beim Gehirn, die Policy muss mit der Last balancieren. Last als Kraft −m·g am Finger, je Arm
+    # Last als Kraft −m·g am Finger, je Arm
     # zufällig, alle 2–6 s neu (Sprung). Arm mit Last gehört dem Gehirn. Höchstlast in drei Schritten 150/200/300 g.
     schritte: 60000000
     umgebung: {last_kg_max: 0.15, last_p: 0.6, last_wechsel_range: [2.0, 6.0], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.1, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
@@ -430,7 +464,7 @@ stufen:
     name: Tragen bis 200 g je Hand
     basis: kette/stufe22.2
     kann: läuft, dreht und steht still mit Last in einer oder beiden Händen (je Hand 0–200 g, wechselt beim Aufnehmen und Abgeben)
-    # Greifen bleibt beim Gehirn, die Policy muss mit der Last balancieren. Last als Kraft −m·g am Finger, je Arm
+    # Last als Kraft −m·g am Finger, je Arm
     # zufällig, alle 2–6 s neu (Sprung). Arm mit Last gehört dem Gehirn. Höchstlast in drei Schritten 150/200/300 g.
     schritte: 60000000
     umgebung: {last_kg_max: 0.2, last_p: 0.6, last_wechsel_range: [2.0, 6.0], kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.1, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
@@ -441,9 +475,8 @@ stufen:
     name: Tragen bis 300 g je Hand
     basis: kette/stufe22.3
     kann: läuft, dreht und steht still mit Last in einer oder beiden Händen (je Hand 0–300 g, wechselt beim Aufnehmen und Abgeben), schwere Last ab 200 g nah am Körper
-    # Greifen bleibt beim Gehirn, die Policy muss mit der Last balancieren. Last als Kraft −m·g am Finger, je Arm
-    # zufällig, alle 2–6 s neu (Sprung). Arm mit Last gehört dem Gehirn. Höchstlast in drei Schritten 150/200/300 g;
-    # ab 200 g trägt das Gehirn nah am Körper (Oberarm hängt, Ellbogen 90°)
+    # Last als Kraft −m·g am Finger, je Arm
+    # zufällig, alle 2–6 s neu (Sprung). Arm mit Last gehört dem Gehirn.
     schritte: 60000000
     umgebung: {last_kg_max: 0.3, last_p: 0.6, last_wechsel_range: [2.0, 6.0], last_nah_ab_kg: 0.2, kopf_auto_p: 0.3, null_p: 0.15, reward_config.scales.tempo_genau: -1.0, befehle_erweitert: true, haltung_p: 0.1, reward_config.scales.haltung: 10.0, haltung_sigma: 0.04, haltung_fortschritt: 0.5, reward_config.scales.weich: -20.0, reward_config.scales.sanft: -0.5, kopf_direkt: true, arme_direkt: true, arme_policy: true, arme_nutzer_p: 0.5, reward_config.scales.arme_ruhe: -4.0, langsam_p: 0.3, tempo_genau_seit: 1.5}
     zufall: {masse: [0.98, 1.02], oberschenkel_kg: 0.06, reibung: [0.4, 1.2], weich: [0.02, 0.04]}

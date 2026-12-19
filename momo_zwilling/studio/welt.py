@@ -44,7 +44,7 @@ ARTEN = {
     "wand": ("Wand", {"laenge": 0.10, "breite": 2.00, "hoehe": 1.00}, "#EFE6D8"),
     "spiegel": ("Spiegel", {"laenge": 0.03, "breite": 0.60, "hoehe": 1.20}, "#DDE3EA"),
     "glas": ("Glastür", {"laenge": 0.02, "breite": 0.90, "hoehe": 2.00}, "#CFE6F0"),
-    # Draußen (Training Stufe 6.7): Platten mit eigener Reibung,
+    # Draußen: Platten mit eigener Reibung,
     # Absatz, Parkbank, Baum als stehende Kapsel (MJX kann Zylinder gegen Quader nicht)
     "rasen": ("Rasen", {"laenge": 1.60, "breite": 1.20, "hoehe": 0.01}, "#5E8C3A"),
     "weg": ("Weg", {"laenge": 2.00, "breite": 0.60, "hoehe": 0.005}, "#B7AFA3"),
@@ -53,12 +53,12 @@ ARTEN = {
     "bank": ("Parkbank", {"laenge": 0.40, "breite": 1.20, "hoehe": 0.45}, "#9C7A55"),
     "baum": ("Baum", {"durchmesser": 0.30, "hoehe": 2.00}, "#6B4F36"),
     # Höhenfelder wie im Training (gelaende.py „huegel“ bis 6°, „uneben“ bis 1 cm): ein sanfter Hügel und ein Kiesbeet
-    # Greifbar : am Boden feste Körper, gehalten zählt nur die Masse (GREIFBAR)
+    # Greifbar: am Boden feste Körper, gehalten zählt nur die Masse (GREIFBAR)
     "kuscheltier": ("Kuscheltier", {"laenge": 0.15, "breite": 0.10, "hoehe": 0.12}, "#C89B6D"),
     "becher": ("Becher", {"durchmesser": 0.08, "hoehe": 0.10}, "#5FA8D3"),
     "stift": ("Stift", {"laenge": 0.14, "durchmesser": 0.009}, "#E5483A"),
     "schaumwuerfel": ("Schaumstoffwürfel", {"laenge": 0.06, "breite": 0.06, "hoehe": 0.06}, "#F2B544"),
-    # Weitere Greifarten (Stufe 22.1): Stapelring aus 8 liegenden Kapseln im Kreis, Kegel aus 3
+    # Weitere Greifarten: Stapelring aus 8 liegenden Kapseln im Kreis, Kegel aus 3
     # gestapelten Kapseln (r 3/2/1 cm), großer Schaumwürfel weich wie schaumwuerfel. Physik: teile(); MJX kann keine Zylinder.
     "ring": ("Stapelring", {"durchmesser": 0.08, "dicke": 0.015}, "#4FB286"),
     "kegel": ("Kegel", {"durchmesser": 0.06, "hoehe": 0.12}, "#F2715C"),
@@ -98,6 +98,9 @@ BALL_DM_STUDIO = (0.04, 0.20)                                                   
 HOECHSTLAST_KG = 0.150                                                              # je Hand, Platzhalter bis Tom den Wert nennt
 GREIFBAR = {"ball": None, "bauklotz": 0.075, "spielzeug": 0.080, "kuscheltier": 0.060, "becher": 0.040, "stift": 0.008,
             "schaumwuerfel": 0.020, "ring": 0.015, "kegel": 0.040, "wuerfel_gross": 0.025}
+# Lose Körper mit freiem Gelenk, rollen wie im Training. Spielzeugauto: Aufbau (Quader, berührt den Boden nicht) auf vier
+# Kugelrädern mit je einem Scharnier (Achse quer), Rollreibung niedrig. Ein rutschender Quader mit kleiner Gleitreibung geht
+# nicht: mit iterations=1 (momo.xml, wie MJX im Training) klebt er am Boden.
 LOSE = ("spielzeug",)
 # Aufheben, werfen, umstoßen: alle anderen
 # Greifgegenstände sind ebenfalls lose Körper mit echter Masse (GREIFBAR). Gleiten bremst mit iterations=1 stark (siehe oben),
@@ -134,15 +137,13 @@ RAEUME = {"leer": "Leerer Raum", "zimmer": "Zimmer", "halle": "Halle", "draussen
           "modernhaus": "Modern House", "park": "Park", "galerie": "Galerie", "trainingsraum": "Trainingsraum"}
 RAEUME_VERSTECKT = {"halle": "trainingsraum"}           # nicht mehr wählbar, bleibt der ebene Raum der Prüfläufe und das Bild zu „Leerer Raum“
 RAEUME_NUR_APP = ("modernhaus", "park", "galerie", "trainingsraum")      # nur in der Unreal-App gebaut, das Browser-3D kennt sie nicht
-# Physik passt zur Welt: Räume mit einer aus Unreal gemessenen Höhenkarte bekommen sie als
 RAUM_KARTEN = {"modernhaus": "hoehenkarte_modernhaus_eg", "park": "hoehenkarte_park", "trainingsraum": "hoehenkarte_trainingsraum"}
 GELAENDE = ("park", "trainingsraum")    # draußen: das Höhenfeld ist der Boden (Hügel, Senken), keine ebene Bodenplatte, keine Innenraum-Regeln
 KARTEN_ORDNER = os.path.join(os.path.dirname(__file__), "web", "raum", "hoehenkarten")
 
 
 def _startpunkte_lesen():
-    """Startpunkte je Welt (im Haus jedes Zimmer, im Park mehrere Orte; „Draußen“ ist der Garten vor dem
-    Modern House). Gemessen mit 09_code/unreal/startpunkte/startpunkte_messen.py. Je Start: pos (Studio-Meter ab dem
+    """Startpunkte je Welt. Gemessen mit 09_code/unreal/startpunkte/startpunkte_messen.py. Je Start: pos (Studio-Meter ab dem
     Raum-Start, z = Boden), karte (Höhenkarte), gelaende (Hügel statt Innenraum-Regeln), ue (Momos Ursprung in der Karte)."""
     try:
         with open(os.path.join(KARTEN_ORDNER, "startpunkte.json"), encoding="utf-8") as f:
@@ -342,8 +343,7 @@ def _radius(mass):
 
 
 def _nicht_in_anderen(pos, mass, belegt, feld):
-    """Gegenstände nie ineinander („gegenstände müssen auch andere gegenstände erkennen und dann davor oder
-    angelehnt liegen“): überlappt er einen schon gesetzten, auf den nächsten Platz daneben, der frei von Gegenständen, Möbeln
+    """Gegenstände nie ineinander: überlappt er einen schon gesetzten, auf den nächsten Platz daneben, der frei von Gegenständen, Möbeln
     und Momos Startplatz ist. Kreise um die Grundfläche, 5 mm Luft, damit nichts in der Physik verhakt."""
     r = _radius(mass)
 
@@ -369,9 +369,7 @@ GELAENDE_NEIGUNG_MAX = 15.0                                 # Grad: steiler unte
 
 def _nicht_im_hindernis(pos, mass, feld, gelaende=False):
     """Gegenstand nie in Sofa, Wand oder Schrank: steht er im Hindernisfeld des Raums, auf den
-    nächsten freien Platz schieben (Ringe bis 2 m), sonst stünde er in der Physik in einem Körper und spränge heraus.
-    Im Gelände ist der Boden selbst uneben: dort zählt als Hindernis, was unter der Grundfläche höher ansteigt als ein Hang
-    Ball schwebte im Park am Schaukelpfosten auf 1 m Höhe)."""
+    nächsten freien Platz schieben (Ringe bis 2 m), sonst stünde er in der Physik in einem Körper und spränge heraus."""
     z, x0, y0, r = feld
     radius = 0.5 * math.hypot(mass.get("laenge", mass.get("durchmesser", 0.1)), mass.get("breite", mass.get("durchmesser", 0.1)))
     hang = 0.05 + 2 * radius * math.tan(math.radians(GELAENDE_NEIGUNG_MAX))
@@ -921,6 +919,7 @@ def szene(w=None, m_ref=None, ziel=None, grenzen=True):
             g.group, g.contype, g.conaffinity = 3, 4, (6 if arm else 2)
             if arm:
                 g.mass = 0.0                                          # Masse bleibt bei den Netzen (Modell = Waage)
+                # harter Kontakt: ein Servo drückt den Arm sonst 1–2 cm in die Wand
                 g.solref = [0.004, 1.0]
                 g.solimp = [0.95, 0.99, 0.001, 0.5, 2.0]
                 g.margin = 0.008                                      # Gegenkraft beginnt 8 mm vor der Berührung

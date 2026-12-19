@@ -229,6 +229,7 @@ WOHNUNG = {
     "kabel": dict(kapsel=(0.003, 1.00)),
     "spielzeug": dict(mass=(0.12, 0.06, 0.05), lose=True),
     "bauklotz": dict(mass=(0.05, 0.05, 0.05)),
+    # Greifgegenstände am Boden: Ring aus 8 liegenden Kapseln, Kegel aus 3 stehenden
     "ring": dict(teile=dict(durchmesser=0.08, dicke=0.015)),
     "kegel": dict(teile=dict(durchmesser=0.06, hoehe=0.12)),
     "wuerfel_gross": dict(mass=(0.10, 0.10, 0.10), solref=(0.08, 1.0)),
@@ -376,9 +377,6 @@ def wohnung(gelaende, belegt):
     return aus
 
 
-# Draußen: Flächen mit eigener Reibung und Weichheit (flaeche_*, flach auf dem Boden, vom
-# Zufall nicht verändert) und feste Hindernisse (keil_draussen_*). laenge × breite × hoehe in m. Liste für den:
-# Hügel, Kies und Absätze kommen als Viertel des Höhenfelds bzw. als Quader.
 DRAUSSEN = {
     "rasen": dict(mass=(1.6, 1.2, 0.01), reibung=0.9, solref=(0.05, 1.0)),
     "weg": dict(mass=(2.0, 0.6, 0.005), reibung=0.5),
@@ -945,9 +943,6 @@ GITTER_VORGABE = [
 
 # Curriculum: je Bodenart zehn Schwierigkeitsstufen, Spalten der Zeile; Spalte 5 eben (Mitte = Prüfstart). Jede Umgebung
 # startet in einem Feld ihrer Stufe (joystick kurrikulum) und steigt ohne Sturz auf, nach Stürzen ab.
-# Bei fünf Stufen blieb die mittlere Stufe 200 Mio. Schritte lang bei 0,3, schon Stufe 2 (Rampe 10°) warf ihn
-# nach 10–15 cm um. Deshalb Stufe 0–4 = alte Stufe 0 bis 2 in vier Schritten, 5–9 = alte 2 bis 4 in fünf; die alten Werte
-# der Prüfung (alte Stufe 2 und 4) sind jetzt Stufe 4 und 9.
 _KURR_ALT = {
     "rampe": [4, 7, 10, 13, 15],                       # Grad
     "treppe": [0.015, 0.02, 0.03, 0.04, 0.05],         # m je Stufe
@@ -1451,6 +1446,10 @@ def bauen(name, gelaende, modell_ordner):
                 g.friction = [reibung, boden.friction[1], boden.friction[2]]
             g.rgba = [0.7, 0.55, 0.4, 1] if "flaeche" in name_h else [0.85, 0.83, 0.8, 1]
     if gelaende.get("haus_karte"):
+        # Unreal-Haus als ein Höhenfeld. Gitterpunkte der Karte = Gitterpunkte des Höhenfelds,
+        # Spalte 0 bei x0. MuJoCo legt Datenzeile 0 an den +y-Rand (per Strahl nachgemessen), die Karte hat Zeile 0 bei y0:
+        # darum Zeilen umgedreht.
+        # Name keil_*: Fußkontakt in joystick.py, Reibung zufällig wie der Boden (eine Fläche für Holz, Fliesen, Teppich).
         k = haus_karte_lesen(gelaende["haus_karte"])
         z = k["z"]
         abschnitte = haus_karte_abschnitte(k) if gelaende["haus_karte"].get("abschnitte_als_quader") else []

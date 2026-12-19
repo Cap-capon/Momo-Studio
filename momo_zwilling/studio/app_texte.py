@@ -1,8 +1,5 @@
 """Momo-Studio-App (Unreal): alle Texte der Oberfläche auf Deutsch und Englisch, an einer Stelle.
 
-zwei Sprachen (Deutsch, Englisch), weitere über öffentliche GitHub-Issues.
-Ton: einfach, freundlich, kindgerecht, alltagsnahe Namen statt Technik. Knöpfe kurz (Deutsch ist länger: Platz lassen).
-
   python -m momo_zwilling.studio.app_texte <zielordner>
 erzeugt
   ST_Momo.csv        Unreal String Table (Key,SourceString,Comment), Quelle Englisch → in Unreal importieren (/Game/Momo/UI/ST_Momo)

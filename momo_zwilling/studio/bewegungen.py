@@ -80,7 +80,7 @@ def liste():
 
 
 def _endlich(v, was):
-    """Zahl aus dem Editor; NaN, unendlich, Text oder Wahrheitswert sind ein Fehler (min/max klemmt NaN nicht)."""
+    """Zahl aus dem Editor; NaN, unendlich, Text oder Wahrheitswert sind ein Fehler."""
     if isinstance(v, bool):
         raise ValueError(f"{was}: keine gültige Zahl")
     try:

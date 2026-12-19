@@ -606,8 +606,7 @@
       return { S, optionen, setzen(r) { if (!S.welt) return; if (window.MOMO_DURCHSICHTIG && r !== S.welt.raum) raumWechsel(); S.welt.raum = r; D3.raum(r); weltSpeichernLeise(); } };
     },
   };
-  // Startpunkt in der Welt (
-  // aus starten“): eigene Liste neben der Welt, nur wenn die Welt mehrere Startpunkte hat; Momo steht danach dort neu
+  // Startpunkt in der Welt: eigene Liste neben der Welt, nur wenn die Welt mehrere Startpunkte hat; Momo steht danach dort neu
   const StartWahl = {
     components: { Auswahl },
     template: `<Auswahl v-if="optionen.length > 1" label="Startpunkt" praefix="Start: " :optionen="optionen" :model-value="wert" @update:model-value="setzen"/>`,
@@ -622,8 +621,7 @@
   // 20 s noch nichts (gleiche Karte, z. B. Leerer Raum und Halle), oder steht nach 90 s noch nichts, verschwindet der Hinweis.
   let raumUhr = null, raumGesehen = false;
   const raumFertig = () => { clearTimeout(raumUhr); S.raumLaedt = false; };
-  // Startwechsel in derselben Welt lädt keine Karte: ohne Meldung aus Unreal nach 4 s weg (sah im Park
-  // „Welt lädt … Park“, obwohl alles stand)
+  // Startwechsel in derselben Welt lädt keine Karte: ohne Meldung aus Unreal nach 4 s weg
   function raumWechsel(warten = 20000) {
     clearTimeout(raumUhr); raumGesehen = false; S.raumLaedt = true;
     raumUhr = setTimeout(() => { if (!raumGesehen) raumFertig(); }, warten);
@@ -833,8 +831,7 @@
         <div class="werkzeug-fuss">Momo Studio · Koreva eG</div>
       </div></aside></div>`,
     setup() {
-      // Vorgabe für „Los!“: der festgelegte Stand (daten/studio_policy.json), ohne Festlegung der höchste Stand, dessen Stufe ihre Prüfung bestanden hat, sonst der höchste überhaupt (
-      // Stufe 30 fiel überall durch, stand 19° vorgeneigt und kam kaum vom Fleck; Stufe 19 läuft aufrecht). Hat der Nutzer selbst einen
+      // Vorgabe für „Los!“: der festgelegte Stand (daten/studio_policy.json), ohne Festlegung der höchste Stand, dessen Stufe ihre Prüfung bestanden hat, sonst der höchste überhaupt. Hat der Nutzer selbst einen
       // Stand gewählt, bleibt der.
       const besterStand = () => {
         if (S.policyStandard && (S.policies || []).includes(S.policyStandard)) return S.policyStandard;
@@ -1095,8 +1092,7 @@
           if (st.zustand === 'laeuft') return { art: 'lernt', farbe: 'warn', marke: 'übt', balken: true, anteil, satz: 'Momo übt, überall zu laufen: auf Rampen, Treppen, Kanten, Kabeln und glattem Boden.', klein: mio(g) + ' von ' + mio(ziel) + ' Schritten · ' + restText };
           return { art: 'wartet', farbe: '', marke: 'wartet', satz: alt.value ? 'Momo wartet, bis das alte Training fertig ist. Dann fängt er von selbst an.' : 'Momo macht sich bereit. Gleich geht es los.' };
         }
-        // Runde fertig, Prüfung nicht bestanden: kein Weiter-Knopf, fortsetzen.sh startet dann nichts (
-        // nichts“). Maß ist das Ziel dieser Runde, nicht der Lernplan: der darf inzwischen mehr Schritte vorsehen.
+        // Runde fertig, Prüfung nicht bestanden: kein Weiter-Knopf, fortsetzen.sh startet dann nichts. Maß ist das Ziel dieser Runde, nicht der Lernplan: der darf inzwischen mehr Schritte vorsehen.
         if (st.zustand === 'durchgefallen' && g >= ziel) return { art: 'nochnicht', farbe: 'krit', marke: 'fast', balken: true, anteil: 100, satz: 'Momo hat diese Runde fertig geübt, aber noch nicht alle Prüfungen geschafft. Weiter geht es erst mit einem neuen Trainingsplan. Unten steht, was noch fehlt.' };
         if (g > 0 || st.zustand === 'angehalten' || st.zustand === 'fehler') return { art: 'pause', farbe: '', marke: 'Pause', balken: g > 0, anteil, satz: 'Momo macht gerade Pause. Wenn du weitermachst, geht es genau hier weiter.' };
         return { art: 'bereit', farbe: '', marke: 'bereit', satz: 'Momo ist bereit für sein großes Training. Er übt alles auf einmal und braucht dafür etwa ' + zahl((h.schritte || 0) / TEMPO_SCHRITTE_S / 3600, 0) + ' Stunden.' };
@@ -1529,7 +1525,6 @@
           melde('Hole den Zwischenstand vom Server …');
           const r = await senden('/api/fern/zwischenstand', { name: S.srv, pfad });
           const p = await holen('/api/policies'); S.policies = p.policies;
-          // auf der Seite Training bleiben, Momo führt hier im Fenster oben vor (vorher Sprung zu #steuern)
           z.vorfuehrung = policyName(r.onnx);
           await nextTick();
           const k = document.querySelector('.karte.vorfuehrung'); if (k) k.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'center' });

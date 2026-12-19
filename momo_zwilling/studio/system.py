@@ -1,5 +1,4 @@
-"""Momo-Studio-App: System erkennen (
-„bessere Grafikkarte oder mehr = krasseres Training“).
+"""Momo-Studio-App: System erkennen.
 
 Die Grafikstufe des 3D-Bilds legt die Unreal-App selbst fest (eingebauter Leistungstest). Dieser Teil liefert, was Unreal
 nicht weiß oder was der Momo-Dienst braucht: Rechner, Grafikkarten (auch die des Trainingsrechners per ssh) und daraus die
@@ -181,8 +180,7 @@ if __name__ == "__main__":
     print(json.dumps(dieser_rechner(), ensure_ascii=False, indent=1))
 
 
-# Controller selbst suchen und koppeln (
-# dann aktiv nach dem controller mit bluethooth schauen und sich connecten“). Windows: WinRT über PowerShell 5.1, ohne Zusatzpakete.
+# Controller selbst suchen und koppeln. Windows: WinRT über PowerShell 5.1, ohne Zusatzpakete.
 _PS_WINRT = r"""
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime

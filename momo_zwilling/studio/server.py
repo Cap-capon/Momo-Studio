@@ -32,7 +32,6 @@ FILM = {"an": False}                                                 # Filmansic
 _netz_cache = {}
 KEKS = "momo_token"                                                  # Cookie mit dem Token für die eingebettete Oberfläche
 TOKEN = os.environ.get("MOMO_DIENST_TOKEN", "")                      # Schlüssel für /api/ (fehlt er, erzeugt main() einen)
-# nur Aufrufe an diesen Rechner (Schutz gegen DNS-Rebinding); MOMO_STUDIO_HOSTS ergänzt weitere Namen (kommagetrennt)
 ERLAUBTE_HOSTS = {"127.0.0.1", "localhost", "[::1]"} | {h.strip().lower() for h in os.environ.get("MOMO_STUDIO_HOSTS", "").split(",") if h.strip()}
 
 

@@ -1,6 +1,6 @@
 # Momo – digitaler Zwilling (Trainings-Werkzeug)
 
-Stand: 24.11.2026 · Ordner `` · Grundlage: Open_Duck_Playground (Open Duck Mini v2, Apache 2.0)
+Grundlage: Open_Duck_Playground (Open Duck Mini v2, Apache 2.0)
 
 Das Werkzeug baut Momo als Simulationsmodell (MuJoCo) nach. Es rechnet die Masse aller Teile, setzt sie zu einem Modell mit
 26 Gelenken zusammen, prüft das Modell, filmt es und trainiert die Laufpolicy. Ein Befehl startet alles.

@@ -1,8 +1,5 @@
 """Prüfung „Arme stoßen an, statt durchzugehen“.
 
-steht fest (Rumpf gehalten), die Gelenke fahren über ihre Servos (Stellglieder) zu den Werten der Geste, so wie am echten
-Bestanden, wenn nirgends mehr als 5 mm.
-
 Aufruf (im Ordner 09_code/zwilling): python -m momo_zwilling.studio.gesten_pruefen
 """
 import math

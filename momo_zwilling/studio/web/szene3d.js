@@ -871,7 +871,7 @@
     heim() {                                                           // Kamera zurück zu Momo (Standardblick)
       const k = this.koerper[this.rumpf], p = k ? k.position : { x: 0, y: 0 };
       let w = 0; if (k) { const v = new T.Vector3(1, 0, 0).applyQuaternion(k.quaternion); w = Math.atan2(v.y, v.x); }   // Blickrichtung von Momo
-      // schräg hinter und über Momo, Blick in Laufrichtung; steht dort ein Möbel, eine andere Seite nehmen (sonst Kamera im Sofa)
+      // schräg hinter und über Momo, Blick in Laufrichtung; steht dort ein Möbel, eine andere Seite nehmen
       const ziel = { x: p.x + Math.cos(w) * 0.3, y: p.y + Math.sin(w) * 0.3, z: 0.22 }, abst = 1.3, hoch = 0.85;
       const von = new T.Vector3(p.x, p.y, 0.3), ray = new T.Raycaster(), hind = this.raumGruppe.children.filter(o => !o.isMesh || !(o.geometry && o.geometry.type === 'SphereGeometry'));
       let cam = null, best = null;

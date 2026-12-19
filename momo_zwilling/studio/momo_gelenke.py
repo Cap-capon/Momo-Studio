@@ -1,8 +1,5 @@
 """Momos echte Gelenke im Studio: Gelenk-Datei vom Jetson holen, Grenzen in den Zwilling, Live-Spiegel beim Einrichten.
 
- (Abschnitt „Studio und Training“). Angelernt wird im
-Dashboard des Jetson (Seite /gelenke), das Studio zeigt mit.
-
 - Gelenk-Datei: /opt/momo/momo_gelenke.json auf dem Jetson (Format 09_code/rueckenmark/gelenke.py, art "momo_gelenke",
   version 1). Das Studio holt sie über SSH nach daten/momo_gelenke.json und baut den Zwilling mit grenze_grad je Gelenk
   (welt.szene, nur enger als das Modell, nie weiter). Gelenkgrad 0 = Bauplan-Nullhaltung = qpos 0 im Modell.

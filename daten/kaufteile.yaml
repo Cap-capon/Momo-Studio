@@ -75,7 +75,7 @@ teile:
      quelle: "nicht belegt", koerper: trunk_assembly, quader: {mitte_mm: [-140, 0, 95], groesse_mm: [20, 90, 30]}}
   - {id: kleinteile_rumpf, name: "Schrauben, Einsätze, Kabelbinder Rumpf", anzahl: 1, masse_g: 35.0, art: schaetzung, unsicherheit: 0.5,
      quelle: "nicht belegt", koerper: trunk_assembly, quader: {mitte_mm: [-60, 0, 40], groesse_mm: [180, 110, 120]}}
-  # Sensorik: noch nicht gekauft (Abnahme.md 02.11.: „erst mal ohne“)
+  # Sensorik: noch nicht gekauft
   - {id: front_elektronik, name: "ESP32-S3-Zero + Leitungen", anzahl: 1, masse_g: 4.0, art: schaetzung, unsicherheit: 0.3, aktiv: false,
      quelle: "nicht gekauft", koerper: trunk_assembly, netz: rumpf/v5/bauraum/front_elektronik.stl}
   - {id: tof, name: "VL53L1X Kanten + Seite, VL53L5CX, Ultraschall", anzahl: 1, masse_g: 12.0, art: schaetzung, unsicherheit: 0.3, aktiv: false,

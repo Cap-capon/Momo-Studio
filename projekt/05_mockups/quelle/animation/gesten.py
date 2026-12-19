@@ -1,5 +1,6 @@
 """Gestenbibliothek Momo: Keyframes je Geste, Grundlage für Bewegungstest und Animation.
 
+Winkel in Grad, Gelenknamen wie im Gesamtmodell (teile.json). Vorzeichen:
   Hals/Kopf nicken  + = nach oben (Kopf in den Nacken)      Kopf gieren + = nach links    Kopf rollen + = nach links
   Antennen          0 = senkrecht, + = nach außen kippen (120 = hängt), − = nach innen
   Arm Gelenk 1      − = nach vorne/oben                      Gelenk 2 + = seitlich nach außen
@@ -23,9 +24,7 @@ STAND = {'left_hip_yaw': 0.1, 'left_hip_roll': 3.0, 'left_hip_pitch': -36.1, 'le
 RUHE = dict({'arm_l_2': 8, 'arm_r_2': 8, 'arm_l_3': -45, 'arm_r_3': -45, 'antenne_l': 10, 'antenne_r': 10}, **STAND)   # Ellbogen 45° gebeugt, Arme schleifen sonst fast am Boden
 FPS = 30
 
-# Software-Grenzen (Prüfbericht, Gelenkgrenzen). Beine: Laufbereich des Trainings
-# neck_pitch +35 → +45 (Hals-Kerben im Joch, Tom); Hals + Kopf bleibt auf ≤ +20 begrenzt (Kopf/Rucksack)
-# zurück auf +35: Deckel über dem Joch geschlossen, ab ca. +37° schwenkt der Nick-Servo über die vorderen Deckelschrauben
+# Software-Grenzen (Prüfbericht, Gelenkgrenzen).
 GRENZEN = {
     'neck_pitch': (-20, 35), 'head_pitch': (-40, 45), 'head_yaw': (-35, 35), 'head_roll': (-30, 30),
     'antenne_l': (-15, 130), 'antenne_r': (-15, 130),
@@ -87,9 +86,6 @@ def kopf(n=0, k=0, y=0, r=0):
 
 
 ANT_SUMME_MIN = 10     # MESSEN: kleinste Summe beider Antennenwinkel, bei der sich die Antennen noch nicht berühren.
-                       # Tom am echten Teil: „er haut seine Antennen immer aneinander“ (beide nach innen,
-                       # z. B. −8/−8 beim Zuhören, −15/−15 beim Erschrecken). Eine Antenne darf nach innen, wenn die andere
-                       # entsprechend weiter außen steht.
 
 
 def ant(l=10, r=10):

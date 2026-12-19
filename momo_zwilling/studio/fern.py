@@ -1,9 +1,5 @@
 """Momo-Studio: Training auf einem GPU-Rechner per SSH (Standard: trainingsrechner, Windows-PC mit RTX 4090, Ubuntu in WSL2).
 
-: rsync hin, Start in tmux, Log lesen, Stopp mit
-docker stop, Ergebnisse mit rsync zurück. Auf dem Rechner wird nichts installiert außer dem Docker-Image, das
-momo_zwilling.sh dort selbst baut. Server stehen in daten/studio_server.json.
-
 Im Studio-Container liegen die SSH-Schlüssel des Macs unter /root/.ssh-host (nur lesbar eingehängt); einrichten() kopiert
 sie nach ~/.ssh und setzt „IgnoreUnknown UseKeychain,AddKeysToAgent“ vor die config (macOS-Optionen kennt Linux-ssh nicht).
 """
@@ -371,6 +367,8 @@ def kette_stand(name):
                                # nach Pause und Fortsetzen zählt der neue Ordner ab 0; schon gelernt steht in ~/momo_warteschlange/laufend_<nr>.txt
                                f"echo ===LAUFEND===; for f in {WARTE}/laufend_*.txt; do [ -f \"$f\" ] && echo \"$(basename $f .txt | sed s/laufend_//) $(cat $f)\"; done; "
                                f"echo pause $(cat {WARTE}/fortsetzen_ab.txt 2>/dev/null); "
+                               # Laufen überall: Haupttraining läuft in tmux stufe30 (~/momo_warteschlange/stufe30_nacht.sh),
+                               # die alten Stufen sind Prüfungen mit Ergebnis in pruefbericht_stufe30.json
                                f"echo ===HAUPT===; tmux has-session -t stufe30 2>/dev/null && echo sitzung; "
                                f"tail -n 8 {WARTE}/stufe30.log 2>/dev/null; echo ===BERICHT===; "
                                f"cat ausgabe/kette/pruefbericht_stufe30.json 2>/dev/null")

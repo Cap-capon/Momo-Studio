@@ -168,7 +168,7 @@ def bauen(massen=None, ausgabe=None):
                 lo, hi = GR[jn]
                 j.set("range", f"{math.radians(lo):.6f} {math.radians(hi):.6f}")
                 b.insert(list(b).index(j), ET.Comment(f" Grenze {lo} … {hi}° aus gesten.py "))
-    # ---- Fußsohle: Kollision als Quader statt Netz (Stufe 30; Studio = Training). Das Netz bleibt
+    # ---- Fußsohle: Kollision als Quader statt Netz. Das Netz bleibt
     # sichtbar als *_foot_bottom_tpu_netz. Maße = Hüllquader der Sohle im Körpersystem (8,1 × 41,3 × 103,1 mm), links wie rechts.
     for b in root.iter("body"):
         for g in list(b.findall("geom")):
@@ -180,8 +180,13 @@ def bauen(massen=None, ausgabe=None):
                                         "quat": "0.499143 0.501055 0.498692 0.501105", "size": "0.004071 0.020658 0.051566",
                                         "rgba": "0.31 0.3 0.28 1"})
                 b.insert(list(b).index(g) + 1, q)
+    # Kollision der Sohle: vier Kugeln statt Quader
     from . import sohle
     sohle.kugeln(root)
+    # Teile mit kollision: quader (druckteile.yaml, Oberschenkel-Abdeckung S1): Hüllquader im Körper. contype 0 / conaffinity 1:
+    # Boden, Möbel und Sohlen stoßen an, die beiden Abdeckungen untereinander nicht. Nicht contype 2: Bit 2 hört der Stoßquader
+    # des Rumpfs (gelaende.py, welt.py), der die Oberschenkel umschließt.
+    # Masse 0, sie steckt im inertial.
     for t in teile:
         if t.get("kollision") != "quader" or t["variante"] not in (None, variante):
             continue
@@ -300,7 +305,7 @@ def szene(ordner, ruhe):
     d.qpos[3:7] = [1, 0, 0, 0]
     d.qpos[7:] = q
     mujoco.mj_forward(m, d)
-    # tiefster Punkt aller Kollisionskörper (Sohle seit 05.12. Kugeln, vorher Quader bzw. Netz)
+    # tiefster Punkt aller Kollisionskörper
     tief = []
     for g in range(m.ngeom):
         if not (m.geom_contype[g] or m.geom_conaffinity[g]):

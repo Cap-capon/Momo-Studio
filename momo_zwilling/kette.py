@@ -275,6 +275,8 @@ def pruefen(st, onnx):
                     stuerze += gefallen
     kopf_jetson_erg = None
     if soll.get("kopf_jetson_faelle") and kopf_jetson:
+        # Abnahme Hals am Jetson: gerade, Kurve und Stand mit jedem Kopfverlauf; Weg mit stillem Kopf als
+        # Vergleich; Zufall auf den Kopf-Ausgaben darf nichts ändern. Eigene Sturzgrenze, zählt nicht bei stuerze.
         kj = soll["kopf_jetson_faelle"]
         kmds = {"gerade": (0.15, 0.0, 0.0), "Kurve": (0.1, 0.0, 0.5), "Stand": (0.0, 0.0, 0.0)}
         basis, liste = {}, []

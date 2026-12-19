@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
 """Erzeugt das Favicon der Live-Ansicht.
-aber mittig, so sieht das unsymmetrisch aus“. Jetzt: nur der Kopf, genau in der Mitte des Rasters (links/rechts und oben/unten
-gleicher Rand), ohne Kachel; ein dunkler Rand hält den hellen Kopf auf hellen und dunklen Tab-Leisten sichtbar.
-Farben wie web/momo-180.png: heller Kopf, dunkles Gesicht, türkise Augen. Eigene Zeichnung, keine fremde Vorlage.
 
 Aufruf (Mac, braucht Pillow):  python3 web/gen_favicon.py
 Schreibt in web/:  momo.svg (Browser-Tab, scharf in jeder Größe), momo-32.png, favicon.ico (16, 32, 48 px).

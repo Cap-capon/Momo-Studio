@@ -1,5 +1,4 @@
-"""Momo-Studio: Training auf diesem Rechner einrichten („muss dem Nutzer erklärt werden, die Pakete
-sollen mitinstalliert werden“).
+"""Momo-Studio: Training auf diesem Rechner einrichten.
 
 Das Training (MuJoCo mit JAX auf der Grafikkarte) läuft nur unter Linux. Unter Windows heißt das: WSL2 mit Ubuntu, darin
 Docker mit Zugriff auf die NVIDIA-Karte. Diese Datei prüft Schritt für Schritt, was fehlt, und startet die Einrichtung.

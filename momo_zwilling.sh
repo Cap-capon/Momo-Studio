@@ -68,6 +68,8 @@ CUDA=0
 if [[ $CUDA == 1 ]]; then
   IMAGE="${MOMO_IMAGE:-momo-studio}:cuda"; VARIANTE=cuda; PLATTFORM="linux/amd64"
   BASIS="nvidia/cuda:12.6.3-cudnn-runtime-ubuntu24.04"; GPU=(--gpus "${MOMO_GPU:-all}")   # MOMO_GPU=device=2 → nur Karte 2
+  # Studio und Training teilen sich die Karte. 60 % reichten den Gelände-Stufen nicht,
+  # also JAX-Vorgabe 75 %; der ONNX-Export (TensorFlow) nimmt nur, was er braucht, statt des ganzen freien Rests
   GPU+=(-e XLA_PYTHON_CLIENT_MEM_FRACTION="${XLA_PYTHON_CLIENT_MEM_FRACTION:-0.5}" -e TF_FORCE_GPU_ALLOW_GROWTH=true)
 else
   IMAGE="${MOMO_IMAGE:-momo-studio}:cpu"; VARIANTE=cpu; GPU=()
@@ -123,6 +125,7 @@ einbinden MOMO_TEILE /eigene_teile
 einbinden MOMO_DRUCKPROFIL /eigenes_profil.3mf
 einbinden MOMO_GESTEN /eigene_gesten
 TTY=(); [[ -t 1 ]] && TTY=(-it)
+# mujoco_playground klont die Menagerie bei jedem Containerstart von GitHub; liegt eine Kopie in ausgabe/, wird sie eingebunden
 MENAGERIE=(); [[ -d "$AUSGABE/mujoco_menagerie" ]] && MENAGERIE=(-v "$AUSGABE/mujoco_menagerie:/usr/local/lib/python3.12/dist-packages/mujoco_playground/external_deps/mujoco_menagerie:ro")
 # ${A[@]+"${A[@]}"}: leere Listen brechen im bash 3.2 von macOS sonst mit „unbound variable“ ab
 LAUF=(docker run --rm ${TTY[@]+"${TTY[@]}"} ${GPU[@]+"${GPU[@]}"} --platform "$PLATTFORM"

@@ -1,6 +1,4 @@
 """Momo-Studio-App, Erststart: mit dem eigenen Momo (oder Trainingsrechner) verbinden.
-
-, Teil 3:
   - Zuhause: SSH-Schlüssel. Die App erzeugt einen eigenen ed25519-Schlüssel, fragt einmal das Momo-Passwort ab, legt den
     öffentlichen Schlüssel auf Momo ab (wie ssh-copy-id) und vergisst das Passwort sofort.
   - Unterwegs/Schule: Tailscale (auf dem Jetson vorinstalliert, der Nutzer meldet es nur an).
@@ -19,7 +17,7 @@ import subprocess
 from . import einstellungen as E
 
 STANDARDNAME = "momo"
-# Diese Skripte bringt das Momo-Image mit , aufrufbar ohne Passwort über sudoers, nur genau diese Befehle:
+# Diese Skripte bringt das Momo-Image mit, aufrufbar ohne Passwort über sudoers, nur genau diese Befehle:
 HAERTEN = "/usr/local/sbin/momo-ssh-haerten"            # PasswordAuthentication no, PermitRootLogin no, Ratelimit
 TAILSCALE_ANMELDEN = "/usr/local/sbin/momo-tailscale-anmelden"   # tailscale up, gibt die Anmelde-Adresse aus
 INFO = "/usr/local/bin/momo-info"                        # JSON: version, akku, name (falls vorhanden)

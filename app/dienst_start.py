@@ -128,7 +128,7 @@ def _windows_job():
 
 def _windows_warten(pid):
     """Wartet, bis der App-Prozess weg ist. Typen fest angeben: ohne argtypes wirft ctypes bei 0xFFFFFFFF (INFINITE) einen
-    Überlauf, und die Wache war still tot (Befund 29.11. auf trainingsrechner)."""
+    Überlauf, und die Wache war still tot."""
     import ctypes
     from ctypes import wintypes
     k = ctypes.WinDLL("kernel32", use_last_error=True)

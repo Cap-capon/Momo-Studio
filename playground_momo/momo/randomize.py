@@ -31,15 +31,18 @@ def make(mj_model: mujoco.MjModel, reibung=(0.4, 1.2), greifer_last_kg=0.0, weic
     akku: Bereich eines gemeinsamen Faktors auf alle Servo-Kräfte (schwacher Akku: kleinere Spannung, weniger Kraft);
     motor_schwach_p: Anteil der Umgebungen, in denen ein zufälliger Servo nur motor_schwach × seiner Kraft hat (Robustheit).
     masse: Bereich der Gesamtmasse als Faktor auf die Nominalmasse, genau eingehalten (die Streuung je Körper verschiebt nur die
-    Verteilung); ohne Angabe wie bisher Gesamt ±8 % mal je Körper ±15 %. oberschenkel_kg: dazu je Oberschenkel 0 … Wert
-   . Mit Nominal 4,64 kg, masse [0,98, 1,02] und 0,06 kg: 4,55–4,85 kg."""
+    Verteilung); ohne Angabe wie bisher Gesamt ±8 % mal je Körper ±15 %. oberschenkel_kg: dazu je Oberschenkel 0 … Wert. Mit Nominal 4,64 kg, masse [0,98, 1,02] und 0,06 kg: 4,55–4,85 kg."""
     finger = jp.array([mj_model.body(n).id for n in ("left_finger", "right_finger")])
     oberschenkel = jp.array([mj_model.body(n).id for n in ("left_roll_to_pitch_assembly", "right_roll_to_pitch_assembly")])
-    # vorher fest 0 (ein Rumpf-Geom), Boden wurde nie verändert. Quader des Lernplans (kante_*) bekommen
-    # in jeder Umgebung dieselbe Reibung und Weichheit wie der Boden: wie eine Stufe aus demselben Belag.
     boden = jp.array([mj_model.geom("floor").id] + [i for i in range(mj_model.ngeom) if (mj_model.geom(i).name or "").startswith(("kante_", "keil_"))])
     # Teppich und Kissen der Wohnung (keil_weich_*) behalten ihre eigene Weichheit, nur die Reibung folgt dem Boden
     boden_hart = jp.array([mj_model.geom("floor").id] + [i for i in range(mj_model.ngeom) if (mj_model.geom(i).name or "").startswith(("kante_", "keil_")) and "_weich_" not in (mj_model.geom(i).name or "")])
+    # ball_dm: Balldurchmesser je Umgebung zufällig, Masse passend (Tischtennis 4 cm 3 g …
+    # Softball 20 cm 150 g: m = 3 g · (d / 4 cm)^2,43), Trägheit einer Hohlkugel 2/3 · m · r². Die Szene legt den größten Ball an
+    # (Hüllkugel für die Kollisionssuche); reset setzt den Ball auf seinen Radius (joystick.py).
+    # gitter_reibung: Rampen, Treppen, Stangen des Geländegitters (Namen *_gitter*) bekommen
+    # eine eigene Reibung, damit jede Rampe schaffbar bleibt (15° braucht mindestens tan 15° = 0,27, beim Gehen mehr);
+    # die Ebene darf weiter glatt sein (Studio „glatt“). Ohne Angabe: wie der Boden.
     gitter = jp.array([i for i in range(mj_model.ngeom) if "_gitter" in (mj_model.geom(i).name or "")], dtype=int)
     hat_ball = ball_dm is not None and mujoco.mj_name2id(mj_model, mujoco.mjtObj.mjOBJ_GEOM, "ball_geom") >= 0
     if hat_ball:

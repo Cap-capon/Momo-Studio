@@ -1,7 +1,7 @@
 """Fußsohle als vier Kugeln an den Ecken der Sohlen-Unterseite.
 
-Der Quader (Hüllquader der Sohle, seit 02.12.) traf am Höhenfeld an Zellgrenzen die Seitenwand des Nachbarprismas: auf
-4° Schräge 131 N waagrecht, in MJX wie im CPU-MuJoCo . Kugeln gleiten über Zellkanten; in der
+Der Quader traf am Höhenfeld an Zellgrenzen die Seitenwand des Nachbarprismas: auf
+4° Schräge 131 N waagrecht, in MJX wie im CPU-MuJoCo. Kugeln gleiten über Zellkanten; in der
 Messung null waagrechte Kontakte auf Rampe, Keil und Uneben, MJX 6167 statt 5524 Steuerschritte/s. Der Quader bleibt mit
 Namen und Lage im Modell, aber ohne Kollision; die Kugeln heißen <quader>_0 … _3, Unterkante = Quader-Unterseite.
 Aufruf auf ein fertiges Modell: python -m momo_zwilling.sohle <momo.xml> (ändert nichts, wenn die Kugeln schon da sind)."""

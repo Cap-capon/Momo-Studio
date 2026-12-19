@@ -148,6 +148,9 @@ def default_config() -> config_dict.ConfigDict:
         kurrikulum_ab_stuerze=1,  # Abstieg erst nach so vielen Stürzen in Folge (ein sturzfreier Abschnitt setzt zurück)
         welt_p=0.4,
         null_gewicht=1.0,  # Faktor auf die Stillstand-Drift bei Nullbefehl in tempo_genau
+        # Tragen: Gewicht in einer oder beiden Händen als Kraft −m·g am Finger, je Arm 0 …
+        # last_kg_max, wechselt alle last_wechsel_range Sekunden (aufnehmen/abgeben als Sprung). Ein Arm mit Last gehört dem
+        # Gehirn (arm_nutzer = 1), die Policy bewegt ihn nicht.
         last_kg_max=0.0,
         last_p=0.6,
         last_wechsel_range=[2.0, 6.0],
@@ -208,8 +211,7 @@ def default_config() -> config_dict.ConfigDict:
         # Stufe 21/22: Beobachtung um 7 Werte erweitert (hinter den Arm-Werten): Haltungsbefehl
         # [sitzen, liegen] vom Gehirn und Ball relativ zu Momo [x, y, vx, vy, gesehen] (vom Gehirn aus der Kamera).
         # Wann Momo sich hinsetzt (STOP, Akku leer), entscheiden Rückenmark/Gehirn-Regeln, die Policy führt es nur weich aus.
-        # Sicherheit beim Hinsetzen, Hinlegen, Aufstehen (
-        # bei 4,5 kg gewicht würde er sich sonst selbst zerstören“): Rumpf höchstens so schnell auf/ab, Servos nicht am Limit
+        # Sicherheit beim Hinsetzen, Hinlegen, Aufstehen: Rumpf höchstens so schnell auf/ab, Servos nicht am Limit
         sanft_vz_max=0.15,  # m/s
         sanft_anteil=0.8,  # ab diesem Anteil von Höchsttempo (max_motor_velocity) bzw. Höchstmoment (forcerange) kostet es
         befehle_erweitert=False,
@@ -1040,8 +1042,7 @@ class Joystick(momo_base.MomoEnv):
 
         haltung_an = jp.maximum(jp.max(info["haltung"]), info["ball_modus"])
         ret = {
-            # Im Ballmodus ist der Fahrbefehl 0; „Tempo folgen“ belohnt dann Stillstand und schlug in Stufe 22 die Ballbelohnung
-            #. Mit ball_tracking_aus zählt es im Ballmodus nicht.
+            # Im Ballmodus ist der Fahrbefehl 0; „Tempo folgen“ belohnt dann Stillstand und schlug in Stufe 22 die Ballbelohnung. Mit ball_tracking_aus zählt es im Ballmodus nicht.
             "tracking_lin_vel": reward_tracking_lin_vel(
                 info["command"],
                 self.get_local_linvel(data),

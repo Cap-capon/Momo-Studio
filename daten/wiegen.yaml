@@ -28,7 +28,7 @@ W3:
   name: Kopf v5 (alter Druck) komplett mit Antennen, ohne Hals-Mechanik
   masse_g: 1021.9
   datum: 2026-11-16
-  quelle: "Steffen, Fotos W3_kopf_*.jpg"
+  quelle: "Fotos W3_kopf_*.jpg"
   kopf: v5_alt
   koerper: [head_assembly, left_antenne, right_antenne]
   minus: [head_assembly/servo_sts3215*, head_assembly/drive_palonier*, head_assembly/passive_palonier*, head_assembly/head_roll_mount, head_assembly/roll_bearing*]
@@ -40,7 +40,7 @@ W6:
   name: Rucksack blau ohne Jetson, mit XT60-Buchsen, Schalter und Litzen
   masse_g: 128.9
   datum: 2026-11-23
-  quelle: "Steffen, Foto W6_rucksack_1.jpg / IMG_5701 (128,9 g)"
+  quelle: "Foto W6_rucksack_1.jpg / IMG_5701 (128,9 g)"
   plus: [trunk_assembly/rucksack_wanne, trunk_assembly/rueckenhaube,
          trunk_assembly/xt60_buegel, trunk_assembly/xt60_buegel_werkstatt, trunk_assembly/xt60_notaus,
          trunk_assembly/xt60_werkstatt, trunk_assembly/litzen_rucksack]
@@ -75,7 +75,7 @@ W9:
   name: Rumpf-Unterteil schwarz mit Akkuhalter, 3 × M65A, BMS, Litzen
   masse_g: 414.5
   datum: 2026-11-23
-  quelle: "Steffen, Fotos W9_unterschale_akku_*.jpg"
+  quelle: "Fotos W9_unterschale_akku_*.jpg"
   plus: [trunk_assembly/body_middle_bottom, trunk_assembly/akkuhalter, trunk_assembly/akku_zellen, trunk_assembly/bms]
   annahme: "schwarzes Unterteil = Unterschale (body_middle_bottom); Material laut Foto schwarz, Profil sagt PETG-GF weiß"
   abgleich: true
@@ -83,7 +83,7 @@ W10:
   name: Jetson Dev Kit mit Kühler, NVMe und schwarzem Rahmen
   masse_g: 199.2
   datum: 2026-11-24
-  quelle: "Steffen, Foto IMG_5766"
+  quelle: "Foto IMG_5766"
   plus: [trunk_assembly/jetson, trunk_assembly/ssd, trunk_assembly/jetson_rahmen]
   annahme: "schwarze Leisten unter dem Träger = jetson_rahmen; USB- und Netzkabel steckten und lagen teils neben der Waage (wenige Gramm Unsicherheit); WLAN-Antennen nicht zu sehen"
   abgleich: true
@@ -91,7 +91,7 @@ W11:
   name: Akkupack – Akkuhalter weiß mit 3 × M65A, BMS und Akkulitzen
   masse_g: 285.5
   datum: 2026-11-24
-  quelle: "Steffen, Foto IMG_5762"
+  quelle: "Foto IMG_5762"
   plus: [trunk_assembly/akkuhalter, trunk_assembly/akku_zellen, trunk_assembly/bms]
   annahme: "dicke Akkulitzen (rot/schwarz) sind im Modell nicht eigens geführt; sie liegen auch in W9, die Differenz W9 − W11 = 129,0 g ist die Unterschale"
   abgleich: true
@@ -99,7 +99,7 @@ W12:
   name: Deckel weiß (deckel_mod) mit Gewindeeinsätzen
   masse_g: 102.2
   datum: 2026-11-24
-  quelle: "Steffen, Foto IMG_5763"
+  quelle: "Foto IMG_5763"
   plus: [trunk_assembly/deckel_mod]
   annahme: "Teil auf dem Foto = deckel_mod; Messing-Einsätze sind im Netz nicht enthalten"
   abgleich: true
@@ -107,7 +107,7 @@ W13:
   name: Roboter ohne Kopf, Deckel und Arme, mit Akku – grobe Waage (100-g-Schritte)
   masse_g: 2700
   datum: 2026-11-24
-  quelle: "Steffen, Fotos IMG_5764/5765 (ProScale, 150 kg × 100 g)"
+  quelle: "Fotos IMG_5764/5765 (ProScale, 150 kg × 100 g)"
   koerper: ["*"]
   minus: [head_assembly/kopfschale_unten, head_assembly/kopfdeckel, head_assembly/bodenplatte_kopf, head_assembly/schallwand_*,
           head_assembly/gesichtsblende, head_assembly/kamera_klemme, head_assembly/crowpanel, head_assembly/kabel_kopf,
@@ -123,7 +123,7 @@ W14:
   name: Kopf mit Hals-Mechanik (W3 + W8), alter Kopfdruck v5 – überholt durch W16 (Kabel hing von der Waage)
   masse_g: 1247.3
   datum: 2026-11-24
-  quelle: "Steffen, Fotos IMG_5767/5769"
+  quelle: "Fotos IMG_5767/5769"
   kopf: v5_alt
   koerper: [head_assembly, left_antenne, right_antenne, head_pitch_to_yaw, neck_yaw_assembly]
   minus: [head_assembly/roll_bearing*]

@@ -1,12 +1,12 @@
 # Copyright 2026 Koreva eG. Apache 2.0.
-"""Baukasten: eigene Trainingsstufen aus festen Bausteinen (Nutzer und Schulkinder stellen im Studio
-eigene Stufen zusammen; Sicherheitsgrenzen bleiben gesperrt). Ablage daten/eigene_stufen.yaml, nicht im Lernplan.
+"""Baukasten: eigene Trainingsstufen aus festen Bausteinen. Ablage daten/eigene_stufen.yaml, nicht im Lernplan.
 
 Die Datei trägt `art: eigene_stufen`. lernplan.lesen() erkennt sie und baut daraus über ausbauen() einen vollständigen
 Lernplan: erlaubte Werte des Nutzers werden geprüft, alles andere (Belohnungen, Gelenk- und Momentgrenzen, Sanft-Grenzen,
 Kopf und Arme, Sturzregeln, Masse) kommt immer aus der Vorlagestufe des Lernplans. Unbekannte Schlüssel und Werte außerhalb
 der Bereiche lehnt der Trainer mit BaukastenFehler ab, bevor etwas trainiert wird.
 
+Die Grenzen unten folgen dem, was bestanden ist; nach weiteren bestandenen Stufen hier anheben.
 """
 import json
 import os

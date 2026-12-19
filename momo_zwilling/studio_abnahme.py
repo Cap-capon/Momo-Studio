@@ -1,5 +1,4 @@
-"""Studio-Abnahme: eine Policy genau so fahren, wie das Studio sie fährt, ohne Browser („muss aber
-alles im studio testbar sein und auch funktionieren“).
+"""Studio-Abnahme: eine Policy genau so fahren, wie das Studio sie fährt, ohne Browser.
 
 Weg wie im Studio: Knüppelwerte → pad.js-Logik (Totzone, Achsen) → Sim.eingabe (Fahrkurve) → Sim._policy_schritt (Rampe,
 Gesten, Kopf, Haltung, Ball) → Läufer → MuJoCo, in der Studio-Welt aus welt.py (Rampe mit weichem Fuß, rollender Ball,
