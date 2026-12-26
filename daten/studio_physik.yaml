@@ -1,0 +1,15 @@
+# Physik des Studios: was vom Datenblatt (momo_datenblatt_v6.yaml) abweichen darf. Gilt nach dem nächsten Start des Studios.
+# Schwerpunkt von Momo gegen das Modell, mm nach vorn. Das Training rechnet mit 7 (geschätzt, Spanne -3 bis 17).
+# Bis er am Gerät gemessen ist, bleibt er hier 0.
+schwerpunkt_vor_mm: 0.0
+# Beschleunigungsgrenze der 12-V-Servos in Grad/s². Leer = Wert des Datenblatts (480, Register 85 = 50)
+beschleunigung_grad_s2:
+# Höchstmoment der Beinservos in Nm. Leer = Wert des Datenblatts (6,58, fremdes Exemplar, strittig).
+# Gemessen an Momos Servos 2,5 bis 2,9, das Training streut in diesem Bereich und prüft mit 2,7.
+hoechstmoment_nm: 2.7
+# Härte der Beinservos in Nm/rad. Leer = Wert des Datenblatts (33,2, fremdes Exemplar). Gemessen an Momos Servos 31,3, das Training rechnet mit 31,26.
+haerte_nm_rad: 31.26
+# Solver-Iterationen [iterations, ls_iterations]. Leer = Werte aus momo.xml (1, 5). Das Training rechnet mit 10, 10.
+solver_iterationen: [10, 10]
+# Härte von Hals, Kopf, Schultern und Ellbogen in Nm/rad. Leer = Wert des Datenblatts (17,7). Das Training rechnet mit 16,668.
+kopf_haerte_nm_rad: 16.668

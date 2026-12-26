@@ -21,7 +21,7 @@ import mujoco
 import numpy as np
 
 from .. import fahrkurve, pfade
-from . import bewegungen as B, welt as W
+from . import bewegungen as B, physik, welt as W
 
 KOPF = B.KOPF
 GRENZE_VX, GRENZE_VY, GRENZE_WZ = 0.15, 0.2, 1.0           # wie Runtime (xbox_controller.py) und controller.py
@@ -90,6 +90,7 @@ class Sim:
         with self.sperre:
             spec, self.welt = W.szene(welt if welt is not None else self.welt, getattr(self, "m", None))
             self.m = spec.compile()
+            self.physik_setzen()
             self.d = mujoco.MjData(self.m)
             self.key = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_KEY, "home")
             mujoco.mj_resetDataKeyframe(self.m, self.d, self.key)
@@ -109,6 +110,28 @@ class Sim:
             self.meldung = "Welt neu aufgebaut" if self.version > 1 else "Modell geladen"
         if vorher:                                          # Policy lief: mit der neuen Welt weiterlaufen lassen
             self.setze_modus("policy", onnx=vorher)
+
+    def physik_setzen(self):
+        """Frisch übersetztes Modell self.m: gemessene Werte aus dem Datenblatt lesen (physik.py), noch nicht setzen. Bis der
+        neue Laufstand freigegeben ist, rechnet das Studio mit der alten Physik und nur K-Laufstände mit der neuen."""
+        self.werte = physik.lesen()
+        self._physik_alt = {f: getattr(self.m, f).copy() for f in physik.FELDER}
+        self._opt_alt = (self.m.opt.iterations, self.m.opt.ls_iterations)
+        self.physik_neu, self.bremse = False, None
+
+    def physik_umschalten(self, neu):
+        if neu == self.physik_neu:
+            return
+        if neu:
+            physik.setzen(self.m, self.werte)
+            self.bremse = physik.Bremse(self.m, self.werte)
+        else:
+            for f, v in self._physik_alt.items():
+                getattr(self.m, f)[:] = v
+            self.m.opt.iterations, self.m.opt.ls_iterations = self._opt_alt
+            mujoco.mj_setConst(self.m, mujoco.MjData(self.m))
+            self.bremse = None
+        self.physik_neu = neu
 
     def _ziel_home(self):
         return {g: float(self.d.qpos[self.m.jnt_qposadr[self.m.joint(g).id]]) for g in self.gelenke}
@@ -204,7 +227,7 @@ class Sim:
                             max=round(math.degrees(hi), 1), wert=round(math.degrees(self.ziel[n]), 1), gruppe=_gruppe(n)))
         return dict(version=self.version, koerper=[m.body(i).name for i in range(m.nbody)], geoms=geoms, gelenke=gel,
                     gesten=[dict(name=g["name"], gruppe=g["gruppe"], quelle=g["quelle"], dauer=g["dauer"]) for g in B.liste()],
-                    policies=policies(), policy_standard=policy_standard(), masse_kg=round(float(sum(m.body_mass[b] for b in range(m.nbody) if not m.body(b).name.startswith(("ball", "ding_")))), 3), welt=self.welt,
+                    policies=policies(), policy_standard=policy_standard(), policy_katalog=policy_katalog(), masse_kg=round(float(sum(m.body_mass[b] for b in range(m.nbody) if not m.body(b).name.startswith(("ball", "ding_")))), 3), welt=self.welt,
                     dinge=W.fuer_browser(self.welt), raeume=W.raeume_wahl(), raeume_nur_app=list(W.RAEUME_NUR_APP), starts={r: [dict(name=x["name"], titel=x["titel"]) for x in W.starts(r)] for r in W.RAEUME if W.starts(r)}, display=self._display(), arten={k: dict(name=v[0], mass=v[1], farbe=v[2]) for k, v in W.ARTEN.items()})
 
     def _display(self):
@@ -266,6 +289,8 @@ class Sim:
                 self.meldung = f"Geste „{geste or 'Vorschau'}“"
                 return
             mujoco.mj_resetDataKeyframe(self.m, self.d, self.key)
+            if self.bremse:
+                self.bremse.start(self.d.ctrl)
             self.ziel = self._ziel_home()
             self._geste, self._policy, self._overlay = None, None, None
             self.kommando[:] = 0
@@ -429,8 +454,15 @@ class Sim:
             if not onnx:
                 raise RuntimeError("keine Policy (.onnx) in ausgabe/training – erst trainieren")
             pfad = onnx if os.path.isabs(onnx) else os.path.join(pfade.AUSGABE, onnx)
+            rel = os.path.normpath(os.path.relpath(pfad, pfade.AUSGABE))
+            # gesperrter Katalogeintrag bleibt gesperrt, auch über „Alle Trainingsstände“ oder als Standard
+            if g := next((e["fehler"] for e in policy_katalog() if e["pfad"] == rel and e["fehler"]), None):
+                raise RuntimeError(f"Dieser Laufstand ist gesperrt: {g}")
             with self.sperre:
-                lauf = Laeufer(self.m, self.d, pfad)
+                from . import k_laeufer
+                k = k_laeufer.k_werte(pfad)
+                self.physik_umschalten(bool(k))
+                lauf = k_laeufer.KLaeufer(self.m, self.d, pfad, self.werte, k) if k else Laeufer(self.m, self.d, pfad)
                 self._policy = lauf
                 self.policy_name = onnx
                 self._sanft_frei = sanft_freigegeben(pfad)
@@ -560,11 +592,16 @@ class Sim:
                     elif self.modus == "pose":
                         self._pose(dt)
                     elif self.modus == "physik":
+                        ziele = self.d.ctrl.copy()
+                        for n, v in self.ziel.items():
+                            if n in self.akt:
+                                ziele[self.akt[n]] = v
                         for _ in range(int(dt / self.m.opt.timestep)):
-                            for n, v in self.ziel.items():
-                                if n in self.akt:
-                                    self.d.ctrl[self.akt[n]] = v
-                            mujoco.mj_step(self.m, self.d)
+                            if self.bremse:
+                                self.bremse.schritt(self.m, self.d, ziele)
+                            else:
+                                self.d.ctrl[:] = ziele
+                                mujoco.mj_step(self.m, self.d)
                     elif self.modus == "geste":
                         self._geste_schritt()
                     elif self.modus == "policy" and self._policy:
@@ -623,7 +660,7 @@ class Sim:
                         policy=self.policy_name if self.modus == "policy" else None, auto=self.auto,
                         geste=(self._overlay or self._geste or {}).get("name"),
                         ziel={n: round(math.degrees(v), 1) for n, v in self.ziel.items()} if self.modus in ("pose", "physik") else None,
-                        hinweis=self.hinweis if self.modus == "policy" else "",
+                        hinweis=(getattr(self._policy, "hinweis_text", "") or self.hinweis) if self.modus == "policy" else "",
                         haltung=self.haltung, ballmodus=self.ballmodus, selbst_aufstehen=self.selbst_aufstehen,
                         kann_haltung=bool(self._policy is not None and self._policy.erweitert and self._sanft_frei))
 
@@ -633,7 +670,8 @@ K_GESTE = dict(B.K.GESTEN_NAME)                                                 
 
 class Laeufer:
     """Policy (ONNX) auf dem CPU-MuJoCo der Studio-Szene, Schritt für Schritt wie die Trainingsumgebung
-    (playground_momo/momo/joystick.py: _get_obs, step) – ohne Rauschen, Schubser und Verzögerung, wie am echten Momo.
+    (playground_momo/momo/joystick.py: _get_obs, step) – ohne Rauschen und Schubser. Mit werte (physik.lesen, so im Studio)
+    auch mit Servobremse und Verzug, sonst ohne beides (Prüfung der Kette mit älteren Stufen).
 
     Beobachtung (101): Kreisel 3, Beschleunigung 3, Befehl 7 (vx, vy, wz, Kopf 4), Gelenkwinkel − Grundhaltung 14,
     Gelenkgeschwindigkeit × 0,05 14, letzte drei Aktionen 3 × 14, Motorziele 14, Fußkontakt 2, Schrittphase 2.
@@ -643,7 +681,7 @@ class Laeufer:
     """
     CTRL_DT, SIM_DT, AKTION_SKALA, MAX_V, V_SKALA, ARME_SKALA = 0.02, 0.002, 0.25, 5.24, 0.05, 0.6
 
-    def __init__(self, m, d, onnx_pfad):
+    def __init__(self, m, d, onnx_pfad, werte=None):
         import onnxruntime
         from playground.momo import constants as C
         self.m, self.d = m, d
@@ -691,6 +729,8 @@ class Laeufer:
         self.arm_ruhe = self.default_full[self.arm_ids].copy()         # = Gesten-Zeile 0 (Grundstellung), im Training _arm_ruhe
         self.arm_lo, self.arm_hi = m.jnt_range[[m.joint(n).id for n in arm]].T
         self.arm_nutzer = np.ones(2)
+        self.bremse = physik.Bremse(m, werte) if werte else None
+        self.verz_ziel, self.verz_lage = (werte["verz_ziel"], werte["verz_lage"]) if werte else (0, 0)   # Takte zu 20 ms
         self.kopf_jetson, self.kopf_hz, self.kopf_frisch_s = False, 30.0, 0.5   # Hals am Jetson
         self.kopf_aus, self.kopf_rauschen = False, 0.0         # Meldung fehlt; Zufall auf die Kopf-Ausgabe (Prüfung)
         self.zuruecksetzen()
@@ -712,6 +752,10 @@ class Laeufer:
         self.befehl = np.zeros(7)
         self.kj_mel = self.d.qpos[self.qadr][5:9].copy()
         self.kj_mel_v, self.kj_mel_t, self.kj_takt = np.zeros(4), 0.0, 0.0
+        if self.bremse:
+            self.bremse.start(self.motor)
+        self.lage_verlauf = []
+        self.akt_verlauf = [self.akt1] * (self.verz_ziel + 1)
         self.obs = self._beobachtung()
         self.liegt = 0
 
@@ -733,7 +777,9 @@ class Laeufer:
             winkel[5:9] = self.kj_mel
             geschw[5:9] = self.kj_mel_v if self.kj_mel_t <= self.kopf_frisch_s else 0.0
             motor[5:9] = self.kj_mel                           # Rückenmark: init + 0·Skala + (Meldung − init)
-        teile = [sd[self.gyro], sd[self.accel], self.befehl, winkel - self.default_act,
+        lage = np.hstack([sd[self.gyro], sd[self.accel]])
+        self.lage_verlauf = ([lage] + (self.lage_verlauf or [lage] * self.verz_lage))[:self.verz_lage + 1]
+        teile = [self.lage_verlauf[-1], self.befehl, winkel - self.default_act,
                  geschw * self.V_SKALA, self.akt1[:n], self.akt2[:n], self.akt3[:n], motor,
                  self._kontakt(), self.phase]
         if self.arme:
@@ -779,20 +825,25 @@ class Laeufer:
         if self.kopf_jetson:                                  # Kopf-Ausgabe wirkt nirgends (ONNX-Hülle am Gerät: 0)
             a[5:9] += self.kopf_rauschen * np.random.default_rng(self.schritte).uniform(-3, 3, 4)
             a[5:9] = 0.0
+        self.akt_verlauf = [a, *self.akt_verlauf[:self.verz_ziel]]
+        a_servo = self.akt_verlauf[-1]                        # kommt verz_ziel Takte später am Servo an; beobachtet wird a
         ziel = self.motor.copy()
-        ziel[self.pol_ids] = self.default_act + a[:len(self.pol_ids)] * self.AKTION_SKALA
+        ziel[self.pol_ids] = self.default_act + a_servo[:len(self.pol_ids)] * self.AKTION_SKALA
         if kopf is not None and kopf_direkt:                                       # sonst nur als Befehl: die Policy stellt den Kopf
             ziel[self.pol_ids[5:9]] = self.default_act[5:9] + kopf
         ziel[self.ges_ids] = gesten_ziel
         n = len(self.pol_ids)
         if self.arme:
-            policy_arme = np.clip(self.arm_ruhe + a[n:] * self.ARME_SKALA, self.arm_lo, self.arm_hi)
+            policy_arme = np.clip(self.arm_ruhe + a_servo[n:] * self.ARME_SKALA, self.arm_lo, self.arm_hi)
             frei = np.repeat(self.arm_nutzer < 0.5, 5) & ~np.tile([False, False, False, False, True], 2)   # Greifer nie von der Policy
             ziel[self.arm_ids[frei]] = policy_arme[frei]
         self.motor = np.clip(ziel, self.motor - self.MAX_V * self.CTRL_DT, self.motor + self.MAX_V * self.CTRL_DT)
         self.d.ctrl[:] = self.motor
         for _ in range(self.n_sub):
-            mujoco.mj_step(self.m, self.d)
+            if self.bremse:
+                self.bremse.schritt(self.m, self.d, self.motor)
+            else:
+                mujoco.mj_step(self.m, self.d)
         if self.kopf_jetson:                                  # Meldung des Jetson im Takt kopf_hz
             self.kj_takt += self.CTRL_DT * self.kopf_hz
             seit = self.kj_mel_t + self.CTRL_DT
@@ -890,6 +941,42 @@ def policy_standard():
     except (OSError, ValueError, KeyError, AttributeError):
         return None
     return p if os.path.isfile(os.path.join(pfade.AUSGABE, p)) else None
+
+
+def policy_katalog():
+    """Ausgewählte Laufstände für die Auswahl im Studio aus daten/studio_policies.json:
+    {"version": 1, "eintraege": [{"pfad": relativ zu ausgabe/, "name", "beschreibung", "status", "md5"}]}.
+    Jeder Eintrag bekommt "fehler", wenn die Datei fehlt oder die md5 nicht stimmt; solche Einträge sind nicht wählbar.
+    Ohne Datei: leere Liste, die Oberfläche zeigt dann wie bisher alle Stände. Den Standard legt weiter studio_policy.json fest."""
+    import hashlib
+    import json
+    try:
+        k = json.load(open(pfade.daten("studio_policies.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(k, dict) or k.get("version") != 1:
+        return []
+    aus = []
+    for e in k.get("eintraege") or []:
+        if not isinstance(e, dict) or not e.get("pfad"):
+            continue
+        rel = os.path.normpath(str(e["pfad"]).replace("\\", "/"))
+        p = os.path.join(pfade.AUSGABE, rel)
+        fehler = None
+        if not os.path.isfile(p):
+            fehler = "Datei fehlt"
+        elif e.get("md5"):
+            h = hashlib.md5()
+            with open(p, "rb") as f:
+                for b in iter(lambda: f.read(1 << 20), b""):
+                    h.update(b)
+            if h.hexdigest() != e["md5"]:
+                fehler = "Prüfsumme stimmt nicht"
+        else:
+            fehler = "keine Prüfsumme angegeben"
+        aus.append({"pfad": rel, "name": str(e.get("name") or os.path.basename(rel)), "beschreibung": str(e.get("beschreibung") or ""),
+                    "status": str(e.get("status") or ""), "fehler": fehler})
+    return aus
 
 
 def policy_fertig(onnx_pfad):

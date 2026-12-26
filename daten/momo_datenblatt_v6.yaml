@@ -1,0 +1,109 @@
+# ACHTUNG Schwerpunkt-Versatz +7 mm ist eine Schätzung (Spanne -3 bis +17 mm), noch nicht gemessen und noch nicht fest zu übernehmen.
+# Datenblatt Momo: alle gemessenen und angenommenen Werte, eine Quelle für Training, Zwilling, Studio und Prüfung.
+# Von Hand gepflegt. Jeder Wert: wert, einheit, stand (gemessen | abgeleitet | angenommen | festgelegt | offen), quelle.
+# abgeleitet: aus einer Messung mit einem Modell bestimmt oder aus mehreren Messungen zusammengesetzt. Prüfen: 09_code/werkzeug/datenblatt/vergleichen.py
+version: 6
+datum: 2026-12-19
+
+takt:
+  regeltakt: {wert: 50, einheit: Hz, stand: festgelegt, quelle: "rueckenmark.json takt_hz, am Gerät bestätigt (Mitschriften 18.12.2026: 50,0 Hz)"}
+  aktionsfaktor: {wert: 0.25, einheit: rad, stand: festgelegt, quelle: "Open Duck Runtime"}
+  motortempo_max: {wert: 5.24, einheit: rad/s, stand: festgelegt, quelle: "Open Duck Playground, max_motor_velocity"}
+  gangperiode: {wert: 27, einheit: Takte, stand: festgelegt, quelle: "Mitschrift 18.12.2026, nb_steps_in_period"}
+  # Zwei verschiedene Dateien: Das Rückenmark liest aus seiner nur die Gangperiode. Trainiert wird nur mit der zweiten, die des Pi ist schief (Runden_Stammbaum_2026-12-19.md, F3)
+  polynom_md5_pi: {wert: 7a5515dce7610094bc8da28cfb690a07, einheit: md5, stand: festgelegt, quelle: "Mitschrift 18.12.2026, md5_polynom am Pi"}
+  polynom_md5_training: {wert: 6fd91d5986413de0148d55d68f5882e8, einheit: md5, stand: festgelegt, quelle: "Gangvorlage seit knie31d, momo_test/knie31l/vorlage/polynomial_coefficients.pkl"}
+  # Gangvorlage der Runde neu_b. Aufs Gerät kommt sie erst zusammen mit einer Policy, die mit ihr gelernt hat: dann gangperiode, polynom_md5_pi und polynom_md5_training nachziehen.
+  # uhr_halt: Takt, in dem die Schrittuhr im Stand bleibt, hier wechselt die Vorlage vom linken auf das rechte Standbein
+  vorlage_neu: {wert: {gangperiode: 36, uhr_halt: 12, polynom_md5: 08dc8dee38b21842ab2da942ff307a13}, einheit: "-", stand: festgelegt, quelle: "werkzeug/gangvorlage/vorlage.py, 19.12.2026: bis 0,05 m/s unter der gemessenen Beschleunigungsgrenze, schneller nur ohne sie"}
+  verzug_servo: {wert: [0, 20], einheit: ms, stand: abgeleitet, quelle: "Modell an die Mitschrift aus dem Ständer vom 18.12.2026 angepasst, ab Schreiben"}
+  verzug_lage: {wert: 2, einheit: Takte, stand: angenommen, quelle: "am Pi nicht gemessen. Der Prüfkatalog rechnet damit, mit 1 Takt war dort kein klarer Unterschied zu sehen (19.12.2026)"}
+
+beinservos:
+  typ: {wert: "STS3215 C018", einheit: "-", stand: festgelegt, quelle: "Stückliste"}
+  regler_p_geraet: {wert: 30, einheit: Registerwert, stand: festgelegt, quelle: "rueckenmark.json kp"}
+  # Härte in Nm/rad, Dämpfung in Nms/rad, Reibung und Höchstmoment in Nm, Trägheit in kgm²
+  bei_12V: {wert: {haerte: 33.2, daempfung: 1.26, reibung: 0.2, traegheit: 0.028, hoechstmoment: 6.58}, einheit: SI, stand: angenommen, quelle: "Rhoban/bam, bam/params/feetech_sts3215_12V/m1.json, fremdes Exemplar; Höchstmoment strittig, Herstellerdatenblatt 2,94 Nm"}
+  bei_10V: {wert: {haerte: 27.6, daempfung: 1.26, reibung: 0.2, traegheit: 0.028, hoechstmoment: 5.48}, einheit: SI, stand: angenommen, quelle: "wie bei_12V, mit der Spannung umgerechnet"}
+  # Eine gemeinsame Grenze für alle Beinservos (seit Version 5). Version 4 nannte je Servo einen eigenen Wert (430 bis 500, aus sprung_grenze.py) und hat damit einen Unterschied zwischen links
+  # und rechts festgeschrieben, den die Messung nicht belegt: je Servo nur 2 bis 4 Sprünge mit rund 25 °/s² Streuung, kein Gelenkpaar ist sicher verschieden. Dazu kam ein Fehler im Skript: Es suchte die Totzeit nur bis 60 ms.
+  # Mit 120 ms sind es links / rechts: Hüfte drehen 475 / 500, seitlich 490 / 480, nicken 485 / 465, Knie 470 / 460, Fuß 445 / 445, Mittel 472
+  beschleunigung_max: {wert: 480, einheit: Grad/s², stand: abgeleitet, quelle: "Einzelvermessung im Ständer 19.12.2026, Register 85 = 50 (bleibt so). sprung_grenze.py 445 bis 500 (berichtigt), auswerten.py 486 bis 516, mit ±10 % alle abgedeckt. Das Register steht bei allen Servos gleich, auch das spricht für eine gemeinsame Grenze"}
+  # Anteil, um den Training und Prüfkatalog die Grenze je Servo unabhängig streuen: 432 bis 528
+  beschleunigung_streuung: {wert: 0.1, einheit: Anteil, stand: festgelegt, quelle: "Entscheidung 19.12.2026, deckt die Unsicherheit der Messung ab"}
+  # Je Servo-ID [Wert, Streuung der Messung]. Leer, solange kein Unterschied zwischen den Servos sicher gemessen ist. Auch Härte, Dämpfung und Reibung je Servo fehlen absichtlich:
+  # im Hängen passt Härte 33 fast so gut wie 45 bis 67. Eingegrenzt sind nur Dämpfung durch Härte (0,03 bis 0,045 s) und Reibung (0,05 bis 0,35 Nm)
+  je_id: {wert: {}, einheit: SI, stand: offen, quelle: "Einzelvermessung 19.12.2026 reicht dafür nicht, siehe beschleunigung_max. Nötig sind deutlich mehr Sprünge je Servo"}
+
+kopfservos:
+  regler_p_geraet: {wert: 16, einheit: Registerwert, stand: festgelegt, quelle: "hals.py KP, am Jetson dieselbe Datei; geschrieben, Register 21 nicht zurückgelesen, das kommt mit der Servo-Vermessung. kp_kopf 8 im Rückenmark wirkt nicht (hals_am_jetson)"}
+  haerte_12V: {wert: 17.7, einheit: Nm/rad, stand: angenommen, quelle: "Rhoban/bam, mit P 16 statt 30 umgerechnet"}
+  haerte_10V: {wert: 14.7, einheit: Nm/rad, stand: angenommen, quelle: "wie haerte_12V, mit der Spannung umgerechnet"}
+
+armservos:
+  regler_p_geraet: {wert: 16, einheit: Registerwert, stand: festgelegt, quelle: "arme.py KP. Gerechnet wird mit der Härte der Kopfservos, gleicher Servo und gleiches P"}
+
+uebrige_servos:
+  # Gemessene Werte für Kopf, Arme und Antennen, je Gelenk {haerte, daempfung, reibung, beschleunigung, verzug_ms}, jeder als [Wert, Streuung als Anteil]. Einheiten wie bei beinservos.
+  # Der Name ohne left_ oder right_ gilt für beide Seiten, mit Seite nur für diese und geht vor. Was fehlt, rechnet mit dem Modell und der gemeinsamen Streuung.
+  # verzug_ms ist nur ein Beleg: Der Verzug wird für alle Servos gemeinsam gewürfelt. Beispiel: {shoulder_roll: {reibung: [0.2, 0.3], beschleunigung: [480, 0.1]}}
+  # Nur die Beschleunigung ist belegt: 463 bis 496 je Servo, Register 85 = 50 wie an den Beinen. Härte, Dämpfung und Reibung fehlen, weil die Anpassung dort nicht passt (Rest 0,09 bis 0,30 statt unter 0,06 Grad).
+  # Handgelenk, Greifer und Antennen (5 V, Register 85 = 250) zeigen keine Grenze
+  je_gelenk: {wert: {neck_pitch: {beschleunigung: [480, 0.1]}, head_pitch: {beschleunigung: [480, 0.1]}, head_yaw: {beschleunigung: [480, 0.1]}, head_roll: {beschleunigung: [480, 0.1]}, shoulder_pitch: {beschleunigung: [480, 0.1]}, shoulder_roll: {beschleunigung: [480, 0.1]}, elbow: {beschleunigung: [480, 0.1]}}, einheit: SI, stand: abgeleitet, quelle: "Einzelvermessung am Gerät 19.12.2026, auswerten.py, 10_backups/messungen_jetson_2026-12-19/vermessung"}
+
+lagesensor:
+  achsen: {wert: [0, 1, 2, 0, 0, 0], einheit: axis_remap, stand: gemessen, quelle: "momo_einstellungen.json auf dem Pi, Kipptest 18.12.2026. Die Vorgabe [0, 2, 1, 1, 0, 0] in rueckenmark.json passt nicht zum Einbau"}
+  nullpunkt: {wert: [-0.05201, -0.04214, 0.99776], einheit: Schwerkraftrichtung, stand: gemessen, quelle: "lage_null in momo_einstellungen.json auf dem Pi, 18.12.2026. Der Simulator liefert die Lage schon im Rumpf, dort wird beides nicht gebraucht"}
+
+kopf:
+  meldung: {wert: ziel, einheit: "-", stand: festgelegt, quelle: "hals.py meldung(): befohlene Stellung, Hals hinten als Null"}
+  hals_hinten_max: {wert: 15.0, einheit: Grad, stand: festgelegt, quelle: "hals.py HALS_HINTEN_MAX"}
+  hals_beim_gehen: {wert: 0.0, einheit: Grad, stand: festgelegt, quelle: "hals.py LAUF_HALS"}
+  rollen_beim_gehen_max: {wert: 15.0, einheit: Grad, stand: festgelegt, quelle: "hals.py LAUF_ROLL_MAX"}
+  summe_hals_nicken: {wert: [-30, 20], einheit: Grad, stand: festgelegt, quelle: "hals.py KOPF_SUMME"}
+  summe_fuer_rollen: {wert: [-20, 15], einheit: Grad, stand: festgelegt, quelle: "hals.py KOPF_SUMME_ROLL"}
+  grenzen: {wert: {neck_pitch: [-20, 35], head_pitch: [-40, 45], head_yaw: [-35, 35], head_roll: [-30, 30]}, einheit: Grad, stand: festgelegt, quelle: "Bauplan, gelenke.py und rueckenmark.py; am Gerät nicht eingerichtet"}
+
+masse:
+  gesamt: {wert: 5.0, einheit: kg, stand: abgeleitet, quelle: "Tom am 19.12.2026: 5 kg. Rechenweg: Die Einzelwägungen waren mit 0,9427 auf die Personenwaage (4,640 kg) heruntergerechnet. Ohne diese Kürzung 4,640 / 0,9427 = 4,922 kg, dazu 2 × 45 g Beinabdeckungen = 5,012 kg"}
+  verteilung: {wert: gleichmaessig, einheit: "-", stand: abgeleitet, quelle: "alle Körper und ihre Trägheiten mal 5,0 / 4,73 = 1,057, weil auch die Kürzung alle Teile gleich traf. Kopf ab Halsgelenk 1,309 kg (gewogen 1,326), je Arm 0,369, Rumpf 2,011"}
+  schwerpunkt_versatz: {wert: 7.0, einheit: mm, stand: abgeleitet, quelle: "ganzer Roboter nach vorn gegen das Modell, 19.12.2026, vorläufig. Abgeleitet bei Hals Soll 14,3 / Ist 9,4, Nicken −14,3, Hüfte 40/42, Knie 83/81, Knöchel −42/−44 und mit dem Modell von 4,73 kg. Steckt als Verschiebung des Rumpfschwerpunkts im Modell (modell_bauen.py)"}
+  schwerpunkt_streuung_anfang: {wert: [2, 12], einheit: mm, stand: festgelegt, quelle: "gegen das alte Modell, bis Stufe 2.2: Versatz ±5"}
+  schwerpunkt_streuung: {wert: [-3, 17], einheit: mm, stand: festgelegt, quelle: "gegen das alte Modell, ab Stufe 2.3: Versatz ±10"}
+  schwerpunkt_versatz_pruefung: {wert: [0, 25], einheit: mm, stand: festgelegt, quelle: "Prüfbereich nach vorn gegen das Modell, am Gerät nicht gemessen; geprüft bei 0, 15 und 25 mm"}
+
+# Nur für Policies ab neu_e. Das Gerät bekommt diese Werte erst im gemeinsamen Paket mit der Policy, bis dahin gelten dort die Werte unter „kopf“
+neue_policy:
+  kopfmeldung: {wert: echt, einheit: "-", stand: festgelegt, quelle: "Entscheidung vom 19.12.2026: Die Policy soll die Kopfstellung sehen, weil der Kopf den Schwerpunkt verschiebt. Gemeldet wird das Ziel von hals.py ohne Umrechnung, der Durchhang bleibt unsichtbar. hals.py muss dafür geändert werden"}
+  hals_stand: {wert: [0, 22], einheit: Grad, stand: festgelegt, quelle: "Entscheidung vom 19.12.2026: bis zur mechanischen Grenze, hals.py fährt heute höchstens 15"}
+  hals_gehen: {wert: [0, 15], einheit: Grad, stand: festgelegt, quelle: "Entscheidung vom 19.12.2026, gleichverteilt, wechselt auch während des Gehens"}
+  nicken_max: {wert: 27, einheit: Grad, stand: festgelegt, quelle: "Entscheidung vom 19.12.2026: mechanische Grenze"}
+  summe_stand_max: {wert: 30, einheit: Grad, stand: abgeleitet, quelle: "Hals plus Nicken im Stand, gerechnet am 19.12.2026 mit den echten Netzen und Drehen ±35: Bei Hals 22 berührt der Kopf den Rumpf mit Rollen 15 ab Summe 35, minus 3 Reserve, abgerundet. Der Schwerpunkt bleibt dabei 36 mm vor der Ferse. Im Gehen gilt kopf.summe_hals_nicken"}
+  rollen_hoher_blick: {wert: {ab_summe: 15, bis_summe: 25, hoechstens: 15}, einheit: SI, stand: abgeleitet, quelle: "mit den echten Netzen gerechnet am 19.12.2026: Mit Rollen 30 berührt der Kopf den Rumpf bei Hals 22 ab Summe 25 und bei Hals 0 ab 30, mit Rollen 15 ab 35 und 40"}
+  laufblick: {wert: [0, 15], einheit: Grad, stand: festgelegt, quelle: "Blick beim Gehen über geradeaus, Entscheidung vom 19.12.2026"}
+  kopftempo: {wert: [15, 30], einheit: Grad/s, stand: festgelegt, quelle: "hals.py: 15 im Stand, 30 beim Wechsel in die Laufstellung; je Umgebung ein Wert"}
+  kopf_durchhang: {wert: 5, einheit: Grad, stand: abgeleitet, quelle: "± an Hals und Nicken; am Gerät Hals Soll 14,3, Ist 9,4"}
+  nullfehler_knoechel: {wert: 5, einheit: Grad, stand: abgeleitet, quelle: "± je Knöchel, in der Hälfte der Umgebungen beide gleich. Ein gemeinsamer Fehler von 5 Grad erklärt im Zwilling Vorneigung und Sturz am Gerät"}
+  nullfehler_huefte_knie: {wert: 3, einheit: Grad, stand: angenommen, quelle: "± je Gelenk, wie knie31v"}
+  sturz: {wert: {grad: 30, aufrecht_grad: 20, halte_s: 0.2}, einheit: SI, stand: festgelegt, quelle: "Entscheidung vom 19.12.2026, gerechnet wie rueckenmark.py: größerer Betrag aus Rollen und Nicken, die Zeit läuft ab der Überschreitung, bis er unter aufrecht_grad ist. In 1105 Läufen ohne Sturz lag die größte Neigung bei 16,8 Grad. Am Gerät seit 1.3.29 ebenso"}
+
+beingelenke:
+  left_hip_yaw: {id: 20, bauplan: [-17, 17], grenze: [-12.9, 16.6], anschlag: [-17.9, 21.6], richtung: 1}
+  left_hip_roll: {id: 21, bauplan: [-5, 12], grenze: [-5, 12], anschlag: [-32.1, 17.9], richtung: 1}
+  left_hip_pitch: {id: 22, bauplan: [-56, -16], grenze: [-56, -16], anschlag: [-91.0, 13.4], richtung: 1}
+  left_knee: {id: 23, bauplan: [55, 90], grenze: [55, 86.8], anschlag: [0.0, 91.8], richtung: -1}
+  left_ankle: {id: 24, bauplan: [-64, 46], grenze: [-58.6, 46], anschlag: [-63.6, 52.3], richtung: 1}
+  right_hip_yaw: {id: 10, bauplan: [-17, 17], grenze: [-16.5, 17], anschlag: [-21.5, 23.0], richtung: 1}
+  right_hip_roll: {id: 11, bauplan: [-12, 5], grenze: [-12, 5], anschlag: [-20.5, 32.0], richtung: 1}
+  right_hip_pitch: {id: 12, bauplan: [16, 56], grenze: [16, 56], anschlag: [-14.5, 75.8], richtung: 1}
+  right_knee: {id: 13, bauplan: [55, 90], grenze: [55, 90], anschlag: [-12.8, 95.8], richtung: -1}
+  right_ankle: {id: 14, bauplan: [-64, 46], grenze: [-64, 39.0], anschlag: [-71.9, 44.0], richtung: 1}
+
+# Heute bekannte Abweichungen. Ein Eintrag gilt nur, solange beide Werte genau so dastehen.
+bekannt:
+  "momo.xml beine haerte": {datenblatt: 33.2, dort: 20.57, grund: "Startwert, aus 7,4 V hochgerechnet; wird nach der Servo-Vermessung umgestellt"}
+  "momo.xml beine daempfung": {datenblatt: 1.26, dort: 0.56, grund: "wie Härte"}
+  "momo.xml beine reibung": {datenblatt: 0.2, dort: 0.068, grund: "wie Härte"}
+  "momo.xml beine traegheit": {datenblatt: 0.028, dort: 0.027, grund: "wie Härte"}
+  "momo.xml beine hoechstmoment": {datenblatt: 6.58, dort: 4.97, grund: "wie Härte"}
+  "momo.xml hals haerte": {datenblatt: 17.7, dort: 20.57, grund: "Hals und Kopf laufen am Gerät mit P 16 statt 30, das Modell hat dafür keine eigene Klasse"}

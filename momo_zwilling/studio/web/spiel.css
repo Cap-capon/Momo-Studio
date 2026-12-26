@@ -129,6 +129,13 @@ button.rund.glas{background:rgba(10,15,18,.74);border-color:#233035}
 .lern-liste button{justify-content:flex-start;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;background:#151f23;border-color:#1d2a2e;white-space:normal;text-align:left;height:auto}
 .lern-liste button[aria-pressed=true]{border-color:var(--momo);background:#163236}
 .lern-liste b{font-size:13px;min-width:74px}.lern-liste small{font-size:12px;color:var(--leise)}
+.lern-liste.katalog button{flex-direction:column;align-items:flex-start;gap:4px}
+.lern-liste.katalog .kopf{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lern-liste .status{font-size:11px;padding:1px 8px;border-radius:999px;background:#1d2a2e;color:var(--leise)}
+.lern-liste .status.krit{background:#3a1d1d;color:#f0a0a0}
+.lern-liste button:disabled{opacity:.55;cursor:not-allowed}
+.lern-liste .alle{justify-content:center;min-height:36px;background:transparent;color:var(--leise)}
+.lern-liste + .lern-liste{margin-top:10px}
 .werkzeug .ding{margin:6px 14px;background:#10171a;border:1px solid #2b5a5c;border-radius:16px;padding:14px}
 .werkzeug .kann{font-size:13px}
 .werkzeug .knopflink{margin-top:12px}

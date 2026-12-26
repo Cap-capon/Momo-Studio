@@ -30,7 +30,7 @@
 
   const S = reactive({
     seite: 'steuern', szene: null, bild: {}, kennzahlen: {}, gesten: [], gInfo: null, welt: null, raumLaedt: false, dinge: [], arten: {},
-    teile: [], tArten: {}, policies: [], policyStandard: '', server: [], srv: '', test: null, status: null, auftrag: null,
+    teile: [], tArten: {}, policies: [], policyStandard: '', policyKatalog: [], server: [], srv: '', test: null, status: null, auftrag: null,
     pad: { verbunden: false, name: '', tasten: {}, vx: 0, vy: 0, wz: 0, lt: 0, rt: 0, quelle: 'keine', kn: [0, 0, 0, 0], dreht: false }, studioGesten: {}, uhr: Date.now() / 1000,
     meldung: null, laden: true, gewaehlt: null, folgen: true,
   });
@@ -97,7 +97,7 @@
   async function szeneLaden() {
     S.laden = true;
     const sz = await holen('/api/szene');
-    S.szene = sz; S.welt = sz.welt; S.dinge = sz.dinge; S.arten = sz.arten; S.policyStandard = sz.policy_standard || ''; S.policies = sz.policies;
+    S.szene = sz; S.welt = sz.welt; S.dinge = sz.dinge; S.arten = sz.arten; S.policyStandard = sz.policy_standard || ''; S.policyKatalog = sz.policy_katalog || []; S.policies = sz.policies;
     await D3.laden(sz);
     S.laden = false;
   }
@@ -822,9 +822,14 @@
           <button class="gruppe-kopf" :aria-expanded="!!offen.Lernstand" @click="klappen('Lernstand')">${ic('activity', 20)}<span class="titel">Lernstand</span><span class="info">{{ policy ? stufeText : 'noch keiner' }}</span><span class="pfeil">${ic('chevron-down', 16)}</span></button>
           <template v-if="offen.Lernstand"><p class="gruppe-text">Welchen Trainingsstand Momo in der Welt benutzt. Neuere Stufen können mehr.</p>
             <div class="gruppe-inhalt">
-              <div class="lern-liste" v-if="S.policies.length">
-                <button v-for="p in policiesKurz" :key="p.pfad" :aria-pressed="policy === p.pfad" @click="policy = p.pfad"><b>{{ p.stufe }}</b><small>{{ p.text }}</small></button></div>
-              <p v-else class="hinweis">Noch kein Trainingsstand auf diesem Rechner. Unter Training startest du das erste Training.</p>
+              <div class="lern-liste katalog" v-if="S.policyKatalog.length">
+                <button v-for="p in S.policyKatalog" :key="p.pfad" :aria-pressed="policy === p.pfad" :disabled="!!p.fehler" @click="policy = p.pfad">
+                  <span class="kopf"><b>{{ p.name }}</b><span v-if="p.status || p.fehler" class="status" :class="p.fehler ? 'krit' : ''">{{ p.fehler || p.status }}</span><span v-if="p.pfad === S.policyStandard" class="status">Standard</span></span>
+                  <small>{{ p.beschreibung }}</small></button>
+                <button class="alle" @click="alleStaende = !alleStaende" :aria-expanded="alleStaende">{{ alleStaende ? 'Weitere Stände ausblenden' : 'Alle Trainingsstände zeigen (' + S.policies.length + ')' }}</button></div>
+              <div class="lern-liste" v-if="S.policies.length && (!S.policyKatalog.length || alleStaende)">
+                <button v-for="p in policiesKurz" :key="p.pfad" :aria-pressed="policy === p.pfad" :disabled="S.policyKatalog.some(k => k.pfad === p.pfad && k.fehler)" @click="policy = p.pfad"><b>{{ p.stufe }}</b><small>{{ p.text }}</small></button></div>
+              <p v-if="!S.policies.length" class="hinweis">Noch kein Trainingsstand auf diesem Rechner. Unter Training startest du das erste Training.</p>
               <p v-if="probe" class="hinweis" style="margin-top:8px">Ein Probelauf zeigt nur, dass die Kette funktioniert: Momo steht, läuft aber noch nicht.</p>
               <a class="knopflink" href="#training">${ic('list-checks', 18)} Zum Lernplan</a></div></template>
         </section>
@@ -839,7 +844,7 @@
         return alle.find(p => GESCHENK.stufenOk.includes(stufeAusPolicy(p))) || alle[0] || '';
       };
       const merk = (k, v) => { try { if (v == null) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
-      const z = reactive({ policy: besterStand(), bearbeiten: false, neu: {}, werkzeug: 'translate', augen: false, mehr: false, bedienung: false,
+      const z = reactive({ policy: besterStand(), alleStaende: false, bearbeiten: false, neu: {}, werkzeug: 'translate', augen: false, mehr: false, bedienung: false,
         // Tipps nur beim ersten Start: schon beim Zeigen gemerkt
         tipp: merk('momo_tipps_weg') === '1' ? -1 : (merk('momo_tipps_weg', '1'), 0), panelZu: merk('momo_werkzeug_zu') === '1', alleGesten: false, geschenkWeg: false,
         offen: Object.assign({ Gesten: true, Spielzeug: true }, JSON.parse(merk('momo_gruppen') || '{}')), kollisionen: false });
@@ -901,6 +906,7 @@
           return { pfad: p, stufe: n ? 'Stufe ' + n : 'Eigenes', text: (n && stufenName(n)) || policyName(p) };
         })),
         get augen() { return z.augen; },
+        get alleStaende() { return z.alleStaende; }, set alleStaende(v) { z.alleStaende = v; },
         get policy() { return z.policy; }, set policy(v) { z.policy = v; selbstGewaehlt = true; },
         get bearbeiten() { return z.bearbeiten; }, set bearbeiten(v) { z.bearbeiten = v; },
         get neu() { return z.neu; }, get werkzeug() { return z.werkzeug; },
@@ -1285,7 +1291,7 @@
         <div v-if="d.stufen.length" class="eigene"><h3>Deine Trainings</h3>
           <div class="chips"><button v-for="s in d.stufen" :key="s.nr" :aria-pressed="e && e.nr === s.nr" @click="bearbeiten(s)">{{ s.name }}</button>
             <button class="eigen" @click="neu">${ic('plus', 16)} Neues Training</button></div></div>
-        <p v-if="!d.starts.length" class="hinweis warnung" style="margin:10px 0">${ic('triangle-alert', 16)} Es gibt noch keinen fertigen Trainingsstand, auf dem ein eigenes Training aufbauen kann. Sobald eine Stufe des Lernplans bestanden ist, geht es los.</p>
+        <p v-if="d.start_gesperrt || !d.starts.length" class="hinweis warnung" style="margin:10px 0">${ic('triangle-alert', 16)} {{ d.start_gesperrt || d.start_sperre || 'Es gibt noch keinen fertigen Trainingsstand, auf dem ein eigenes Training aufbauen kann.' }}</p>
         <div v-if="e" class="bk-form">
           <div class="zweiteilig">
             <label class="feld">Name<input type="text" v-model="e.name" maxlength="80" placeholder="z. B. Momo im Kinderzimmer"></label>
@@ -1349,7 +1355,7 @@
           <p v-if="fehler.length" class="hinweis krit" style="margin-top:12px"><b>Das geht so noch nicht:</b><br><span v-for="f in fehler">{{ f }}<br></span></p>
           <div class="knopfreihe" style="margin-top:14px">
             <button class="momo" @click="speichern" :disabled="!e.name || !e.start">${ic('check', 18)} Speichern</button>
-            <button @click="starten" :disabled="!gespeichert">${ic('play', 18)} Training starten</button>
+            <button @click="starten" :disabled="!gespeichert || !!d.start_gesperrt" :title="d.start_gesperrt || ''">${ic('play', 18)} Training starten</button>
             <button v-if="gespeichert" class="rot" @click="loeschen">${ic('trash-2', 18)} Löschen</button></div>
           <p class="hinweis" style="margin-top:8px">${ic('moon', 14)} Training läuft am besten nachts, tagsüber braucht der Trainingsrechner seine Grafikkarte. Danach prüft Momo die Übung selbst. Erst wenn sie bestanden ist, kann der echte Momo es auch.</p>
         </div>
